@@ -22,6 +22,19 @@ public class Lab {
   static JsonObject meta = new JsonObject();
   static int port;
   static final Set<String> sessions = new HashSet<>();
+  static volatile judge.TestContext judgeContext;
+
+  static final class ProtocolViolationException extends IOException {
+    ProtocolViolationException(String message) {
+      super(message);
+    }
+  }
+
+  static final class ClientClosedException extends IOException {
+    ClientClosedException(String message) {
+      super(message);
+    }
+  }
   static final Map<String, String> allowed =
       Map.ofEntries(
           Map.entry("Lbt3ekHk", "getData submitDataString"),
@@ -43,12 +56,32 @@ public class Lab {
         || student.isBlank()
         || !code.equals(question)
         || (methods != null && !Arrays.asList(methods.split(" ")).contains(method))) {
-      report("Protocol Error", method + " / " + question);
+      judge.TestContext ctx = judgeContext;
+      if (ctx != null) {
+        ctx.completeOutcome(
+            judge.ServerOutcome.explicitProtocolError(
+                "Sai mã bài hoặc phương thức (" + method + " / " + question + ")",
+                ctx.isRequested(),
+                null));
+      } else {
+        report("Protocol Error", method + " / " + question);
+      }
       throw new IllegalArgumentException("Sai mã bài hoặc phương thức");
     }
   }
 
   static synchronized void request(String student, String question, String method) {
+    judge.TestContext ctx = judgeContext;
+    if (ctx != null) {
+      if (ctx.isClosed()) {
+        throw new IllegalStateException("Phiên chấm testcase đã đóng");
+      }
+      ctx.markConnected();
+      validate(student, question, method);
+      ctx.markRequested();
+      ctx.rmiSoapSessions().add(student);
+      return;
+    }
     validate(student, question, method);
     // In sequential practice the student has one outstanding prompt at a time.
     if (sequential) sessions.clear();
@@ -56,6 +89,20 @@ public class Lab {
   }
 
   static synchronized String submit(String student, String question, String method, Object value) {
+    judge.TestContext ctx = judgeContext;
+    if (ctx != null) {
+      if (ctx.isClosed()) {
+        return "WA";
+      }
+      ctx.markConnected();
+      validate(student, question, method);
+      if (!ctx.rmiSoapSessions().remove(student)) {
+        ctx.completeOutcome(
+            judge.ServerOutcome.explicitProtocolError("Thiếu lượt lấy đề", false, null));
+        return "WA";
+      }
+      return grade(value);
+    }
     validate(student, question, method);
     if (!sessions.remove(student)) {
       report("Protocol Error", "Thiếu lượt lấy đề");
@@ -126,6 +173,15 @@ public class Lab {
     }
     double epsilon = meta.has("epsilon") ? meta.get("epsilon").getAsDouble() : 0;
     boolean ok = matches(expected, actual, epsilon);
+    judge.TestContext ctx = judgeContext;
+    if (ctx != null) {
+      String submittedType = value != null ? value.getClass().getName() : null;
+      ctx.completeOutcome(
+          ok
+              ? judge.ServerOutcome.accepted(actual, submittedType)
+              : judge.ServerOutcome.wrongAnswer(actual, submittedType));
+      return ok ? "AC" : "WA";
+    }
     report(ok ? "Accepted" : "Wrong Answer", value);
     if (sequential && ok) {
       if (number == tests.size()) {
@@ -140,7 +196,7 @@ public class Lab {
 
   static void check(String header) throws IOException {
     if (header == null || !header.matches("[^;]+;" + code))
-      throw new IOException("Cần studentCode;" + code);
+      throw new ProtocolViolationException("Cần studentCode;" + code);
   }
 
   static Class<?> objectType() {
@@ -193,13 +249,14 @@ public class Lab {
 
   static Object readObject(ObjectInputStream in) throws Exception {
     Object got = in.readObject();
-    if (!objectType().isInstance(got)) throw new IOException("Sai class");
+    if (!objectType().isInstance(got))
+      throw new ProtocolViolationException("Sai class (cần " + objectType().getName() + ")");
     return got;
   }
 
   static String frame(DataInputStream in) throws IOException {
     int size = in.readInt();
-    if (size < 0 || size > 65536) throw new IOException("Sai độ dài frame");
+    if (size < 0 || size > 65536) throw new ProtocolViolationException("Sai độ dài frame");
     byte[] bytes = new byte[size];
     in.readFully(bytes);
     return new String(bytes, UTF_8);
@@ -228,23 +285,36 @@ public class Lab {
           var name = new ByteArrayOutputStream();
           int b;
           while ((b = in.read()) != ';') {
-            if (b == -1 || name.size() > 128) throw new IOException("Thiếu mã");
+            if (b == -1) {
+              if (name.size() == 0) throw new ClientClosedException("Client đóng kết nối trước khi gửi mã bài");
+              throw new ProtocolViolationException("Thiếu mã");
+            }
+            if (name.size() > 128) throw new ProtocolViolationException("Thiếu mã");
             name.write(b);
           }
           in.readFully(header, 1, code.length());
           check(name.toString(UTF_8) + ";" + new String(header, 1, code.length(), UTF_8));
+          if (judgeContext != null) judgeContext.markRequested();
           out.write(input.getAsString().getBytes(UTF_8));
           out.flush();
           // A raw byte exercise sends one prompt. EOF delimits it without adding a newline.
           s.shutdownOutput();
-          return new String(in.readNBytes(65536), UTF_8);
+          byte[] responseBytes = in.readNBytes(65536);
+          if (judgeContext != null
+              && responseBytes.length == 0
+              && !(expected.isJsonPrimitive() && expected.getAsString().isEmpty())) {
+            throw new ClientClosedException("Client đóng kết nối trước khi gửi đáp án");
+          }
+          return new String(responseBytes, UTF_8);
         }
       case "TCP807":
         check(in.readUTF());
+        if (judgeContext != null) judgeContext.markRequested();
         return BankData.exchange(in, data);
       case "TCP2207":
         {
           check(in.readUTF());
+          if (judgeContext != null) judgeContext.markRequested();
           var pair = input.getAsJsonArray();
           if (code.equals("0raOHJkT")) {
             data.writeInt(pair.get(0).getAsInt());
@@ -262,7 +332,12 @@ public class Lab {
           var objOut = new ObjectOutputStream(out);
           objOut.flush();
           var objIn = objects(raw);
-          check((String) objIn.readObject());
+          Object headerObj = objIn.readObject();
+          if (!(headerObj instanceof String headerStr)) {
+            throw new ProtocolViolationException("Header phải là chuỗi studentCode;" + code);
+          }
+          check(headerStr);
+          if (judgeContext != null) judgeContext.markRequested();
           objOut.writeObject(objectValue());
           objOut.flush();
           return readObject(objIn);
@@ -270,6 +345,7 @@ public class Lab {
       case "TCP2211":
         {
           check(frame(in));
+          if (judgeContext != null) judgeContext.markRequested();
           String text = input.getAsString();
           int count = code.equals("oyXg5cVh") ? 3 : 2;
           for (int i = 0; i < count; i++) {
@@ -292,6 +368,7 @@ public class Lab {
           writer.flush();
           InputStream reader = gzip ? new GZIPInputStream(raw) : raw;
           check(readLine(reader));
+          if (judgeContext != null) judgeContext.markRequested();
           if (meta.has("inputLines")) {
             for (var line : input.getAsJsonArray())
               writer.write((line.getAsString() + "\n").getBytes(UTF_8));

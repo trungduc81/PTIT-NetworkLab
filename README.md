@@ -26,9 +26,13 @@ Nếu đã có bản sao, chạy `git pull --ff-only` trong thư mục dự án.
 
 | Mục đích | Windows | macOS hoặc Linux |
 |---|---|---|
-| Chạy riêng ca 1 của mục 1.1 câu 8 | `.\run.cmd C89DAB45 1` | `sh run.sh C89DAB45 1` |
-| Luyện liên tiếp 20 ca của câu đó | `.\run.cmd C89DAB45 all` | `sh run.sh C89DAB45 all` |
-| Đổi sang cổng cao | `.\run.cmd C89DAB45 all 2206` | `sh run.sh C89DAB45 all 2206` |
+| **Chấm tự động toàn bộ testcase (Auto Judge)** | `.\judge.cmd C89DAB45 --source "D:\Java\Client.java"` | `sh judge.sh C89DAB45 --source "/path/Client.java"` |
+| Mở menu tương tác Auto Judge | `.\judge.cmd` | `sh judge.sh` |
+| Chạy riêng ca 1 của mục 1.1 câu 8 (thủ công) | `.\run.cmd C89DAB45 1` | `sh run.sh C89DAB45 1` |
+| Luyện liên tiếp 20 ca của câu đó (thủ công) | `.\run.cmd C89DAB45 all` | `sh run.sh C89DAB45 all` |
+| Đổi sang cổng cao (thủ công) | `.\run.cmd C89DAB45 all 2206` | `sh run.sh C89DAB45 all 2206` |
+
+> **Mới · Chế độ Auto Judge:** Bạn không cần mở terminal riêng để chạy server hay bấm Run lặp lại 20 lần. Chỉ cần viết đúng chương trình Java Client như khi đi thi thật rồi chạy `.\judge.cmd <MÃ_BÀI> --source <file.java>` (hoặc `--classpath ... --main ...`). Hệ thống tự biên dịch một lần, khởi động server, chấm lần lượt toàn bộ testcase qua giao tiếp mạng thật trên `127.0.0.1`, phân tích chi tiết testcase sai và xuất báo cáo `report.html` offline. Xem hướng dẫn đầy đủ (CLI, `--failed-only`, tích hợp NetBeans & IntelliJ) tại **[AUTO-JUDGE.md](AUTO-JUDGE.md)**.
 
 Ví dụ với `C89DAB45`, mở socket TCP tới `127.0.0.1:806` khi server báo sẵn sàng. Gửi các byte UTF-8 của `SV01;C89DAB45` rồi `flush()`. Ca 1 trả về `8,4,2,10,5,6,1,3`. Tổng các số nguyên tố là `10`. Gửi các byte của chuỗi `10` rồi đóng socket. Dùng cổng 2206 ở client nếu đã đổi cổng trong lệnh chạy.
 

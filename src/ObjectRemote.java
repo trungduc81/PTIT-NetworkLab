@@ -25,7 +25,13 @@ public class ObjectRemote implements RMI.ObjectService {
       throws RemoteException {
     if (!objectType().isInstance(data)) {
       String message = "Cần gửi đối tượng " + objectType().getName();
-      Lab.report("Protocol Error", message);
+      if (Lab.judgeContext != null) {
+        Lab.judgeContext.completeOutcome(
+            judge.ServerOutcome.explicitProtocolError(
+                message, Lab.judgeContext.isRequested(), null));
+      } else {
+        Lab.report("Protocol Error", message);
+      }
       throw new RemoteException(message);
     }
     Lab.submit(studentCode, qCode, "submitObject", data);
