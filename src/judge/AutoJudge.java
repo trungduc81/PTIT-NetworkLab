@@ -18,6 +18,11 @@ public final class AutoJudge {
     PrintStream err = new PrintStream(System.err, true, StandardCharsets.UTF_8);
 
     try {
+      if (args != null && args.length > 0 && ("--ui".equals(args[0]) || "--gui".equals(args[0]))) {
+        String[] rest = java.util.Arrays.copyOfRange(args, 1, args.length);
+        JudgeWebServer.main(rest);
+        return;
+      }
       JudgeConfig config = parseArgs(args);
       if (config.showHelp) {
         printHelp(out);

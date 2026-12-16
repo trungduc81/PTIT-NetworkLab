@@ -16,6 +16,19 @@ Auto Judge giúp bạn **giữ nguyên 100% mã nguồn Java Client giống khi 
 
 ---
 
+## 1.5. Giao diện trực quan (Không cần gõ CMD)
+
+Nếu bạn không muốn thao tác trên cửa sổ dòng lệnh, chỉ cần **nhấp đúp file `judge-ui.cmd`** trong thư mục `PTIT-NetworkLab` (trên Linux/macOS chạy `sh judge-ui.sh`).
+
+Ứng dụng tự khởi chạy nền (không mở cửa sổ CMD đen) và mở trình duyệt tại `http://127.0.0.1:8765` (chạy 100% offline, chỉ lắng nghe trên `127.0.0.1`):
+
+- **Duyệt & tìm kiếm 163 bài tập:** Lọc nhanh theo `Tất cả`, `TCP`, `UDP`, `RMI`, `SOAP`, xem mô tả đề và mẫu Input/Expected của testcase #1.
+- **Chọn file bằng hộp thoại Windows:** Nhấn nút **Chọn file...** (cho file `.java`) hoặc **Chọn thư mục...** (cho `build/classes`, `target/classes`, `--source-root`, `--lib`) mà không cần gõ đường dẫn.
+- **Chấm bài theo thời gian thực (Live):** Thanh tiến trình và từng testcase (`#01 Accepted`, `#02 Wrong Answer`...) hiển thị ngay lập tức khi đang chạy, có nút **Dừng chấm** và **Chấm lại testcase sai**.
+- **Xem chi tiết lỗi & Lịch sử:** Mở rộng từng testcase để xem Input/Expected/Submitted/Phân tích khác biệt/stdout/stderr, mở trực tiếp `report.html`, xem lại 50 phiên chấm gần nhất và có nút **Tắt Server** khi dùng xong.
+
+---
+
 ## 2. Cách sử dụng qua dòng lệnh (CLI)
 
 Trên Windows dùng `.\judge.cmd`, trên Linux/macOS dùng `sh judge.sh`.

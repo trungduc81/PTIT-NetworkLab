@@ -72,6 +72,7 @@ public final class AutoJudgeTestSuite {
       runTest("TEST-24 Legacy manual server (Lab + Demo)", AutoJudgeTestSuite::test24LegacyManualMode);
       runTest("TEST-25 Testcase repository count integrity (163 / 2952)", AutoJudgeTestSuite::test25CaseCounts);
       runTest("TEST-26 Graceful shutdown / Ctrl+C process cleanup", AutoJudgeTestSuite::test26ShutdownCleanup);
+      runTest("TEST-27 Web UI server APIs & live SSE judging", AutoJudgeTestSuite::test27WebUiEndToEnd);
     } finally {
       deleteRecursively(tempReports);
       deleteRecursively(tempWork);
@@ -594,6 +595,70 @@ public final class AutoJudgeTestSuite {
         if (child.isAlive()) child.destroyForcibly();
       }
       if (judgeProc.isAlive()) judgeProc.destroyForcibly();
+    }
+  }
+
+  private static void test27WebUiEndToEnd() throws Exception {
+    try (judge.JudgeWebServer web = new judge.JudgeWebServer(Path.of(""), FACTORY)) {
+      web.start(18765);
+      String base = web.url();
+      var http = java.net.http.HttpClient.newHttpClient();
+
+      // 1. HTML UI page loads cleanly offline
+      var pageResp =
+          http.send(
+              java.net.http.HttpRequest.newBuilder(java.net.URI.create(base + "/")).GET().build(),
+              java.net.http.HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+      assertEquals(200, pageResp.statusCode(), "GET / status");
+      assertTrue(pageResp.body().contains("PTIT NetworkLab"), "HTML title present");
+
+      // 2. Exercises list returns all 163 exercises
+      var exResp =
+          http.send(
+              java.net.http.HttpRequest.newBuilder(java.net.URI.create(base + "/api/exercises"))
+                  .GET()
+                  .build(),
+              java.net.http.HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+      assertEquals(200, exResp.statusCode(), "GET /api/exercises status");
+      JsonArray exArr = JsonParser.parseString(exResp.body()).getAsJsonArray();
+      assertEquals(163, exArr.size(), "Web UI must serve all 163 exercises");
+
+      // 3. Start a real judge job via POST /api/judge/start
+      JsonObject reqBody = new JsonObject();
+      reqBody.addProperty("questionCode", "C89DAB45");
+      reqBody.addProperty("clientMode", "source");
+      reqBody.addProperty("sourceFile", Path.of("examples/tcp/PrimeSumClient.java").toAbsolutePath().toString());
+      reqBody.addProperty("runMode", "range");
+      reqBody.addProperty("fromTest", 1);
+      reqBody.addProperty("toTest", 3);
+      reqBody.addProperty("noReport", true);
+
+      var startResp =
+          http.send(
+              java.net.http.HttpRequest.newBuilder(java.net.URI.create(base + "/api/judge/start"))
+                  .header("Content-Type", "application/json")
+                  .POST(java.net.http.HttpRequest.BodyPublishers.ofString(reqBody.toString(), StandardCharsets.UTF_8))
+                  .build(),
+              java.net.http.HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+      assertEquals(200, startResp.statusCode(), "POST /api/judge/start status: " + startResp.body());
+      String jobId = JsonParser.parseString(startResp.body()).getAsJsonObject().get("jobId").getAsString();
+
+      // 4. Consume live SSE stream until done
+      var sseResp =
+          http.send(
+              java.net.http.HttpRequest.newBuilder(
+                      java.net.URI.create(base + "/api/judge/stream?jobId=" + jobId))
+                  .GET()
+                  .build(),
+              java.net.http.HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+      assertEquals(200, sseResp.statusCode(), "GET /api/judge/stream status");
+      String stream = sseResp.body();
+      assertTrue(stream.contains("event: compile"), "SSE must emit compile event");
+      assertTrue(stream.contains("event: server_ready"), "SSE must emit server_ready event");
+      assertTrue(stream.contains("event: test"), "SSE must emit test events");
+      assertTrue(stream.contains("event: done"), "SSE must emit done event");
+      assertTrue(stream.contains("\"finalVerdict\":\"ACCEPTED\""), "SSE final verdict ACCEPTED");
+      assertTrue(stream.contains("\"passed\":3"), "SSE passed 3/3");
     }
   }
 

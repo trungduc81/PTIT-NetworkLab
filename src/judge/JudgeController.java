@@ -156,9 +156,15 @@ public final class JudgeController {
       int startupGraceMs = config.effectiveStartupGraceMs(exercise.protocol());
 
       for (TestcaseManager.TestcaseSpec test : selectedTests) {
+        if (Thread.currentThread().isInterrupted()) {
+          break;
+        }
         TestResult result =
             runSingleTestcase(
                 exercise, test, server, compileResult, config.timeoutMs, startupGraceMs);
+        if (Thread.currentThread().isInterrupted()) {
+          break;
+        }
         testResults.add(result);
         cb.onTestDone(result);
       }
