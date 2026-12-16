@@ -149,7 +149,7 @@ public class Lab {
     var in = new DataInputStream(raw);
     var data = new DataOutputStream(out);
     switch (protocol) {
-      case "TCP2206":
+      case "TCP806", "TCP2206":
         {
           byte[] header = new byte[code.length() + 1];
           var name = new ByteArrayOutputStream();
@@ -162,6 +162,8 @@ public class Lab {
           check(name.toString(UTF_8) + ";" + new String(header, 1, code.length(), UTF_8));
           out.write(input.getAsString().getBytes(UTF_8));
           out.flush();
+          // A raw byte exercise sends one prompt. EOF delimits it without adding a newline.
+          s.shutdownOutput();
           return new String(in.readNBytes(65536), UTF_8);
         }
       case "TCP2207":
@@ -335,6 +337,13 @@ public class Lab {
         JsonParser.parseString(Files.readString(Path.of("cases", code + ".json")))
             .getAsJsonObject();
     protocol = exercise.get("protocol").getAsString();
+    if (args.length > 2) {
+      if (args.length != 3 || !Set.of("TCP806", "TCP2206").contains(protocol)
+          || !Set.of("806", "2206").contains(args[2])) {
+        throw new IllegalArgumentException("Chỉ TCP Byte Stream hỗ trợ chọn cổng 806 hoặc 2206");
+      }
+      protocol = "TCP" + args[2];
+    }
     task = exercise.get("task").getAsString();
     var tests = exercise.getAsJsonArray("tests");
     number = args.length > 1 ? Integer.parseInt(args[1]) : 1;

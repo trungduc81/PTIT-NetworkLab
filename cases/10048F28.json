@@ -1,0 +1,87 @@
+{
+  "code": "10048F28",
+  "protocol": "TCP806",
+  "task": "Chuỗi con liên tiếp dài nhất không lặp ký tự, phân biệt hoa thường. Chọn đoạn đầu tiên nếu hòa. Gửi chuỗi;độ dài.",
+  "tests": [
+    {
+      "input": "abcabcbb",
+      "expected": "abc;3"
+    },
+    {
+      "input": "a",
+      "expected": "a;1"
+    },
+    {
+      "input": "zzzzzz",
+      "expected": "z;1"
+    },
+    {
+      "input": "abcdef",
+      "expected": "abcdef;6"
+    },
+    {
+      "input": "abba",
+      "expected": "ab;2"
+    },
+    {
+      "input": "pwwkew",
+      "expected": "wke;3"
+    },
+    {
+      "input": "dvdf",
+      "expected": "vdf;3"
+    },
+    {
+      "input": "tmmzuxt",
+      "expected": "mzuxt;5"
+    },
+    {
+      "input": "aAabB",
+      "expected": "AabB;4"
+    },
+    {
+      "input": "12345123456",
+      "expected": "123456;6"
+    },
+    {
+      "input": "abccdefg",
+      "expected": "cdefg;5"
+    },
+    {
+      "input": "abcdeaa",
+      "expected": "abcde;5"
+    },
+    {
+      "input": "a b a",
+      "expected": "a b;3"
+    },
+    {
+      "input": "foo!bar?",
+      "expected": "o!bar?;6"
+    },
+    {
+      "input": "a0A0b1B",
+      "expected": "A0b1B;5"
+    },
+    {
+      "input": "xyzzxy",
+      "expected": "xyz;3"
+    },
+    {
+      "input": "abacadaeaf",
+      "expected": "bac;3"
+    },
+    {
+      "input": "anviaj",
+      "expected": "nviaj;5"
+    },
+    {
+      "input": "abcdefghijklmnopqrstuvwxyz",
+      "expected": "abcdefghijklmnopqrstuvwxyz;26"
+    },
+    {
+      "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabcdefghij",
+      "expected": "abcdefghij;10"
+    }
+  ]
+}

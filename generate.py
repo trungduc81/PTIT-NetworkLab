@@ -19,7 +19,8 @@ def save(code, protocol, title, examples, solve):
     Path(f"cases/{code}.json").write_text(
         json.dumps(record, indent=2, ensure_ascii=False), encoding="utf8"
     )
-    index.append(f"| {code} | {protocol} | {len(tests)} | {title} |")
+    description = title.replace("|", "&#124;")
+    index.append(f"| {code} | {protocol} | {len(tests)} | {description} |")
 
 
 def csv(values):
@@ -42,22 +43,197 @@ def second(s):
     return csv([value, a.index(value)])
 
 
+def longest_unique(text):
+    last_seen = {}
+    start = 0
+    best = ""
+    for end, char in enumerate(text):
+        start = max(start, last_seen.get(char, -1) + 1)
+        last_seen[char] = end
+        if end - start + 1 > len(best):
+            best = text[start : end + 1]
+    return f"{best};{len(best)}"
+
+
+def collatz(text):
+    n = int(text)
+    sequence = [n]
+    while n != 1:
+        n = n // 2 if n % 2 == 0 else 3 * n + 1
+        sequence.append(n)
+    return f"{' '.join(map(str, sequence))}; {len(sequence)}"
+
+
+def parity_groups(text):
+    values = sorted(integers(text))
+    even = [n for n in values if n % 2 == 0]
+    odd = [n for n in values if n % 2 != 0]
+    return f"{even};{odd}"
+
+
+def longest_increasing_run(text):
+    values = integers(text)
+    best = length = 1
+    for left, right in zip(values, values[1:]):
+        length = length + 1 if left < right else 1
+        best = max(best, length)
+    return str(best)
+
+
+# The first twelve inputs keep their original DB-Lab case numbers.
 nums = ["1,3,9,19,33,20", "1,2", "8,6,4", "-5,-3,-9", "1,8,5,6,2"] + [
     csv(rng.sample(range(100), n)) for n in range(4, 11)
 ]
 save(
+    "MzVo8JlW",
+    "TCP2206",
+    "Dãy CSV. Trả số lớn thứ hai phân biệt và vị trí đầu tiên từ 0, dạng số,vị trí.",
+    nums + [
+        "100,99",
+        "-1,0,-3,-2",
+        "12,4,19,12,5",
+        "7,7,4,3",
+        "9,2,8,8,9",
+        "2147483647,0,-2147483648",
+        "-100,-200,-10,-20",
+        csv(range(40)),
+    ],
+    second,
+)
+save(
+    "C64967DD",
+    "TCP806",
+    "Cộng các số nguyên ngăn cách bằng dấu |. Gửi tổng ở dạng thập phân.",
+    [
+        "2|5|9|11",
+        "0",
+        "42",
+        "-17",
+        "1|2",
+        "4|4|4|4",
+        "0|0|0",
+        "1|-1",
+        "-5|-7|-9",
+        "-30|2|0|50",
+        "99|100|1000",
+        "12|34|-56|78|-90",
+        "1000000|-999999",
+        "2147483646|1",
+        "-2147483647|-1",
+        "100|0|-100|0",
+        "6|28|496|8128",
+        "8|16|32|64|128|256",
+        "|".join(map(str, range(1, 51))),
+        "|".join(map(str, range(-25, 26))),
+    ],
+    lambda text: str(sum(int(value) for value in text.split("|"))),
+)
+save(
+    "10048F28",
+    "TCP806",
+    "Chuỗi con liên tiếp dài nhất không lặp ký tự, phân biệt hoa thường. Chọn đoạn đầu tiên nếu hòa. Gửi chuỗi;độ dài.",
+    [
+        "abcabcbb",
+        "a",
+        "zzzzzz",
+        "abcdef",
+        "abba",
+        "pwwkew",
+        "dvdf",
+        "tmmzuxt",
+        "aAabB",
+        "12345123456",
+        "abccdefg",
+        "abcdeaa",
+        "a b a",
+        "foo!bar?",
+        "a0A0b1B",
+        "xyzzxy",
+        "abacadaeaf",
+        "anviaj",
+        "abcdefghijklmnopqrstuvwxyz",
+        "a" * 80 + "bcdefghij",
+    ],
+    longest_unique,
+)
+save(
+    "2B3A6510",
+    "TCP806",
+    "Dãy Collatz, 1 ≤ n < 400. Chẵn chia 2, lẻ nhân 3 cộng 1, dừng ở 1. Gửi các số cách nhau một khoảng trắng rồi dấu chấm phẩy, một khoảng trắng và số phần tử kể cả n và 1.",
+    [str(n) for n in (7, 1, 2, 3, 4, 5, 6, 8, 9, 16, 19, 27, 31, 64, 97, 128, 256, 327, 398, 399)],
+    collatz,
+)
+save(
     "wGOKKH43",
     "TCP2206",
-    "Dãy CSV. Trả khoảng cách nhỏ nhất và cặp tăng dần lớn nhất đạt nó, dạng d,x,y.",
-    nums,
+    "Dãy CSV. Trả khoảng cách nhỏ nhất và cặp tăng dần lớn nhất đạt nó, dạng d,x,y. Hai phần tử trùng nhau có khoảng cách 0.",
+    nums + [
+        "99,3",
+        "4,4",
+        "9,3,9,3,7",
+        "-12,-3,-8,-7,-4",
+        "0,-1,1",
+        "7,1000,2,999,3",
+        "-1000000,1000000",
+        csv(range(100, 0, -5)),
+    ],
     nearest,
 )
 save(
-    "MzVo8JlW",
-    "TCP2206",
-    "Dãy CSV. Trả số lớn thứ hai và vị trí từ 0, dạng số,vị trí.",
-    nums,
-    second,
+    "A63D9404",
+    "TCP806",
+    "Dãy CSV. Tách chẵn và lẻ, sắp tăng từng nhóm, giữ phần tử trùng. Gửi dạng [2, 4];[1, 3], nhóm rỗng là [].",
+    [
+        "2,15,4,3,6,8,10,7,1",
+        "0",
+        "1",
+        "2",
+        "8,4,6,2",
+        "7,5,3,1",
+        "1,2",
+        "3,3,4,4,1,0",
+        "0,0,0",
+        "-5,-2,3,0,6,-1",
+        "-11,-3,-8,-4",
+        "-7,-7,-2,-2",
+        "12,3,100,21,2,15",
+        "1,2,3,4,5,6",
+        "6,5,4,3,2,1",
+        "2147483647,-2147483648,0",
+        "20,10,5,11,15,22",
+        "99,1,87,44,39,4,25",
+        csv(range(-10, 11)),
+        csv(range(50, 0, -1)),
+    ],
+    parity_groups,
+)
+save(
+    "76B68B3B",
+    "TCP806",
+    "Dãy CSV. Gửi số phần tử của đoạn liên tiếp tăng nghiêm ngặt dài nhất.",
+    [
+        "5,10,20,25,4,3,2,1",
+        "7",
+        "1,2",
+        "9,1",
+        "2,2,2,2",
+        "1,2,3,4,5",
+        "5,4,3,2,1",
+        "8,7,1,2,3,4",
+        "9,1,2,3,0",
+        "-8,-6,-3,-1",
+        "5,6,1,2",
+        "1,1,2,3,3",
+        "4,5,4,5,4,5",
+        "2,3,4,-2,-1,0,1",
+        "0,1,2,2,1,0",
+        "7,-3,-2,-1,0,1,-4",
+        "-5,-4,-9,-7,-6",
+        "2147483647,-2147483648,0,1",
+        csv(range(50)),
+        csv(range(50, 0, -1)),
+    ],
+    longest_increasing_run,
 )
 save(
     "0raOHJkT",
