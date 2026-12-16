@@ -155,18 +155,41 @@ public final class JudgeController {
 
       int startupGraceMs = config.effectiveStartupGraceMs(exercise.protocol());
 
-      for (TestcaseManager.TestcaseSpec test : selectedTests) {
-        if (Thread.currentThread().isInterrupted()) {
-          break;
+      // Reuse one warm child JVM across testcases when running 2+ testcases (6x-10x faster)
+      WarmClientSession warmSession = null;
+      if (selectedTests.size() > 1) {
+        try {
+          warmSession =
+              new WarmClientSession(
+                  config.projectRoot,
+                  null,
+                  compileResult.runtimeClasspath(),
+                  compileResult.mainClass(),
+                  List.of(),
+                  null);
+        } catch (Exception ignored) {
+          warmSession = null;
         }
-        TestResult result =
-            runSingleTestcase(
-                exercise, test, server, compileResult, config.timeoutMs, startupGraceMs);
-        if (Thread.currentThread().isInterrupted()) {
-          break;
+      }
+
+      try {
+        for (TestcaseManager.TestcaseSpec test : selectedTests) {
+          if (Thread.currentThread().isInterrupted()) {
+            break;
+          }
+          TestResult result =
+              runSingleTestcase(
+                  exercise, test, server, compileResult, warmSession, config.timeoutMs, startupGraceMs);
+          if (Thread.currentThread().isInterrupted()) {
+            break;
+          }
+          testResults.add(result);
+          cb.onTestDone(result);
         }
-        testResults.add(result);
-        cb.onTestDone(result);
+      } finally {
+        if (warmSession != null) {
+          warmSession.close();
+        }
       }
     }
 
@@ -197,6 +220,7 @@ public final class JudgeController {
       TestcaseManager.TestcaseSpec test,
       NetworkServer server,
       ClientCompiler.CompileResult compileResult,
+      WarmClientSession warmSession,
       int timeoutMs,
       int startupGraceMs) {
     TestContext ctx =
@@ -210,12 +234,14 @@ public final class JudgeController {
     server.activateTest(ctx);
     try {
       ClientRunner.RunResult run =
-          runner.run(
-              compileResult.runtimeClasspath(),
-              compileResult.mainClass(),
-              ctx,
-              timeoutMs,
-              startupGraceMs);
+          warmSession != null
+              ? warmSession.runTest(ctx, timeoutMs, startupGraceMs)
+              : runner.run(
+                  compileResult.runtimeClasspath(),
+                  compileResult.mainClass(),
+                  ctx,
+                  timeoutMs,
+                  startupGraceMs);
 
       ServerOutcome outcome = awaitOutcomeBriefly(ctx, run.timedOut());
       return evaluateVerdict(exercise, test, ctx, run, outcome, timeoutMs);

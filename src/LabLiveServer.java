@@ -53,6 +53,7 @@ import judge.TestContext;
 import judge.TestResult;
 import judge.TestcaseManager;
 import judge.Verdict;
+import judge.WarmClientSession;
 
 /**
  * Default-package DB-PTIT live server with automatic 20-case replay.
@@ -199,6 +200,7 @@ public final class LabLiveServer implements LivePracticeServerFactory {
       Thread t = replayThread.getAndSet(null);
       if (t != null) {
         ClientRunner.destroyAllActiveProcesses();
+        WarmClientSession.destroyAllWorkers();
         t.interrupt();
       }
       TestContext ctx = replayContext.getAndSet(null);
@@ -440,40 +442,67 @@ public final class LabLiveServer implements LivePracticeServerFactory {
                               : null;
                       List<String> cmd = captured.buildCommand();
 
-                      for (int idx = 2; idx <= total; idx++) {
-                        if (!serverRunning.get() || Thread.currentThread().isInterrupted()) {
-                          break;
-                        }
-                        TestcaseManager.TestcaseSpec spec = exercise.tests().get(idx - 1);
-                        TestContext ctx =
-                            new TestContext(
-                                spec.index(),
-                                spec.input(),
-                                spec.expected(),
-                                exercise.epsilon(),
-                                exercise.expectedObjectType());
-
-                        synchronized (Lab.class) {
-                          setActiveTestLocked(idx);
-                          Lab.judgeContext = ctx;
-                          replayContext.set(ctx);
-                        }
-
+                      boolean useWarmWorker =
+                          captured.mainTarget() != null
+                              && !captured.mainTarget().endsWith(".java");
+                      WarmClientSession warmSession = null;
+                      if (useWarmWorker) {
                         try {
-                          ClientRunner.RunResult run =
-                              runner.runCommand(cmd, workDir, ctx, IO_TIMEOUT_MS, startupGrace);
-                          ServerOutcome outcome = awaitOutcomeBriefly(ctx, run.timedOut());
-                          TestResult tr =
-                              JudgeController.evaluateVerdict(
-                                  exercise, spec, ctx, run, outcome, IO_TIMEOUT_MS);
-                          results.add(tr);
-                          emitUpdate();
-                        } finally {
-                          synchronized (Lab.class) {
-                            replayContext.compareAndSet(ctx, null);
-                            if (Lab.judgeContext == ctx) Lab.judgeContext = null;
+                          warmSession =
+                              new WarmClientSession(
+                                  Path.of("").toAbsolutePath(),
+                                  captured.javaExecutable(),
+                                  captured.classpath(),
+                                  captured.mainTarget(),
+                                  captured.programArgs(),
+                                  workDir);
+                        } catch (Exception ignored) {
+                          warmSession = null;
+                        }
+                      }
+
+                      try {
+                        for (int idx = 2; idx <= total; idx++) {
+                          if (!serverRunning.get() || Thread.currentThread().isInterrupted()) {
+                            break;
                           }
-                          ctx.close();
+                          TestcaseManager.TestcaseSpec spec = exercise.tests().get(idx - 1);
+                          TestContext ctx =
+                              new TestContext(
+                                  spec.index(),
+                                  spec.input(),
+                                  spec.expected(),
+                                  exercise.epsilon(),
+                                  exercise.expectedObjectType());
+
+                          synchronized (Lab.class) {
+                            setActiveTestLocked(idx);
+                            Lab.judgeContext = ctx;
+                            replayContext.set(ctx);
+                          }
+
+                          try {
+                            ClientRunner.RunResult run =
+                                warmSession != null
+                                    ? warmSession.runTest(ctx, IO_TIMEOUT_MS, startupGrace)
+                                    : runner.runCommand(cmd, workDir, ctx, IO_TIMEOUT_MS, startupGrace);
+                            ServerOutcome outcome = awaitOutcomeBriefly(ctx, run.timedOut());
+                            TestResult tr =
+                                JudgeController.evaluateVerdict(
+                                    exercise, spec, ctx, run, outcome, IO_TIMEOUT_MS);
+                            results.add(tr);
+                            emitUpdate();
+                          } finally {
+                            synchronized (Lab.class) {
+                              replayContext.compareAndSet(ctx, null);
+                              if (Lab.judgeContext == ctx) Lab.judgeContext = null;
+                            }
+                            ctx.close();
+                          }
+                        }
+                      } finally {
+                        if (warmSession != null) {
+                          warmSession.close();
                         }
                       }
 
