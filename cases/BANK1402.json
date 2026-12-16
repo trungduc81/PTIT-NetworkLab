@@ -1,7 +1,9 @@
 {
   "code": "BANK1402",
   "protocol": "TCP809",
+  "section": "1.4 TCP Object Stream",
   "task": "TCP.Laptop. Đổi chỗ từ đầu và cuối trong name. Đảo chữ số của quantity rồi đọc lại dưới dạng số nguyên.",
+  "statement": "Câu 2: Thông tin sản phẩm vì một lý do nào đó đã bị sửa đổi thành không đúng, cụ thể:\n\n• Tên sản phẩm bị đổi ngược từ đầu tiên và từ cuối cùng, ví dụ: “lenovo thinkpad T520” bị chuyển thành “T520 thinkpad lenovo”\n• Số lượng sản phẩm cũng bị đảo ngược giá trị, ví dụ từ 9981 thành 1899\n\nMột chương trình server cho phép kết nối qua giao thức TCP tại cổng 809 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương trình client tương tác với server sử dụng các luồng đối tượng (ObjectInputStream / ObjectOutputStream) để gửi/nhận và sửa các thông tin bị sai của sản phẩm. Chi tiết dưới đây:\n\nĐối tượng trao đổi là thể hiện của lớp Laptop được mô tả như sau\n\n• Tên đầy đủ của lớp: TCP.Laptop\n• Các thuộc tính: id int, code String, name String, quantity int\n• Hàm khởi tạo đầy đủ các thuộc tính được liệt kê ở trên\n• Trường dữ liệu: private static final long serialVersionUID = 20150711L;\n\nTương tác với server theo kịch bản\n\na. Gửi đối tượng là chuỗi chứa mã sinh viên và mã câu hỏi với định dạng \"studentCode;qCode\". Ví dụ: \"B15DCCN999;5AD2B818\"\n\nb. Nhận một đối tượng là thể hiện của lớp Laptop từ server\n\nc. Sửa các thông tin sai của sản phẩm về tên và số lượng. Gửi đối tượng vừa được sửa sai lên server\n\nd. Đóng socket và kết thúc chương trình.",
   "tests": [
     {
       "input": {

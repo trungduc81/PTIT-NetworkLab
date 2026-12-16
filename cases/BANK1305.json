@@ -1,7 +1,9 @@
 {
   "code": "BANK1305",
   "protocol": "TCP808",
+  "section": "1.3 TCP Character Stream",
   "task": "Liệt kê chữ và số lặp, phân biệt hoa thường, theo lần đầu xuất hiện. Gửi dạng a:2,X:3, có dấu phẩy cuối. Gửi dòng rỗng nếu thiếu.",
+  "statement": "Câu 5: Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 808 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương trình client tương tác với server sử dụng các luồng ký tự (BufferedWriter/BufferedReader) theo kịch bản sau:\n\na. Gửi một chuỗi gồm mã sinh viên và mã câu hỏi với định dạng \"studentCode;qCode\". Ví dụ: \"B15DCCN999;BAA62945\"\n\nb. Nhận một chuỗi ngẫu nhiên từ server. Ví dụ: dgUOo ch2k22ldsOo\n\nc. Liệt kê các ký tự (là chữ hoặc số) xuất hiện nhiều hơn một lần trong chuỗi và số lần xuất hiện của chúng và gửi lên server. Ví dụ: d:2,O:2,o:2,2:3,\n\nd. Đóng kết nối và kết thúc chương trình.",
   "tests": [
     {
       "input": "x1XXx 11",

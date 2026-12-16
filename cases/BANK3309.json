@@ -1,7 +1,9 @@
 {
   "code": "BANK3309",
   "protocol": "RMICharacterService",
+  "section": "3.3 RMI Character",
   "task": "Nhận chuỗi JSON phẳng. Tách cặp theo chỉ số từ 0, nhóm chẵn trước lẻ sau, giữ thứ tự. Gửi dạng a: 1, c: 3; b: 2.",
+  "statement": "Câu 9: Một chương trình (tạm gọi là RMI Server) cung cấp giao diện cho phép triệu gọi từ xa để xử lý chuỗi.\n\nGiao diện từ xa:\n\npublic interface CharacterService extends Remote {\n\n    public String requestCharacter(String studentCode, String qCode) throws RemoteException;\n\n    public void submitCharacter(String studentCode, String qCode, String strSubmit) throws RemoteException;\n\n}\n\nTrong đó:\n\n• Interface CharacterService được viết trong package RMI.\n• Đối tượng cài đặt giao diện từ xa CharacterService được đăng ký với RegistryServer với tên là: RMICharacterService.\n\nYêu cầu: Viết chương trình tại máy trạm (RMI client) để thực hiện các công việc sau với chuỗi được nhận từ RMI Server:\n\na. Triệu gọi phương thức requestCharacter để nhận chuỗi JSON ngẫu nhiên từ server với định dạng: \"Chuỗi JSON đầu vào\".\n\nb. Phân tích cú pháp chuỗi JSON nhận được và trích xuất các cặp key: value dựa trên vị trí của chúng:\n\n• Các cặp key: value ở vị trí chẵn sẽ được đưa vào chuỗi đầu tiên.\n• Các cặp key: value ở vị trí lẻ sẽ được đưa vào chuỗi thứ hai.\n• Hai chuỗi kết quả sẽ được nối với nhau và phân tách bởi dấu ;\n\nVí dụ: Chuỗi JSON ban đầu {\"name\": \"Alice\", \"age\": 25, \"city\": \"Wonderland\", \"country\": \"Fictionland\"} -> Kết quả trích xuất: \"name: Alice, city: Wonderland; age: 25, country: Fictionland\".\n\nc. Triệu gọi phương thức submitCharacter để gửi chuỗi kết quả trích xuất đã được định dạng trở lại server.\n\nd. Kết thúc chương trình client.",
   "tests": [
     {
       "input": "{\"name\": \"An\", \"age\": 23, \"city\": \"Ha Noi\", \"id\": 1}",

@@ -1,7 +1,9 @@
 {
   "code": "BANK1208",
   "protocol": "TCP807",
+  "section": "1.2 TCP Data Stream",
   "task": "Nhận int không âm. Gửi hai UTF lần lượt là bát phân và thập lục phân, dùng A–F in hoa.",
+  "statement": "Câu 8: Một chương trình server cho phép kết nối qua TCP tại cổng 807 (hỗ trợ thời gian liên lạc tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu xây dựng chương trình client thực hiện giao tiếp với server sử dụng luồng data (DataInputStream/DataOutputStream) để trao đổi thông tin theo thứ tự:\n\na. Gửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\". Ví dụ: \"B10DCCN001;A1B2C3D4\"\n\nb. Nhận một số nguyên hệ thập phân từ server. Ví dụ: 255\n\nc. Chuyển đổi số nguyên nhận được sang hai hệ cơ số 8 và 16. Gửi lần lượt chuỗi kết quả lên server. Ví dụ: Với số 255 hệ thập phân, kết quả gửi lên sẽ là hai chuỗi \"377\" và \"FF\".\n\nd. Đóng kết nối và kết thúc chương trình.",
   "tests": [
     {
       "input": 255,

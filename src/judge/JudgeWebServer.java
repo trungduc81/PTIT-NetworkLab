@@ -175,10 +175,12 @@ public final class JudgeWebServer implements AutoCloseable {
         o.addProperty("code", s.code());
         o.addProperty("protocol", s.protocol());
         o.addProperty("protocolDisplayName", TestcaseManager.protocolDisplayName(s.protocol()));
+        o.addProperty("section", s.section());
         o.addProperty("group", protocolGroup(s.protocol()));
         o.addProperty("defaultPort", TestcaseManager.resolveDefaultPort(s.protocol()));
         o.addProperty("task", s.task());
         o.addProperty("testCount", s.testCount());
+        o.addProperty("hasStatement", s.hasStatement());
         arr.add(o);
       }
       sendJson(ex, 200, arr);
@@ -324,7 +326,9 @@ public final class JudgeWebServer implements AutoCloseable {
     root.addProperty("serverOnline", true);
     root.addProperty("status", snap.status());
     root.addProperty("questionCode", snap.questionCode());
+    root.addProperty("section", snap.section());
     root.addProperty("task", snap.task());
+    root.addProperty("statement", snap.statement());
     root.addProperty("protocol", snap.protocol());
     root.addProperty("protocolDisplayName", snap.protocolDisplayName());
     root.addProperty("endpoint", snap.endpoint());

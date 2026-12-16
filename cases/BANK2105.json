@@ -1,7 +1,9 @@
 {
   "code": "BANK2105",
   "protocol": "UDP807",
+  "section": "2.1 UDP Data",
   "task": "Nhận 50 số nguyên cách nhau bằng dấu phẩy. Gửi max,min.",
+  "statement": "Câu 5: Một chương trình server cho phép giao tiếp qua giao thức UDP tại cổng 807. Yêu cầu là xây dựng một chương trình client trao đổi thông tin với server theo kịch bản:\n\na. Gửi thông điệp là một chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng “;studentCode;qCode”. Ví dụ: “;B15DCCN001;DC73CA2E”\n\nb. Nhận thông điệp là một chuỗi từ server theo định dạng “requestId;a1,a2,...,a50” với requestId là chuỗi ngẫu nhiên duy nhất; a1 -> a50 là 50 số nguyên ngẫu nhiên\n\nc. Thực hiện tìm giá trị lớn nhất và giá trị nhỏ nhất thông điệp trong a1 -> a50 và gửi thông điệp lên lên server theo định dạng “requestId;max,min”\n\nd. Đóng socket và kết thúc chương trình.",
   "tests": [
     {
       "input": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50",

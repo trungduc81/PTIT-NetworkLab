@@ -19,7 +19,9 @@ public final class TestcaseManager {
   public record ExerciseSpec(
       String code,
       String protocol,
+      String section,
       String task,
+      String statement,
       int defaultPort,
       JsonObject meta,
       List<TestcaseSpec> tests) {
@@ -74,7 +76,8 @@ public final class TestcaseManager {
     }
   }
 
-  public record ExerciseSummary(String code, String protocol, String task, int testCount) {}
+  public record ExerciseSummary(
+      String code, String protocol, String section, String task, int testCount, boolean hasStatement) {}
 
   private final Path casesDir;
 
@@ -95,7 +98,9 @@ public final class TestcaseManager {
     JsonObject obj =
         JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject();
     String protocol = obj.get("protocol").getAsString();
+    String section = obj.has("section") && !obj.get("section").isJsonNull() ? obj.get("section").getAsString() : "";
     String task = obj.get("task").getAsString();
+    String statement = obj.has("statement") && !obj.get("statement").isJsonNull() ? obj.get("statement").getAsString() : "";
     JsonObject meta = obj.has("meta") ? obj.getAsJsonObject("meta") : new JsonObject();
     JsonArray testsArray = obj.getAsJsonArray("tests");
     List<TestcaseSpec> tests = new ArrayList<>(testsArray.size());
@@ -104,7 +109,7 @@ public final class TestcaseManager {
       tests.add(new TestcaseSpec(i + 1, t.get("input"), t.get("expected")));
     }
     int defaultPort = resolveDefaultPort(protocol);
-    return new ExerciseSpec(code, protocol, task, defaultPort, meta, List.copyOf(tests));
+    return new ExerciseSpec(code, protocol, section, task, statement, defaultPort, meta, List.copyOf(tests));
   }
 
   public List<ExerciseSummary> listExercises() throws IOException {
@@ -120,12 +125,16 @@ public final class TestcaseManager {
         JsonObject obj =
             JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8))
                 .getAsJsonObject();
+        String sec = obj.has("section") && !obj.get("section").isJsonNull() ? obj.get("section").getAsString() : "";
+        boolean hasStmt = obj.has("statement") && !obj.get("statement").isJsonNull() && !obj.get("statement").getAsString().isBlank();
         result.add(
             new ExerciseSummary(
                 obj.get("code").getAsString(),
                 obj.get("protocol").getAsString(),
+                sec,
                 obj.get("task").getAsString(),
-                obj.getAsJsonArray("tests").size()));
+                obj.getAsJsonArray("tests").size(),
+                hasStmt));
       }
     }
     return result;

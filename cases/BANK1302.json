@@ -1,7 +1,9 @@
 {
   "code": "BANK1302",
   "protocol": "TCP808",
+  "section": "1.3 TCP Character Stream",
   "task": "Gửi hai dòng gồm từ dài nhất đầu tiên và vị trí bắt đầu tính từ 0 trong dòng gốc. Tách từ theo khoảng trắng.",
+  "statement": "Câu 2: Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 808 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu là xây dựng một chương trình client thực hiện kết nối tới server và sử dụng luồng ký tự (BufferedWriter/BufferedReader) để trao đổi thông tin theo kịch bản sau:\n\na. Gửi một chuỗi gồm mã sinh viên và mã câu hỏi với định dạng \"studentCode;qCode\". Ví dụ: \"B15DCCN999;A1B2C3D4\".\n\nb. Nhận từ server một chuỗi ngẫu nhiên.\n\nc. Xử lý chuỗi đã nhận theo các bước sau.\n- Tìm từ dài nhất trong trong chuỗi ngẫu nhiên (từ được xác định là chuỗi con phân tách bởi khoảng trắng).\n- Xác định vị trí bắt đầu của từ dài nhất đó trong chuỗi ban đầu.\n\nd. Gửi lần lượt hai giá trị lên server\n- Từ dài nhất xuất hiện trong chuỗi.\n- Vị trí bắt đầu của từ trong chuỗi ban đầu.\n\ne. Đóng kết nối và kết thúc chương trình.",
   "tests": [
     {
       "input": "we write programs",

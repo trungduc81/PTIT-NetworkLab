@@ -1,7 +1,9 @@
 {
   "code": "C64967DD",
   "protocol": "TCP806",
+  "section": "1.1 TCP Byte Stream",
   "task": "Cộng các số nguyên ngăn cách bằng dấu |. Gửi tổng ở dạng thập phân.",
+  "statement": "Câu 2: Một chương trình server hỗ trợ kết nối qua giao thức TCP tại cổng 806 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu xây dựng chương trình client thực hiện kết nối tới server trên sử dụng luồng byte dữ liệu (InputStream/OutputStream) để trao đổi thông tin theo thứ tự:\n\na. Gửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\". Ví dụ: \"B16DCCN999;C64967DD\"\n\nb. Nhận dữ liệu từ server là một chuỗi gồm các giá trị nguyên được phân tách với nhau bằng \"|\" . Ex: 2|5|9|11\n\nc. Thực hiện tìm giá trị tổng của các số nguyên trong chuỗi và gửi lên server. Ex: 27\n\nd. Đóng kết nối và kết thúc.",
   "tests": [
     {
       "input": "2|5|9|11",

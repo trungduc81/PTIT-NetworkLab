@@ -1,7 +1,9 @@
 {
   "code": "BANK1406",
   "protocol": "TCP809",
+  "section": "1.4 TCP Object Stream",
   "task": "TCP.EmployeePerformance. Tính avgScore kiểu float từ monthlyScores. Gán rating lần lượt Excellent, Good, Average, Poor theo ngưỡng từ 90, từ 75, từ 60 hoặc dưới 60.",
+  "statement": "Câu 6: Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 809 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu là xây dựng một chương trình client tương tác với server sử dụng các luồng đối tượng (ObjectOutputStream/ObjectInputStream) theo kịch bản dưới đây:\n\nBiết rằng lớp TCP.EmployeePerformance gồm các thuộc tính (id int, name String, monthlyScores List<Integer>, avgScore float, rating String) và trường dữ liệu private static final long serialVersionUID = 20220915L.\n\na. Gửi đối tượng là một chuỗi gồm mã sinh viên và mã câu hỏi với định dạng \"studentCode;qCode\". Ví dụ: \"B15DCCN999;E1234FG\"\n\nb. Nhận một đối tượng là thể hiện của lớp TCP.EmployeePerformance từ server. Thực hiện tính toán điểm trung bình avgScore từ danh sách điểm hàng tháng monthlyScores, và xác định rating của nhân viên theo quy tắc:\n\n• Nếu avgScore >= 90, gán rating là \"Excellent\".\n• Nếu avgScore >= 75 và < 90, gán rating là \"Good\".\n• Nếu avgScore >= 60 và < 75, gán rating là \"Average\".\n• Nếu avgScore < 60, gán rating là \"Poor\".\n\nc. Gửi đối tượng đã được cập nhật avgScore và rating lên server.\n\nd. Đóng kết nối và kết thúc chương trình.",
   "tests": [
     {
       "input": {

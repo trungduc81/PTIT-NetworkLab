@@ -1,7 +1,9 @@
 {
   "code": "BANK1307",
   "protocol": "TCP808",
+  "section": "1.3 TCP Character Stream",
   "task": "Sắp từ tăng theo String.compareTo, phân biệt hoa thường. Nối bằng một khoảng trắng.",
+  "statement": "Câu 7: Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 808 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu là xây dựng một chương trình client thực hiện kết nối tới server và sử dụng luồng ký tự (BufferedWriter/BufferedReader) để trao đổi thông tin theo kịch bản sau:\n\na. Gửi một chuỗi gồm mã sinh viên và mã câu hỏi với định dạng \"studentCode;qCode\". Ví dụ: \"B15DCCN999;X1107ABC\".\n\nb. Nhận từ server một chuỗi ngẫu nhiên chứa nhiều từ, các từ phân tách bởi khoảng trắng.\n\nc. Thực hiện các bước xử lý:\n- Tách chuỗi thành các từ dựa trên khoảng trắng.\n- Sắp xếp các từ theo thứ tự từ điển (có phân biệt chữ cái hoa thường).\n\nd. Gửi lại chuỗi đã sắp xếp theo thứ tự từ điển lên server.\n\ne. Đóng kết nối và kết thúc chương trình.",
   "tests": [
     {
       "input": "zoo Cat apple Zoo cat",

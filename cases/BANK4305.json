@@ -1,7 +1,9 @@
 {
   "code": "BANK4305",
   "protocol": "ObjectService",
+  "section": "4.3 SOAP Object",
   "task": "requestListOrder → submitListOrder. Giữ đơn hàng của khách có tổng amount cao nhất, tính mọi trạng thái. Hòa thì chọn khách xuất hiện trước. Giữ thứ tự gốc.",
+  "statement": "Câu hỏi 5: Một dịch vụ web được định nghĩa và mô tả trong tệp ObjectService?wsdl, được triển khai trên server để xử lý các bài toán với đối tượng.\n\nYêu cầu: Viết chương trình tại máy trạm (WS client) để giao tiếp với ObjectService thực hiện các công việc sau:\n\na. Triệu gọi phương thức requestObject với tham số đầu vào là mã sinh viên (studentCode) và mã câu hỏi (qCode) để nhận về danh sách đối tượng WS.Order từ server. Mỗi đối tượng Order có các thuộc tính:\n• customerId: kiểu String, đại diện cho mã khách hàng.\n• amount: kiểu float, đại diện cho giá trị của đơn hàng.\n• status: kiểu String, đại diện cho trạng thái của đơn hàng, với các trạng thái có thể là \"completed\", \"pending\", hoặc \"canceled\".\n\nb. Thực hiện lọc và chỉ giữ lại các hóa đơn của khách hàng có tổng giá trị đơn hàng cao nhất\n\nc. Triệu gọi phương thức submitObject(String studentCode, String qCode, List<Object> data) để gửi danh sách hóa đơn của khách hàng có tổng giá trị đơn hàng cao nhất.\n\nd. Kết thúc chương trình client.",
   "tests": [
     {
       "input": [

@@ -262,7 +262,9 @@ public final class LabLiveServer implements LivePracticeServerFactory {
       return new RunSnapshot(
           runStatus,
           exercise.code(),
+          exercise.section(),
           exercise.task(),
+          exercise.statement(),
           exercise.protocol(),
           exercise.protocolDisplayName(),
           endpointDescription(),

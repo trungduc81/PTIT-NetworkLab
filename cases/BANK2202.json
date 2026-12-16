@@ -1,7 +1,9 @@
 {
   "code": "BANK2202",
   "protocol": "UDP808",
+  "section": "2.2 UDP Character",
   "task": "Nhận b1,b2 là hai số nhị phân không dấu. Gửi tổng ở dạng thập phân.",
+  "statement": "Câu 2: Một chương trình server cho phép giao tiếp qua giao thức UDP tại cổng 808. Yêu cầu là xây dựng một chương trình client trao đổi thông tin với server theo kịch bản:\n\na. Gửi thông điệp là một chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng “;studentCode;qCode”. Ví dụ: “;B15DCCN000;XbYdNZ3”.\n\nb. Nhận thông điệp là một chuỗi từ server theo định dạng “requestId;b1,b2”, trong đó: requestId là chuỗi ngẫu nhiên duy nhất; b1 là số nhị phân thứ nhất; b2 là số nhị phân thứ hai. Ví dụ: requestId;0100011111001101,1101000111110101\n\nc. Thực hiện tính tổng hai số nhị phân nhận được, chuyển về dạng thập phân và gửi lên server theo định dạng “requestId;sum”. Kết quả: requestId;72130\n\nd. Đóng socket và kết thúc chương trình.",
   "tests": [
     {
       "input": "0100011111001101,1101000111110101",

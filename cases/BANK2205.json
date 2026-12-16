@@ -1,7 +1,9 @@
 {
   "code": "BANK2205",
   "protocol": "UDP808",
+  "section": "2.2 UDP Character",
   "task": "Chỉ giữ chữ cái A–Z, a–z. Giữ lần xuất hiện đầu tiên của từng chữ theo thứ tự cũ, phân biệt hoa thường. Có thể gửi phần dữ liệu rỗng.",
+  "statement": "Câu 5: Một chương trình server cho phép kết nối qua giao thức UDP tại cổng 808 . Yêu cầu là xây dựng một chương trình client trao đổi thông tin với server theo kịch bản:\n\na. Gửi thông điệp là một chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng \";studentCode;qCode\". Ví dụ: \";B15DCCN001;06D6800D\"\n\nb. Nhận thông điệp là một chuỗi từ server theo định dạng \"requestId;strInput\", trong đó: requestId là chuỗi ngẫu nhiên duy nhất; strInput là chuỗi thông điệp cần xử lý.\n\nc. Thực hiện loại bỏ ký tự đặc biệt, số, ký tự trùng và giữ nguyên thứ tự xuất hiện của chúng. Gửi thông điệp lên server theo định dạng \"requestId;strOutput\", trong đó strOutput là chuỗi đã được xử lý ở trên\n\nd. Đóng socket và kết thúc chương trình.",
   "tests": [
     {
       "input": "a1a!!BbB2",

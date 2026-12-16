@@ -1,7 +1,9 @@
 {
   "code": "2B3A6510",
   "protocol": "TCP806",
+  "section": "1.1 TCP Byte Stream",
   "task": "Dãy Collatz, 1 ≤ n < 400. Chẵn chia 2, lẻ nhân 3 cộng 1, dừng ở 1. Gửi các số cách nhau một khoảng trắng rồi dấu chấm phẩy, một khoảng trắng và số phần tử kể cả n và 1.",
+  "statement": "Câu 4: Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 806 (thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương trình client tương tác tới server ở trên sử dụng các luồng byte (InputStream/OutputStream) để trao đổi thông tin theo thứ tự:\n\na. Gửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\". Ví dụ: \"B16DCCN999;2B3A6510\"\n\nb. Nhận dữ liệu từ server là một số nguyên n nhỏ hơn 400. Ví dụ: 7\n\nc. Thực hiện các bước sau đây để sinh ra chuỗi từ số nguyên n ban đầu và gửi lên server. Bắt đầu với số nguyên n:\n• Nếu n là số chẵn, chia n cho 2 để tạo ra số tiếp theo trong dãy.\n• Nếu n là số lẻ và khác 1, thực hiện phép toán n=3*n+1 để tạo ra số tiếp theo.\n• Lặp lại quá trình trên cho đến khi n=1, tại đó dừng thuật toán.\n\nKết quả là một dãy số liên tiếp, bắt đầu từ n ban đầu, kết thúc tại 1 và độ dài của chuỗi theo format \"chuỗi kết quả; độ dài\" Ví dụ: kết quả với n = 7 thì dãy: 7 22 11 34 17 52 26 13 40 20 10 5 16 8 4 2 1; 17;\n\nd. Đóng kết nối và kết thúc chương trình.",
   "tests": [
     {
       "input": "7",

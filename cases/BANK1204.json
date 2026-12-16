@@ -1,7 +1,9 @@
 {
   "code": "BANK1204",
   "protocol": "TCP807",
+  "section": "1.2 TCP Data Stream",
   "task": "Nhận UTF rồi int s. Theo ví dụ A → D khi s = 3, dịch vòng tiến s trên A–Z và a–z, giữ ký tự khác. Gửi UTF.",
+  "statement": "Câu 4: Mật mã caesar, còn gọi là mật mã dịch chuyển, để giải mã thì mỗi ký tự nhận được sẽ được thay thế bằng một ký tự cách nó một đoạn s. Ví dụ: với s = 3 thì ký tự “A” sẽ được thay thế bằng ký tự “D”.\n\nMột chương trình server cho phép kết nối qua giao thức TCP tại cổng 807 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng chương trình client tương tác với server trên, sử dụng các luồng byte (DataInputStream/DataOutputStream) để trao đổi thông tin theo thứ tự:\n\na. Gửi một chuỗi gồm mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\". Ví dụ: \"B15DCCN999;D68C93F7\"\n\nb. Nhận lần lượt chuỗi đã bị mã hóa caesar và giá trị dịch chuyển s nguyên\n\nc. Thực hiện giải mã ra thông điệp ban đầu và gửi lên Server\n\nd. Đóng kết nối và kết thúc chương trình.",
   "tests": [
     {
       "input": [

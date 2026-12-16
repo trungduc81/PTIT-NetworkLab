@@ -1,7 +1,9 @@
 {
   "code": "BANK1210",
   "protocol": "TCP807",
+  "section": "1.2 TCP Data Stream",
   "task": "Nhận int k rồi UTF chứa CSV số nguyên. Xoay phải k bước, gửi CSV bằng UTF.",
+  "statement": "Câu 10: Một chương trình server cho phép kết nối qua TCP tại cổng 807 (hỗ trợ thời gian liên lạc tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu xây dựng chương trình client thực hiện giao tiếp với server sử dụng luồng data (DataInputStream/DataOutputStream) để trao đổi thông tin theo thứ tự:\n\na. Gửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\". Ví dụ: \"B10DCCN003;C6D7E8F9\"\n\nb. Nhận lần lượt:\n\n• Một số nguyên k (số lần xoay vòng).\n• Chuỗi chứa mảng số nguyên, các phần tử được phân tách bởi dấu phẩy \",\". Ví dụ: Nhận k = 3 và \"1,2,3,4,5\".\n\nc. Thực hiện xoay vòng mảng k bước sang phải và gửi mảng đã xoay lên server. Ví dụ: Với k = 3 và mảng \"1,2,3,4,5\", kết quả là \"3,4,5,1,2\". Gửi chuỗi kết quả \"3,4,5,1,2\" lên server.\n\nd. Đóng kết nối và kết thúc chương trình.",
   "tests": [
     {
       "input": [

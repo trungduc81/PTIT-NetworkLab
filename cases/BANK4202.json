@@ -1,7 +1,9 @@
 {
   "code": "BANK4202",
   "protocol": "CharacterService",
+  "section": "4.2 SOAP Character",
   "task": "requestCharacter → submitCharacterCharArray. Xoay phải mảng n mã ký tự đúng n lần. Bản luyện theo mô tả nên mảng giữ nguyên, ví dụ gốc không khớp.",
+  "statement": "Câu hỏi 2: Một dịch vụ web được định nghĩa và mô tả trong tệp CharacterService?wsdl, được triển khai trên server để xử lý các bài toán về chuỗi và ký tự.\n\nYêu cầu: Viết chương trình tại máy trạm (WS client) để giao tiếp với CharacterService thực hiện các công việc sau:\n\na. Triệu gọi phương thức requestCharacter với tham số đầu vào là mã sinh viên (studentCode) và mã câu hỏi (qCode) để nhận về một mảng ký tự (char[]) từ server.\n\nb. Thực hiện xoay vòng các ký tự trong mảng theo chiều phải, số lần xoay vòng bằng đúng kích thước của mảng ký tự đã nhận được.\n\nc. Triệu gọi phương thức submitCharacter(String studentCode, String qCode, char[] data) để gửi mảng ký tự đã xoay vòng trở lại server.\n\nVí dụ: Nếu mảng ký tự nhận được từ phương thức requestCharacter là ['a', 'b', 'c', 'd'], kích thước mảng là 4, thực hiện xoay vòng phải 4 lần sẽ trả lại mảng ['b', 'c', 'd', 'a']. Mảng này sẽ được gửi lại server qua phương thức submitCharacter.\n\nd. Kết thúc chương trình client.",
   "tests": [
     {
       "input": [

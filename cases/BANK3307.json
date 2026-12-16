@@ -1,7 +1,9 @@
 {
   "code": "BANK3307",
   "protocol": "RMICharacterService",
+  "section": "3.3 RMI Character",
   "task": "Đổi chuỗi số nguyên thập phân từ 1 đến 3999 sang số La Mã chuẩn, viết hoa.",
+  "statement": "Câu 7: Một chương trình (tạm gọi là RMI Server) cung cấp giao diện cho phép triệu gọi từ xa để xử lý chuỗi.\n\nGiao diện từ xa:\n\npublic interface CharacterService extends Remote {\n\n    public String requestCharacter(String studentCode, String qCode) throws RemoteException;\n\n    public void submitCharacter(String studentCode, String qCode, String strSubmit) throws RemoteException;\n\n}\n\nTrong đó:\n\n• Interface CharacterService được viết trong package RMI.\n• Đối tượng cài đặt giao diện từ xa CharacterService được đăng ký với RegistryServer với tên là: RMICharacterService.\n\nYêu cầu: Viết chương trình tại máy trạm (RMI client) để thực hiện các công việc sau với chuỗi được nhận từ RMI Server:\n\na. Triệu gọi phương thức requestCharacter để nhận chuỗi ngẫu nhiên từ server với định dạng: \"Số thập phân đầu vào\".\n\nb. Thực hiện chuyển đổi số thập phân nhận được thành chuỗi số La Mã (Roman).\n\nQuy tắc chuyển đổi:\n\nCác ký tự La Mã chính bao gồm: I=1, V=5, X=10, L=50, C=100, D=500, M=1000.\n\nVí dụ: 58 -> \"LVIII\".\n\nc. Triệu gọi phương thức submitCharacter để gửi chuỗi số La Mã đã chuyển đổi trở lại server.\n\nd. Kết thúc chương trình client.",
   "tests": [
     {
       "input": "1",

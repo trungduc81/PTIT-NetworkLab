@@ -1,7 +1,9 @@
 {
   "code": "BANK3209",
   "protocol": "RMIDataService",
+  "section": "3.2 RMI Data",
   "task": "Nhận Integer số tiền. Đổi ít xu nhất với mệnh giá 1, 2, 5, 10. Trả String gồm số xu rồi danh sách giảm dần dạng 4; 10,5,2,1.",
+  "statement": "Câu 9: Một chương trình (tạm gọi là RMI Server) cung cấp giao diện cho phép triệu gọi từ xa để xử lý dữ liệu.\n\nGiao diện từ xa:\n\npublic interface DataService extends Remote {\n    public Object requestData(String studentCode, String qCode) throws RemoteException;\n    public void submitData(String studentCode, String qCode, Object data) throws RemoteException;\n}\n\nTrong đó:\n• Interface DataService được viết trong package RMI.\n• Đối tượng cài đặt giao diện từ xa DataService được đăng ký với RegistryServer với tên là: RMIDataService.\n\nYêu cầu: Viết chương trình tại máy trạm (RMI client) để thực hiện các công việc sau với dữ liệu nhận được từ RMI Server:\n\na. Triệu gọi phương thức requestData để nhận một số nguyên dương amount từ server, đại diện cho số tiền cần đạt được.\n\nb. Sử dụng thuật toán xếp đồng xu với các mệnh giá cố định [1, 2, 5, 10] để xác định số lượng đồng xu tối thiểu cần thiết để đạt được số tiền amount. Nếu không thể đạt được số tiền đó với các mệnh giá hiện có, trả về -1.\n\nVí dụ: Với amount = 18 và mệnh giá đồng xu cố định [1, 2, 5, 10], kết quả là 4 (18 = 10 + 5 + 2 + 1). Chuỗi cần gửi lên server là: 4; 10,5,2,1\n\nc. Triệu gọi phương thức submitData để gửi chuỗi chứa kết quả số lượng đồng xu tối thiểu và giá trị các đồng xu tương ứng trở lại server.\n\nd. Kết thúc chương trình client.",
   "tests": [
     {
       "input": 18,

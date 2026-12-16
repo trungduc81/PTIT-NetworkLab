@@ -1,7 +1,9 @@
 {
   "code": "BANK4110",
   "protocol": "DataService",
+  "section": "4.1 SOAP Data",
   "task": "getDataDouble → submitDataIntArray. Bỏ phần lẻ của double dương, trả số lượng ước dương rồi các ước tăng dần trong cùng mảng.",
+  "statement": "Câu hỏi 10: Một dịch vụ web được định nghĩa và mô tả trong tệp DataService?wsdl, được triển khai trên server để xử lý các bài toán với dữ liệu nguyên thủy.\n\nYêu cầu: Viết chương trình tại máy trạm (WS client) để giao tiếp với DataService thực hiện các công việc sau:\n\na. Triệu gọi phương thức getData với tham số đầu vào là mã sinh viên (studentCode) và mã câu hỏi (qCode) để nhận về một số thập phân (double) từ server.\n\nb. Liệt kê tất cả các ước số của phần nguyên số thập phân đã nhận và đếm số lượng ước số. Kết quả sẽ là một mảng (int[]), trong đó phần tử đầu tiên là số lượng ước số và các phần tử tiếp theo là các ước số theo thứ tự tăng dần.\n\nc. Triệu gọi phương thức submitData(String studentCode, String qCode, int[] data) để gửi mảng kết quả chứa số lượng ước số và danh sách các ước trở lại server.\n\nVí dụ: Nếu số nguyên nhận được từ phương thức getData là 12, các ước số là [1, 2, 3, 4, 6, 12], tổng số lượng ước là 6, nên mảng gửi lại sẽ là [6, 1, 2, 3, 4, 6, 12].\n\nd. Kết thúc chương trình client.",
   "tests": [
     {
       "input": 12.0,

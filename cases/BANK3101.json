@@ -1,7 +1,9 @@
 {
   "code": "BANK3101",
   "protocol": "RMIByteService",
+  "section": "3.1 RMI Byte",
   "task": "Nhận byte[] ASCII. XOR từng byte với khóa PTIT lặp tuần hoàn, gửi byte[].",
+  "statement": "Câu hỏi 1: Một chương trình (tạm gọi là RMI Server) cung cấp giao diện cho phép triệu gọi từ xa để xử lý dữ liệu nhị phân.\n\nGiao diện từ xa:\n\npublic interface ByteService extends Remote {\n    public byte[] requestData(String studentCode, String qCode) throws RemoteException;\n    public void submitData(String studentCode, String qCode, byte[] data) throws RemoteException;\n}\n\nTrong đó:\n• Interface ByteService được viết trong package RMI.\n• Đối tượng cài đặt giao diện từ xa ByteService được đăng ký với RegistryServer với tên là: RMIByteService.\n\nYêu cầu: Viết chương trình tại máy trạm (RMI client) để thực hiện các công việc sau với dữ liệu nhị phân nhận được từ RMI Server:\n\na. Triệu gọi phương thức requestData để nhận một mảng dữ liệu nhị phân (byte[]) từ server, đại diện cho một chuỗi văn bản ASCII.\n\nb. Thực hiện mã hóa XOR cho mảng dữ liệu nhị phân bằng cách sử dụng một khóa là chuỗi \"PTIT\". Thực hiện phép XOR trên từng byte trong mảng dữ liệu với byte tương ứng trong khóa (khóa sẽ được lặp lại để khớp với độ dài của mảng dữ liệu).\n\nVí dụ: Nếu dữ liệu nhị phân nhận được là [72, 101, 108, 108, 111] (tương ứng với chuỗi \"Hello\"), và khóa là \"PTIT\", chương trình sẽ thực hiện mã hóa như sau:\n• Chuyển khóa \"PTIT\" thành mảng byte [80, 84, 73, 84].\n• Lặp lại khóa để khớp độ dài dữ liệu: [80, 84, 73, 84, 80].\n• Thực hiện phép XOR trên từng byte của dữ liệu với khóa:\n• Kết quả mã hóa là mảng [24, 49, 37, 56, 63].\n\nc. Triệu gọi phương thức submitData để gửi mảng dữ liệu đã được mã hóa bằng XOR trở lại server.\n\nd. Kết thúc chương trình client.",
   "tests": [
     {
       "input": [

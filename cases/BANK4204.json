@@ -1,7 +1,9 @@
 {
   "code": "BANK4204",
   "protocol": "CharacterService",
+  "section": "4.2 SOAP Character",
   "task": "requestString → submitString. Giữ các chữ cái Unicode theo đúng hoa thường, rồi đảo ngược. Gửi chuỗi rỗng nếu không có chữ.",
+  "statement": "Câu hỏi 4: Một dịch vụ web được định nghĩa và mô tả trong tệp CharacterService?wsdl, được triển khai trên server để xử lý các bài toán về chuỗi và ký tự.\n\nYêu cầu: Viết chương trình tại máy trạm (WS client) để giao tiếp với CharacterService thực hiện các công việc sau:\n\na. Triệu gọi phương thức requestString với tham số đầu vào là mã sinh viên (studentCode) và mã câu hỏi (qCode) để nhận về một chuỗi (String) từ server. Chuỗi có thể chứa các ký tự đặc biệt và khoảng trắng.\n\nb. Tạo một chuỗi mới từ chuỗi nhận được bằng cách:\n• Loại bỏ tất cả các ký tự đặc biệt, số, chỉ các ký tự chữ cái.\n• Đảo ngược chuỗi kết quả sau khi đã loại bỏ các ký tự đặc biệt.\n\nc. Triệu gọi phương thức submitCharacter(String studentCode, String qCode, String data) để gửi chuỗi đã được làm sạch và đảo ngược trở lại server.\n\nVí dụ: Nếu chuỗi nhận được từ phương thức requestString là \"hello@ world! 2024\", sau khi loại bỏ các ký tự đặc biệt sẽ thành \"helloworld\", và khi đảo ngược sẽ là \"dlrowolleh\". Chuỗi kết quả \"dlrowolleh\" sẽ được gửi lại server qua phương thức submitCharacter.\n\nd. Kết thúc chương trình client.",
   "tests": [
     {
       "input": "hello@ world! 2024",

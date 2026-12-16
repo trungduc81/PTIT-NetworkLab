@@ -1,7 +1,9 @@
 {
   "code": "E56FAB67",
   "protocol": "TCP806",
+  "section": "1.1 TCP Byte Stream",
   "task": "Dãy CSV. Tìm đoạn liên tiếp dài nhất có tổng chia hết cho 3. Gửi chỉ số đầu,cuối từ 0, lấy đoạn đầu tiên nếu hòa. Không có đoạn nào thì gửi -1,-1.",
+  "statement": "Câu 10: Một chương trình server hỗ trợ kết nối qua giao thức TCP tại cổng 806 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu xây dựng chương trình client thực hiện kết nối tới server sử dụng luồng byte dữ liệu (InputStream/OutputStream) để trao đổi thông tin theo thứ tự:\n\na. Gửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\". Ví dụ: \"B16DCCN999;E56FAB67\"\n\nb. Nhận dữ liệu từ server là một chuỗi các số nguyên được phân tách bởi ký tự \",\". Ví dụ: \"1,5,3,8,6,2,7,4\"\n\nc. Tìm dãy con liên tiếp dài nhất có tổng chia hết cho 3 -> Gửi lên server vị trí bắt đầu và kết thúc của dãy con đó. Ví dụ: Với dãy \"1,5,3,8,6,2,7,4\", dãy con \"5,3,8,6\" có tổng là 22, chia hết cho 3 -> Gửi lên server chuỗi \"1,4\".\n\nd. Đóng kết nối và kết thúc chương trình.",
   "tests": [
     {
       "input": "1,5,3,8,6,2,7,4",

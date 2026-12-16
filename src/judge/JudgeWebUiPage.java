@@ -127,6 +127,23 @@ final class JudgeWebUiPage {
     margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 12.5px;
     background: rgba(234,179,8,0.12); border: 1px solid rgba(234,179,8,0.45); color: var(--tle);
   }
+  .statement-box {
+    margin-top: 12px; background: var(--surface3); border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden;
+  }
+  .statement-box summary {
+    padding: 10px 14px; cursor: pointer; font-size: 13px; font-weight: 700;
+    color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--surface2); border-bottom: 1px solid var(--border);
+  }
+  .statement-body {
+    padding: 14px 16px; font-size: 13.5px; line-height: 1.65; white-space: pre-wrap;
+    word-break: break-word; color: var(--text); max-height: 360px; overflow-y: auto;
+  }
+  .statement-tip {
+    padding: 8px 16px; font-size: 12px; color: #60a5fa;
+    background: rgba(59,130,246,0.08); border-top: 1px solid var(--border);
+  }
 
   /* Big Scoreboard */
   .res-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -235,11 +252,21 @@ final class JudgeWebUiPage {
           <div class="title-line">
             <h2 id="exCode">Chọn một bài tập bên trái</h2>
             <span class="badge badge-proto hidden" id="exProto"></span>
+            <span class="badge badge-off hidden" id="exSection"></span>
             <span class="badge badge-off" id="srvStatus"><span class="dot"></span>CHƯA BẬT</span>
           </div>
           <p class="task-desc" id="exTask">Bấm chọn bài ở cột bên trái để bật server. Sau đó chỉ cần bấm <b>Run</b> 1 lần trong <b>NetBeans / IntelliJ</b> — hệ thống sẽ tự chạy đủ 20 testcase và hiện số test đúng / test sai ngay bên dưới.</p>
         </div>
       </div>
+
+      <details class="statement-box hidden" id="statementBox" open>
+        <summary>
+          <span>Đầu bài đầy đủ (nguyên văn từ Ngân hàng đề)</span>
+          <span style="font-size:11.5px;color:var(--muted);font-weight:500">Bấm để thu gọn / mở rộng</span>
+        </summary>
+        <div class="statement-body" id="statementBody"></div>
+        <div class="statement-tip" id="statementTip"></div>
+      </details>
 
       <div class="endpoint-bar hidden" id="endpointBar">
         <div>
@@ -365,6 +392,7 @@ final class JudgeWebUiPage {
       return e.code.toLowerCase().includes(q)
         || e.protocol.toLowerCase().includes(q)
         || e.protocolDisplayName.toLowerCase().includes(q)
+        || (e.section && e.section.toLowerCase().includes(q))
         || e.task.toLowerCase().includes(q);
     });
     $('exCount').textContent = list.length + ' / ' + exercises.length + ' bài tập';
@@ -428,7 +456,22 @@ final class JudgeWebUiPage {
     $('exCode').textContent = st.questionCode;
     $('exProto').textContent = st.protocolDisplayName + ' (' + st.protocol + ')';
     $('exProto').classList.remove('hidden');
-    $('exTask').textContent = st.task;
+    if (st.section) {
+      $('exSection').textContent = st.section;
+      $('exSection').classList.remove('hidden');
+    } else {
+      $('exSection').classList.add('hidden');
+    }
+    $('exTask').textContent = 'Quy ước bản luyện: ' + st.task;
+    if (st.statement) {
+      $('statementBody').textContent = st.statement;
+      $('statementTip').textContent =
+        'Lưu ý khi chạy trên server local: hãy dùng đúng mã câu hỏi qCode = "'
+        + st.questionCode + '" và kết nối tới ' + st.endpoint + '.';
+      $('statementBox').classList.remove('hidden');
+    } else {
+      $('statementBox').classList.add('hidden');
+    }
     $('endpointBar').classList.remove('hidden');
     $('endpointAddr').textContent = st.endpoint;
     $('portInput').value = st.port;

@@ -1,7 +1,9 @@
 {
   "code": "BANK2305",
   "protocol": "UDP809",
+  "section": "2.3 UDP Object",
   "task": "UDP.Book. Viết hoa đầu từng từ của title. Đổi author từ First Last sang Last, First. Chia isbn thành nhóm 3-1-2-6-1 bằng dấu gạch ngang và chuyển publishDate từ yyyy-MM-dd sang MM/yyyy.",
+  "statement": "Câu 5: Một chương trình server cho phép giao tiếp qua giao thức UDP tại cổng 809. Yêu cầu là xây dựng một chương trình client trao đổi thông tin với server theo kịch bản sau:\n\nĐối tượng trao đổi là thể hiện của lớp UDP.Book được mô tả:\n\n- Tên đầy đủ lớp: UDP.Book\n- Các thuộc tính: id (String), title (String), author (String), isbn (String), publishDate (String)\n- Hàm khởi tạo: public Book(String id, String title, String author, String isbn, String publishDate)\n- Trường dữ liệu: private static final long serialVersionUID = 20251107L\n\nThực hiện:\n\na. Gửi thông điệp là một chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng \";studentCode;qCode\". Ví dụ: \";B23DCCN005;eQkvAeId\"\n\nb. Nhận thông điệp chứa: 08 byte đầu chứa chuỗi requestId, các byte còn lại chứa một đối tượng là thể hiện của lớp Book từ server. Trong đó, các thuộc tính id, title, author, isbn, và publishDate đã được thiết lập sẵn.\n\nc. Thực hiện:\n\n- Chuẩn hóa title: viết hoa chữ cái đầu của mỗi từ.\n- Chuẩn hóa author theo định dạng \"Họ, Tên\".\n- Chuẩn hóa mã ISBN theo định dạng \"978-3-16-148410-0\"\n- Chuyển đổi publishDate từ yyyy-mm-dd sang mm/yyyy.\n\nGửi đối tượng đã được chuẩn hóa về server với cấu trúc: 08 byte đầu chứa chuỗi requestId và các byte còn lại chứa đối tượng Book đã được sửa đổi.\n\nd. Đóng socket và kết thúc chương trình.",
   "tests": [
     {
       "input": {

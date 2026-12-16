@@ -1,7 +1,9 @@
 {
   "code": "BANK1303",
   "protocol": "TCP808",
+  "section": "1.3 TCP Character Stream",
   "task": "Gửi hai dòng lần lượt gồm chữ và số ASCII, rồi các ký tự khác (kể cả khoảng trắng). Giữ thứ tự, gửi cả dòng rỗng.",
+  "statement": "Câu 3: Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 808 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương trình client thực hiện kết nối tới server và sử dụng luồng ký tự (BufferedWriter/BufferedReader) để trao đổi thông tin theo kịch bản sau:\n\na. Gửi một chuỗi gồm mã sinh viên và mã câu hỏi với định dạng \"studentCode;qCode\". Ví dụ: \"B15DCCN999;5E263AE1\"\n\nb. Nhận một chuỗi ngẫu nhiên từ server\n\nc. Tách chuỗi đã nhận thành 2 chuỗi và gửi lần lượt theo thứ tự lên server\n- Chuỗi thứ nhất gồm các ký tự và số (loại bỏ các ký tự đặc biệt)\n- Chuỗi thứ hai gồm các ký tự đặc biệt\n\nd. Đóng kết nối và kết thúc chương trình",
   "tests": [
     {
       "input": "Az1!3?",

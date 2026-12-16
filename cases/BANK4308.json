@@ -1,7 +1,9 @@
 {
   "code": "BANK4308",
   "protocol": "ObjectService",
+  "section": "4.3 SOAP Object",
   "task": "requestListProject → submitListProject. Giữ dự án hoàn thành từ 80% với dueDate từ 31/03/2026 đến 15/04/2026, tính cả hai mốc.",
+  "statement": "Câu hỏi 8: Một dịch vụ web được định nghĩa và mô tả trong tệp ObjectService?wsdl, được triển khai trên server để xử lý các bài toán với đối tượng.\n\nYêu cầu: Viết chương trình tại máy trạm (WS client) để giao tiếp với ObjectService thực hiện các công việc sau:\n\na. Triệu gọi phương thức requestObject với tham số đầu vào là mã sinh viên (studentCode) và mã câu hỏi (qCode) để nhận về danh sách đối tượng WS.Project từ server. Mỗi đối tượng Project có các thuộc tính:\n• projectId: kiểu String, đại diện cho mã dự án.\n• projectName: kiểu String, đại diện cho tên dự án.\n• completionPercentage: kiểu float, đại diện cho tỷ lệ hoàn thành của dự án (tính theo %).\n• dueDate: kiểu Date, đại diện cho hạn hoàn thành của dự án.\n\nb. Lọc và giữ lại các dự án có completionPercentage từ 80% trở lên và có hạn hoàn thành (dueDate) trong vòng 15 ngày tới (tính từ ngày hiện tại).\n\nc. Triệu gọi phương thức submitObject(String studentCode, String qCode, List<Object> data) để gửi danh sách các dự án gần hoàn thành và cần ưu tiên trở lại server.\n\nd. Kết thúc chương trình client.",
   "tests": [
     {
       "input": [

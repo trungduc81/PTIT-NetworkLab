@@ -1,7 +1,9 @@
 {
   "code": "wGOKKH43",
   "protocol": "TCP2206",
+  "section": "1.1 TCP Byte Stream",
   "task": "Dãy CSV. Trả khoảng cách nhỏ nhất và cặp tăng dần lớn nhất đạt nó, dạng d,x,y. Hai phần tử trùng nhau có khoảng cách 0.",
+  "statement": "Câu 5: Một chương trình server hỗ trợ kết nối qua giao thức TCP tại cổng 806 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu xây dựng chương trình client thực hiện kết nối tới server trên sử dụng luồng byte dữ liệu (InputStream/OutputStream) để trao đổi thông tin theo thứ tự:\n\na. Gửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\". Ví dụ: \"B16DCCN999;FF49DC02\"\n\nb. Nhận dữ liệu từ server là một chuỗi các giá trị số nguyên được phân tách nhau bởi ký tự \",\" . Ex: 1,3,9,19,33,20\n\nc. Thực hiện tìm giá trị khoảng cách nhỏ nhất của các phần tử nằm trong chuỗi và hai giá trị lớn nhất tạo nên khoảng cách đó. Gửi lên server chuỗi gồm \"khoảng cách nhỏ nhất, số thứ nhất, số thứ hai\". Ex: 1,19,20\n\nd. Đóng kết nối và kết thúc",
   "tests": [
     {
       "input": "1,3,9,19,33,20",

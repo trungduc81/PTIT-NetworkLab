@@ -1,7 +1,9 @@
 {
   "code": "BANK2110",
   "protocol": "UDP807",
+  "section": "2.1 UDP Data",
   "task": "Nhận a;b là hai số nguyên lớn dạng thập phân. Gửi tổng;hiệu với hiệu bằng a − b. Ca đầu giữ b có 9 chữ số theo ví dụ, các ca khác dùng ít nhất 10 chữ số mỗi số.",
+  "statement": "Câu 10: Một chương trình server cho phép giao tiếp qua giao thức UDP tại cổng 807. Yêu cầu là xây dựng một chương trình client trao đổi thông tin với server theo kịch bản:\n\na. Gửi thông điệp là một chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\".\nVí dụ: \";B15DCCN010;D3F9A7B8\"\n\nb. Nhận thông điệp là một chuỗi từ server theo định dạng \"requestId;a;b\", với:\n• requestId là chuỗi ngẫu nhiên duy nhất.\n• a và b là chuỗi thể hiện hai số nguyên lớn (hơn hoặc bằng 10 chữ số).\nVí dụ: \"X1Y2Z3;9876543210;123456789\"\n\nc. Tính tổng và hiệu của hai số a và b, gửi thông điệp lên server theo định dạng \"requestId;sum;difference\".Ví dụ:\nNếu nhận được \"X1Y2Z3;9876543210;123456789\", tổng là 9999999999 và hiệu là 9753086421. Kết quả gửi lại sẽ là \"X1Y2Z3;9999999999;9753086421\".\n\nd. Đóng socket và kết thúc chương trình.",
   "tests": [
     {
       "input": "9876543210;123456789",

@@ -12,7 +12,9 @@ public interface LivePracticeServer extends AutoCloseable {
   record RunSnapshot(
       String status, // WAITING, RUNNING, DONE, STOPPED
       String questionCode,
+      String section,
       String task,
+      String statement,
       String protocol,
       String protocolDisplayName,
       String endpoint,

@@ -1,7 +1,9 @@
 {
   "code": "BANK2207",
   "protocol": "UDP808",
+  "section": "2.2 UDP Character",
   "task": "Nhận chuỗi chữ thường a–z. Gửi các cặp ký_tự:số_lần cách nhau bằng dấu phẩy, xếp theo tần suất giảm dần, hòa thì chữ cái tăng dần. Bỏ dấu phẩy cuối.",
+  "statement": "Câu 7: Một chương trình server cho phép giao tiếp qua giao thức UDP tại cổng 808. Yêu cầu là xây dựng một chương trình client trao đổi thông tin với server theo kịch bản:\n\na. Gửi thông điệp là một chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\". Ví dụ: \";B15DCCN007;AB12CD34\"\n\nb. Nhận thông điệp là một chuỗi từ server theo định dạng \"requestId;data\", với:\n\n• requestId là chuỗi ngẫu nhiên duy nhất.\n• data là một chuỗi ký tự cần xử lý.\n\nVí dụ: \"AB12CD34;hellooo\"\n\nc. Đếm số lần xuất hiện của từng ký tự trong chuỗi và sắp xếp theo tần suất giảm dần. Nếu hai ký tự có cùng tần suất, ký tự xuất hiện trước trong bảng chữ cái sẽ được xếp trước. Gửi thông điệp lên server theo định dạng \"requestId;char1:count1,char2:count2,...,charN:countN\".\n\nVí dụ: Với data = \"hellooo\", kết quả là: \"AB12CD34;o:3,l:2,e:1,h:1\"\n\nd. Đóng socket và kết thúc chương trình.",
   "tests": [
     {
       "input": "hellooo",

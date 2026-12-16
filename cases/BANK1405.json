@@ -1,7 +1,9 @@
 {
   "code": "BANK1405",
   "protocol": "TCP809",
+  "section": "1.4 TCP Object Stream",
   "task": "TCP.Address. Viết hoa chữ cái đầu từng từ của addressLine. Chuyển postalCode sáu chữ số sang xxx-xxx, giữ số 0 đầu.",
+  "statement": "Câu 5: Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 809 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu là xây dựng một chương trình client tương tác với server sử dụng các luồng đối tượng (ObjectOutputStream/ObjectInputStream) để gửi/nhận và chuẩn hóa thông tin địa chỉ của khách hàng.\n\nBiết rằng lớp TCP.Address có các thuộc tính (id int, code String, addressLine String, city String, postalCode String) và trường dữ liệu private static final long serialVersionUID = 20180801L.\n\na. Gửi đối tượng là một chuỗi gồm mã sinh viên và mã câu hỏi với định dạng \"studentCode;qCode\". Ví dụ: \"B15DCCN999;A1B2C3D4\"\n\nb. Nhận một đối tượng là thể hiện của lớp TCP.Address từ server. Thực hiện chuẩn hóa thông tin addressLine bằng cách:\n\n• Viết hoa chữ cái đầu của mỗi từ trong addressLine.\n• Định dạng lại mã bưu chính postalCode theo mẫu xxx-xxx, ví dụ: \"123456\" thành \"123-456\".\n\nc. Gửi đối tượng đã được chuẩn hóa thông tin địa chỉ lên server.\n\nd. Đóng kết nối và kết thúc chương trình.",
   "tests": [
     {
       "input": {

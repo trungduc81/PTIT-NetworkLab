@@ -1,7 +1,9 @@
 {
   "code": "BANK2106",
   "protocol": "UDP807",
+  "section": "2.1 UDP Data",
   "task": "Nhận strEncode;s. Theo ví dụ A → D khi s = 3, dịch tiến s bước vòng quanh A–Z và a–z, giữ ký tự khác. Gửi chuỗi kết quả.",
+  "statement": "Câu 6: Mật mã caesar, còn gọi là mật mã dịch chuyển, để giải mã thì mỗi ký tự nhận được sẽ được thay thế bằng một ký tự cách nó một đoạn s. Ví dụ: với s = 3 thì ký tự “A” sẽ được thay thế bằng ký tự “D”. Một chương trình server cho phép giao tiếp qua giao thức UDP tại cổng 807. Yêu cầu xây dựng chương trình client trao đổi thông tin với server theo kịch bản mô tả dưới đây:\n\na. Gửi thông điệp là một chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng \";studentCode;qCode\". Ví dụ: \";B15DCCN001;825EE3A7\"\n\nb. Nhận thông điệp là một chuỗi từ server theo định dạng \"requestId;strEncode;s\".\n• requestId là chuỗi ngẫu nhiên duy nhất\n• strEncode là chuỗi thông điệp bị mã hóa\n• s là số nguyên chứa giá trị độ dịch của mã\n\nc. Giải mã tìm thông điệp ban đầu và gửi lên server theo định dạng “requestId;strDecode”\n\nd. Đóng socket và kết thúc chương trình.",
   "tests": [
     {
       "input": "A;3",

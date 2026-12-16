@@ -1,7 +1,9 @@
 {
   "code": "BANK4109",
   "protocol": "DataService",
+  "section": "4.1 SOAP Data",
   "task": "getDataDouble → submitDataIntArray. Đổi double sang [tử, mẫu] tối giản theo giá trị thập phân, mẫu dương.",
+  "statement": "Câu hỏi 9: Một dịch vụ web được định nghĩa và mô tả trong tệp DataService?wsdl, được triển khai trên server để xử lý các bài toán với dữ liệu nguyên thủy.\n\nYêu cầu: Viết chương trình tại máy trạm (WS client) để giao tiếp với DataService thực hiện các công việc sau:\n\na. Triệu gọi phương thức getData với tham số đầu vào là mã sinh viên (studentCode) và mã câu hỏi (qCode) để nhận về một số thập phân (double) từ server.\n\nb. Chuyển đổi số thập phân nhận được thành phân số đơn giản nhất, biểu diễn dưới dạng tử số và mẫu số nguyên (int[]) với phần tử đầu tiên là tử số và phần tử thứ hai là mẫu số.\n\nc. Triệu gọi phương thức submitData(String studentCode, String qCode, int[] data) để gửi phân số đơn giản nhất đã chuyển đổi trở lại server.\n\nVí dụ: Nếu số thập phân nhận được từ phương thức getData là 0.75, chương trình client sẽ chuyển đổi thành phân số đơn giản nhất là [3, 4], và gửi mảng [3, 4] trở lại server qua phương thức submitData.\n\nd. Kết thúc chương trình client.",
   "tests": [
     {
       "input": 0.75,
