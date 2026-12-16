@@ -1,0 +1,47 @@
+{
+  "code": "tVeC6asf",
+  "protocol": "UDP2208",
+  "task": "Viết hoa ký tự đầu từng từ, còn lại viết thường.",
+  "tests": [
+    {
+      "input": "nguyen van hai duong",
+      "expected": "Nguyen Van Hai Duong"
+    },
+    {
+      "input": "le an",
+      "expected": "Le An"
+    },
+    {
+      "input": "nguyen van tuan nam",
+      "expected": "Nguyen Van Tuan Nam"
+    },
+    {
+      "input": "TRan tHi MAi",
+      "expected": "Tran Thi Mai"
+    },
+    {
+      "input": "do anh",
+      "expected": "Do Anh"
+    },
+    {
+      "input": "le thi my linh",
+      "expected": "Le Thi My Linh"
+    },
+    {
+      "input": "pham van an",
+      "expected": "Pham Van An"
+    },
+    {
+      "input": "ngo tu",
+      "expected": "Ngo Tu"
+    },
+    {
+      "input": "tran anh dung",
+      "expected": "Tran Anh Dung"
+    },
+    {
+      "input": "vu minh",
+      "expected": "Vu Minh"
+    }
+  ]
+}

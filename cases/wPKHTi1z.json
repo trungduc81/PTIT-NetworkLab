@@ -1,0 +1,127 @@
+{
+  "code": "wPKHTi1z",
+  "protocol": "CharacterService",
+  "task": "requestStringArray → submitStringArray. Thay giá trị email, phone, token bằng [EMAIL], [PHONE], [TOKEN]. Sắp ổn định ERROR, WARN, INFO.",
+  "tests": [
+    {
+      "input": [
+        "WARN user=u0 email=a@example.org phone=0123456789 token=abc",
+        "INFO user=u0 email=a@example.org phone=0123456789 token=abc",
+        "ERROR user=u0 email=a@example.org phone=0123456789 token=abc"
+      ],
+      "expected": [
+        "ERROR user=u0 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "WARN user=u0 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "INFO user=u0 email=[EMAIL] phone=[PHONE] token=[TOKEN]"
+      ]
+    },
+    {
+      "input": [
+        "INFO user=u1 email=a@example.org phone=0123456789 token=abc",
+        "ERROR user=u1 email=a@example.org phone=0123456789 token=abc",
+        "WARN user=u1 email=a@example.org phone=0123456789 token=abc"
+      ],
+      "expected": [
+        "ERROR user=u1 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "WARN user=u1 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "INFO user=u1 email=[EMAIL] phone=[PHONE] token=[TOKEN]"
+      ]
+    },
+    {
+      "input": [
+        "WARN user=u2 email=a@example.org phone=0123456789 token=abc",
+        "ERROR user=u2 email=a@example.org phone=0123456789 token=abc",
+        "INFO user=u2 email=a@example.org phone=0123456789 token=abc"
+      ],
+      "expected": [
+        "ERROR user=u2 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "WARN user=u2 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "INFO user=u2 email=[EMAIL] phone=[PHONE] token=[TOKEN]"
+      ]
+    },
+    {
+      "input": [
+        "WARN user=u3 email=a@example.org phone=0123456789 token=abc",
+        "ERROR user=u3 email=a@example.org phone=0123456789 token=abc",
+        "INFO user=u3 email=a@example.org phone=0123456789 token=abc"
+      ],
+      "expected": [
+        "ERROR user=u3 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "WARN user=u3 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "INFO user=u3 email=[EMAIL] phone=[PHONE] token=[TOKEN]"
+      ]
+    },
+    {
+      "input": [
+        "INFO user=u4 email=a@example.org phone=0123456789 token=abc",
+        "WARN user=u4 email=a@example.org phone=0123456789 token=abc",
+        "ERROR user=u4 email=a@example.org phone=0123456789 token=abc"
+      ],
+      "expected": [
+        "ERROR user=u4 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "WARN user=u4 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "INFO user=u4 email=[EMAIL] phone=[PHONE] token=[TOKEN]"
+      ]
+    },
+    {
+      "input": [
+        "INFO user=u5 email=a@example.org phone=0123456789 token=abc",
+        "WARN user=u5 email=a@example.org phone=0123456789 token=abc",
+        "ERROR user=u5 email=a@example.org phone=0123456789 token=abc"
+      ],
+      "expected": [
+        "ERROR user=u5 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "WARN user=u5 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "INFO user=u5 email=[EMAIL] phone=[PHONE] token=[TOKEN]"
+      ]
+    },
+    {
+      "input": [
+        "INFO user=u6 email=a@example.org phone=0123456789 token=abc",
+        "WARN user=u6 email=a@example.org phone=0123456789 token=abc",
+        "ERROR user=u6 email=a@example.org phone=0123456789 token=abc"
+      ],
+      "expected": [
+        "ERROR user=u6 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "WARN user=u6 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "INFO user=u6 email=[EMAIL] phone=[PHONE] token=[TOKEN]"
+      ]
+    },
+    {
+      "input": [
+        "ERROR user=u7 email=a@example.org phone=0123456789 token=abc",
+        "WARN user=u7 email=a@example.org phone=0123456789 token=abc",
+        "INFO user=u7 email=a@example.org phone=0123456789 token=abc"
+      ],
+      "expected": [
+        "ERROR user=u7 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "WARN user=u7 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "INFO user=u7 email=[EMAIL] phone=[PHONE] token=[TOKEN]"
+      ]
+    },
+    {
+      "input": [
+        "INFO user=u8 email=a@example.org phone=0123456789 token=abc",
+        "ERROR user=u8 email=a@example.org phone=0123456789 token=abc",
+        "WARN user=u8 email=a@example.org phone=0123456789 token=abc"
+      ],
+      "expected": [
+        "ERROR user=u8 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "WARN user=u8 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "INFO user=u8 email=[EMAIL] phone=[PHONE] token=[TOKEN]"
+      ]
+    },
+    {
+      "input": [
+        "ERROR user=u9 email=a@example.org phone=0123456789 token=abc",
+        "INFO user=u9 email=a@example.org phone=0123456789 token=abc",
+        "WARN user=u9 email=a@example.org phone=0123456789 token=abc"
+      ],
+      "expected": [
+        "ERROR user=u9 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "WARN user=u9 email=[EMAIL] phone=[PHONE] token=[TOKEN]",
+        "INFO user=u9 email=[EMAIL] phone=[PHONE] token=[TOKEN]"
+      ]
+    }
+  ]
+}

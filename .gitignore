@@ -1,0 +1,12 @@
+target/
+*.class
+*.log
+*.zip
+__pycache__/
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store

@@ -1,0 +1,187 @@
+{
+  "code": "iyQ5qBGI",
+  "protocol": "RMIObjectService",
+  "task": "TicketSla. Ngưỡng LOW 72, MEDIUM 24, HIGH 8, CRITICAL 2. Khi vượt gán breached, ESCALATE_L2 nếu CRITICAL hoặc trên 96h, còn lại ESCALATE_L1. Đúng hạn MONITOR.",
+  "tests": [
+    {
+      "input": {
+        "ticketId": "LOW72",
+        "priority": "LOW",
+        "openedHoursAgo": 72,
+        "breached": false
+      },
+      "expected": {
+        "ticketId": "LOW72",
+        "priority": "LOW",
+        "openedHoursAgo": 72,
+        "breached": false,
+        "action": "MONITOR"
+      }
+    },
+    {
+      "input": {
+        "ticketId": "LOW73",
+        "priority": "LOW",
+        "openedHoursAgo": 73,
+        "breached": false
+      },
+      "expected": {
+        "ticketId": "LOW73",
+        "priority": "LOW",
+        "openedHoursAgo": 73,
+        "breached": true,
+        "action": "ESCALATE_L1"
+      }
+    },
+    {
+      "input": {
+        "ticketId": "LOW97",
+        "priority": "LOW",
+        "openedHoursAgo": 97,
+        "breached": false
+      },
+      "expected": {
+        "ticketId": "LOW97",
+        "priority": "LOW",
+        "openedHoursAgo": 97,
+        "breached": true,
+        "action": "ESCALATE_L2"
+      }
+    },
+    {
+      "input": {
+        "ticketId": "MEDIUM24",
+        "priority": "MEDIUM",
+        "openedHoursAgo": 24,
+        "breached": false
+      },
+      "expected": {
+        "ticketId": "MEDIUM24",
+        "priority": "MEDIUM",
+        "openedHoursAgo": 24,
+        "breached": false,
+        "action": "MONITOR"
+      }
+    },
+    {
+      "input": {
+        "ticketId": "MEDIUM25",
+        "priority": "MEDIUM",
+        "openedHoursAgo": 25,
+        "breached": false
+      },
+      "expected": {
+        "ticketId": "MEDIUM25",
+        "priority": "MEDIUM",
+        "openedHoursAgo": 25,
+        "breached": true,
+        "action": "ESCALATE_L1"
+      }
+    },
+    {
+      "input": {
+        "ticketId": "MEDIUM97",
+        "priority": "MEDIUM",
+        "openedHoursAgo": 97,
+        "breached": false
+      },
+      "expected": {
+        "ticketId": "MEDIUM97",
+        "priority": "MEDIUM",
+        "openedHoursAgo": 97,
+        "breached": true,
+        "action": "ESCALATE_L2"
+      }
+    },
+    {
+      "input": {
+        "ticketId": "HIGH8",
+        "priority": "HIGH",
+        "openedHoursAgo": 8,
+        "breached": false
+      },
+      "expected": {
+        "ticketId": "HIGH8",
+        "priority": "HIGH",
+        "openedHoursAgo": 8,
+        "breached": false,
+        "action": "MONITOR"
+      }
+    },
+    {
+      "input": {
+        "ticketId": "HIGH9",
+        "priority": "HIGH",
+        "openedHoursAgo": 9,
+        "breached": false
+      },
+      "expected": {
+        "ticketId": "HIGH9",
+        "priority": "HIGH",
+        "openedHoursAgo": 9,
+        "breached": true,
+        "action": "ESCALATE_L1"
+      }
+    },
+    {
+      "input": {
+        "ticketId": "HIGH97",
+        "priority": "HIGH",
+        "openedHoursAgo": 97,
+        "breached": false
+      },
+      "expected": {
+        "ticketId": "HIGH97",
+        "priority": "HIGH",
+        "openedHoursAgo": 97,
+        "breached": true,
+        "action": "ESCALATE_L2"
+      }
+    },
+    {
+      "input": {
+        "ticketId": "CRITICAL2",
+        "priority": "CRITICAL",
+        "openedHoursAgo": 2,
+        "breached": false
+      },
+      "expected": {
+        "ticketId": "CRITICAL2",
+        "priority": "CRITICAL",
+        "openedHoursAgo": 2,
+        "breached": false,
+        "action": "MONITOR"
+      }
+    },
+    {
+      "input": {
+        "ticketId": "CRITICAL3",
+        "priority": "CRITICAL",
+        "openedHoursAgo": 3,
+        "breached": false
+      },
+      "expected": {
+        "ticketId": "CRITICAL3",
+        "priority": "CRITICAL",
+        "openedHoursAgo": 3,
+        "breached": true,
+        "action": "ESCALATE_L2"
+      }
+    },
+    {
+      "input": {
+        "ticketId": "CRITICAL97",
+        "priority": "CRITICAL",
+        "openedHoursAgo": 97,
+        "breached": false
+      },
+      "expected": {
+        "ticketId": "CRITICAL97",
+        "priority": "CRITICAL",
+        "openedHoursAgo": 97,
+        "breached": true,
+        "action": "ESCALATE_L2"
+      }
+    }
+  ]
+}

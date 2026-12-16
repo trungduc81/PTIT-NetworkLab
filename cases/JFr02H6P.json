@@ -1,0 +1,63 @@
+{
+  "code": "JFr02H6P",
+  "protocol": "RMICharacterService",
+  "task": "Mã hóa đường dẫn URI UTF-8.",
+  "tests": [
+    {
+      "input": "HelloWorld",
+      "expected": "HelloWorld"
+    },
+    {
+      "input": "dbca1",
+      "expected": "dbca1"
+    },
+    {
+      "input": "dgUOo ch2k22ldsOo",
+      "expected": "dgUOo%20ch2k22ldsOo"
+    },
+    {
+      "input": "123",
+      "expected": "123"
+    },
+    {
+      "input": "Z",
+      "expected": "Z"
+    },
+    {
+      "input": "aAaA",
+      "expected": "aAaA"
+    },
+    {
+      "input": "Ab Zz",
+      "expected": "Ab%20Zz"
+    },
+    {
+      "input": "abcabc",
+      "expected": "abcabc"
+    },
+    {
+      "input": "a1! a1!",
+      "expected": "a1!%20a1!"
+    },
+    {
+      "input": "xyzXYZ",
+      "expected": "xyzXYZ"
+    },
+    {
+      "input": "0 0",
+      "expected": "0%200"
+    },
+    {
+      "input": "98765",
+      "expected": "98765"
+    },
+    {
+      "input": "Hello World!",
+      "expected": "Hello%20World!"
+    },
+    {
+      "input": "Hà Nội?x#[]%/a+b",
+      "expected": "H%C3%A0%20N%E1%BB%99i%3Fx%23%5B%5D%25/a+b"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "code": "dFxfPTjT",
+  "protocol": "ObjectService",
+  "task": "requestProductY → submitProductY. finalPrice = price × (1+taxRate/100) × (1-discount/100).",
+  "tests": [
+    {
+      "input": {
+        "name": "PC",
+        "price": 1000,
+        "taxRate": 10,
+        "discount": 5,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "PC",
+        "price": 1000,
+        "taxRate": 10,
+        "discount": 5,
+        "finalPrice": 1045.0
+      }
+    },
+    {
+      "input": {
+        "name": "PC",
+        "price": 770,
+        "taxRate": 16,
+        "discount": 11,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "PC",
+        "price": 770,
+        "taxRate": 16,
+        "discount": 11,
+        "finalPrice": 794.948
+      }
+    },
+    {
+      "input": {
+        "name": "PC",
+        "price": 10,
+        "taxRate": 0,
+        "discount": 0,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "PC",
+        "price": 10,
+        "taxRate": 0,
+        "discount": 0,
+        "finalPrice": 10.0
+      }
+    },
+    {
+      "input": {
+        "name": "PC",
+        "price": 55,
+        "taxRate": 0,
+        "discount": 100,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "PC",
+        "price": 55,
+        "taxRate": 0,
+        "discount": 100,
+        "finalPrice": 0.0
+      }
+    },
+    {
+      "input": {
+        "name": "PC",
+        "price": 80,
+        "taxRate": 10,
+        "discount": 0,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "PC",
+        "price": 80,
+        "taxRate": 10,
+        "discount": 0,
+        "finalPrice": 88.0
+      }
+    },
+    {
+      "input": {
+        "name": "PC",
+        "price": 100,
+        "taxRate": 0,
+        "discount": 20,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "PC",
+        "price": 100,
+        "taxRate": 0,
+        "discount": 20,
+        "finalPrice": 80.0
+      }
+    },
+    {
+      "input": {
+        "name": "PC",
+        "price": 99,
+        "taxRate": 8,
+        "discount": 12,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "PC",
+        "price": 99,
+        "taxRate": 8,
+        "discount": 12,
+        "finalPrice": 94.0896
+      }
+    },
+    {
+      "input": {
+        "name": "PC",
+        "price": 25,
+        "taxRate": 7,
+        "discount": 8,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "PC",
+        "price": 25,
+        "taxRate": 7,
+        "discount": 8,
+        "finalPrice": 24.61
+      }
+    },
+    {
+      "input": {
+        "name": "PC",
+        "price": 500,
+        "taxRate": 4,
+        "discount": 5,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "PC",
+        "price": 500,
+        "taxRate": 4,
+        "discount": 5,
+        "finalPrice": 494.0
+      }
+    },
+    {
+      "input": {
+        "name": "PC",
+        "price": 12,
+        "taxRate": 3,
+        "discount": 2,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "PC",
+        "price": 12,
+        "taxRate": 3,
+        "discount": 2,
+        "finalPrice": 12.1128
+      }
+    }
+  ]
+}

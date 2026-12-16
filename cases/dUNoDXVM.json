@@ -1,0 +1,55 @@
+{
+  "code": "dUNoDXVM",
+  "protocol": "CharacterService",
+  "task": "requestString → submitString. Đảo chuỗi.",
+  "tests": [
+    {
+      "input": "HelloWorld",
+      "expected": "dlroWolleH"
+    },
+    {
+      "input": "dbca1",
+      "expected": "1acbd"
+    },
+    {
+      "input": "dgUOo ch2k22ldsOo",
+      "expected": "oOsdl22k2hc oOUgd"
+    },
+    {
+      "input": "123",
+      "expected": "321"
+    },
+    {
+      "input": "Z",
+      "expected": "Z"
+    },
+    {
+      "input": "aAaA",
+      "expected": "AaAa"
+    },
+    {
+      "input": "Ab Zz",
+      "expected": "zZ bA"
+    },
+    {
+      "input": "abcabc",
+      "expected": "cbacba"
+    },
+    {
+      "input": "a1! a1!",
+      "expected": "!1a !1a"
+    },
+    {
+      "input": "xyzXYZ",
+      "expected": "ZYXzyx"
+    },
+    {
+      "input": "0 0",
+      "expected": "0 0"
+    },
+    {
+      "input": "98765",
+      "expected": "56789"
+    }
+  ]
+}

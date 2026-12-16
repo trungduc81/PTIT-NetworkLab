@@ -1,0 +1,157 @@
+{
+  "code": "pIcOvU0k",
+  "protocol": "UDP2209",
+  "task": "Customer. Đổi tên sang TEN, Ho Dem, ngày mm-dd-yyyy sang dd/mm/yyyy và userName dạng nvhduong.",
+  "tests": [
+    {
+      "input": {
+        "id": "1",
+        "code": "C1",
+        "name": "nguyen van hai duong",
+        "dayOfBirth": "01-02-2000"
+      },
+      "expected": {
+        "id": "1",
+        "code": "C1",
+        "name": "DUONG, Nguyen Van Hai",
+        "dayOfBirth": "02/01/2000",
+        "userName": "nvhduong"
+      }
+    },
+    {
+      "input": {
+        "id": "2",
+        "code": "C2",
+        "name": "le an",
+        "dayOfBirth": "02-03-2000"
+      },
+      "expected": {
+        "id": "2",
+        "code": "C2",
+        "name": "AN, Le",
+        "dayOfBirth": "03/02/2000",
+        "userName": "lan"
+      }
+    },
+    {
+      "input": {
+        "id": "3",
+        "code": "C3",
+        "name": "nguyen van tuan nam",
+        "dayOfBirth": "03-04-2000"
+      },
+      "expected": {
+        "id": "3",
+        "code": "C3",
+        "name": "NAM, Nguyen Van Tuan",
+        "dayOfBirth": "04/03/2000",
+        "userName": "nvtnam"
+      }
+    },
+    {
+      "input": {
+        "id": "4",
+        "code": "C4",
+        "name": "TRan tHi MAi",
+        "dayOfBirth": "04-05-2000"
+      },
+      "expected": {
+        "id": "4",
+        "code": "C4",
+        "name": "MAI, Tran Thi",
+        "dayOfBirth": "05/04/2000",
+        "userName": "ttmai"
+      }
+    },
+    {
+      "input": {
+        "id": "5",
+        "code": "C5",
+        "name": "do anh",
+        "dayOfBirth": "05-06-2000"
+      },
+      "expected": {
+        "id": "5",
+        "code": "C5",
+        "name": "ANH, Do",
+        "dayOfBirth": "06/05/2000",
+        "userName": "danh"
+      }
+    },
+    {
+      "input": {
+        "id": "6",
+        "code": "C6",
+        "name": "le thi my linh",
+        "dayOfBirth": "06-07-2000"
+      },
+      "expected": {
+        "id": "6",
+        "code": "C6",
+        "name": "LINH, Le Thi My",
+        "dayOfBirth": "07/06/2000",
+        "userName": "ltmlinh"
+      }
+    },
+    {
+      "input": {
+        "id": "7",
+        "code": "C7",
+        "name": "pham van an",
+        "dayOfBirth": "07-08-2000"
+      },
+      "expected": {
+        "id": "7",
+        "code": "C7",
+        "name": "AN, Pham Van",
+        "dayOfBirth": "08/07/2000",
+        "userName": "pvan"
+      }
+    },
+    {
+      "input": {
+        "id": "8",
+        "code": "C8",
+        "name": "ngo tu",
+        "dayOfBirth": "08-09-2000"
+      },
+      "expected": {
+        "id": "8",
+        "code": "C8",
+        "name": "TU, Ngo",
+        "dayOfBirth": "09/08/2000",
+        "userName": "ntu"
+      }
+    },
+    {
+      "input": {
+        "id": "9",
+        "code": "C9",
+        "name": "tran anh dung",
+        "dayOfBirth": "09-10-2000"
+      },
+      "expected": {
+        "id": "9",
+        "code": "C9",
+        "name": "DUNG, Tran Anh",
+        "dayOfBirth": "10/09/2000",
+        "userName": "tadung"
+      }
+    },
+    {
+      "input": {
+        "id": "10",
+        "code": "C10",
+        "name": "vu minh",
+        "dayOfBirth": "10-11-2000"
+      },
+      "expected": {
+        "id": "10",
+        "code": "C10",
+        "name": "MINH, Vu",
+        "dayOfBirth": "11/10/2000",
+        "userName": "vminh"
+      }
+    }
+  ]
+}

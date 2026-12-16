@@ -1,0 +1,47 @@
+{
+  "code": "eNc1hymT",
+  "protocol": "RMICharacterService",
+  "task": "Đổi số hệ 10 dạng String sang La Mã.",
+  "tests": [
+    {
+      "input": "1",
+      "expected": "I"
+    },
+    {
+      "input": "4",
+      "expected": "IV"
+    },
+    {
+      "input": "9",
+      "expected": "IX"
+    },
+    {
+      "input": "40",
+      "expected": "XL"
+    },
+    {
+      "input": "58",
+      "expected": "LVIII"
+    },
+    {
+      "input": "90",
+      "expected": "XC"
+    },
+    {
+      "input": "400",
+      "expected": "CD"
+    },
+    {
+      "input": "900",
+      "expected": "CM"
+    },
+    {
+      "input": "1994",
+      "expected": "MCMXCIV"
+    },
+    {
+      "input": "3999",
+      "expected": "MMMCMXCIX"
+    }
+  ]
+}

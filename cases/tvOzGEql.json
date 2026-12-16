@@ -1,0 +1,147 @@
+{
+  "code": "tvOzGEql",
+  "protocol": "TCP2209",
+  "task": "Laptop. Hoán đổi từ đầu và cuối của name, đảo chữ số quantity.",
+  "tests": [
+    {
+      "input": {
+        "id": 0,
+        "code": "L0",
+        "name": "T0 thinkpad lenovo",
+        "quantity": 1899
+      },
+      "expected": {
+        "id": 0,
+        "code": "L0",
+        "name": "lenovo thinkpad T0",
+        "quantity": 9981
+      }
+    },
+    {
+      "input": {
+        "id": 1,
+        "code": "L1",
+        "name": "T1 thinkpad lenovo",
+        "quantity": 1
+      },
+      "expected": {
+        "id": 1,
+        "code": "L1",
+        "name": "lenovo thinkpad T1",
+        "quantity": 1
+      }
+    },
+    {
+      "input": {
+        "id": 2,
+        "code": "L2",
+        "name": "T2 thinkpad lenovo",
+        "quantity": 101
+      },
+      "expected": {
+        "id": 2,
+        "code": "L2",
+        "name": "lenovo thinkpad T2",
+        "quantity": 101
+      }
+    },
+    {
+      "input": {
+        "id": 3,
+        "code": "L3",
+        "name": "T3 thinkpad lenovo",
+        "quantity": 45
+      },
+      "expected": {
+        "id": 3,
+        "code": "L3",
+        "name": "lenovo thinkpad T3",
+        "quantity": 54
+      }
+    },
+    {
+      "input": {
+        "id": 4,
+        "code": "L4",
+        "name": "T4 thinkpad lenovo",
+        "quantity": 32
+      },
+      "expected": {
+        "id": 4,
+        "code": "L4",
+        "name": "lenovo thinkpad T4",
+        "quantity": 23
+      }
+    },
+    {
+      "input": {
+        "id": 5,
+        "code": "L5",
+        "name": "T5 thinkpad lenovo",
+        "quantity": 501
+      },
+      "expected": {
+        "id": 5,
+        "code": "L5",
+        "name": "lenovo thinkpad T5",
+        "quantity": 105
+      }
+    },
+    {
+      "input": {
+        "id": 6,
+        "code": "L6",
+        "name": "T6 thinkpad lenovo",
+        "quantity": 7
+      },
+      "expected": {
+        "id": 6,
+        "code": "L6",
+        "name": "lenovo thinkpad T6",
+        "quantity": 7
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "code": "L7",
+        "name": "T7 thinkpad lenovo",
+        "quantity": 98
+      },
+      "expected": {
+        "id": 7,
+        "code": "L7",
+        "name": "lenovo thinkpad T7",
+        "quantity": 89
+      }
+    },
+    {
+      "input": {
+        "id": 8,
+        "code": "L8",
+        "name": "T8 thinkpad lenovo",
+        "quantity": 111
+      },
+      "expected": {
+        "id": 8,
+        "code": "L8",
+        "name": "lenovo thinkpad T8",
+        "quantity": 111
+      }
+    },
+    {
+      "input": {
+        "id": 9,
+        "code": "L9",
+        "name": "T9 thinkpad lenovo",
+        "quantity": 1234
+      },
+      "expected": {
+        "id": 9,
+        "code": "L9",
+        "name": "lenovo thinkpad T9",
+        "quantity": 4321
+      }
+    }
+  ]
+}
