@@ -1,0 +1,310 @@
+{
+  "code": "BANK3406",
+  "protocol": "RMIObjectService",
+  "task": "RMI.Order. Ghép orderCode từ hai ký tự đầu shippingType viết hoa, ba ký tự cuối customerCode và ddMM lấy từ orderDate dạng yyyy-MM-dd.",
+  "tests": [
+    {
+      "input": {
+        "id": "1",
+        "customerCode": "C100000",
+        "orderDate": "2024-02-29",
+        "shippingType": "express"
+      },
+      "expected": {
+        "id": "1",
+        "customerCode": "C100000",
+        "orderDate": "2024-02-29",
+        "shippingType": "express",
+        "orderCode": "EX0002902"
+      }
+    },
+    {
+      "input": {
+        "id": "2",
+        "customerCode": "C100137",
+        "orderDate": "2024-01-01",
+        "shippingType": "Standard"
+      },
+      "expected": {
+        "id": "2",
+        "customerCode": "C100137",
+        "orderDate": "2024-01-01",
+        "shippingType": "Standard",
+        "orderCode": "ST1370101"
+      }
+    },
+    {
+      "input": {
+        "id": "3",
+        "customerCode": "C100274",
+        "orderDate": "2024-12-31",
+        "shippingType": "AIR"
+      },
+      "expected": {
+        "id": "3",
+        "customerCode": "C100274",
+        "orderDate": "2024-12-31",
+        "shippingType": "AIR",
+        "orderCode": "AI2743112"
+      }
+    },
+    {
+      "input": {
+        "id": "4",
+        "customerCode": "C100411",
+        "orderDate": "2025-06-08",
+        "shippingType": "ground"
+      },
+      "expected": {
+        "id": "4",
+        "customerCode": "C100411",
+        "orderDate": "2025-06-08",
+        "shippingType": "ground",
+        "orderCode": "GR4110806"
+      }
+    },
+    {
+      "input": {
+        "id": "5",
+        "customerCode": "C100548",
+        "orderDate": "2029-09-19",
+        "shippingType": "Priority"
+      },
+      "expected": {
+        "id": "5",
+        "customerCode": "C100548",
+        "orderDate": "2029-09-19",
+        "shippingType": "Priority",
+        "orderCode": "PR5481909"
+      }
+    },
+    {
+      "input": {
+        "id": "6",
+        "customerCode": "C100685",
+        "orderDate": "2026-03-30",
+        "shippingType": "express"
+      },
+      "expected": {
+        "id": "6",
+        "customerCode": "C100685",
+        "orderDate": "2026-03-30",
+        "shippingType": "express",
+        "orderCode": "EX6853003"
+      }
+    },
+    {
+      "input": {
+        "id": "7",
+        "customerCode": "C100822",
+        "orderDate": "2025-04-11",
+        "shippingType": "Standard"
+      },
+      "expected": {
+        "id": "7",
+        "customerCode": "C100822",
+        "orderDate": "2025-04-11",
+        "shippingType": "Standard",
+        "orderCode": "ST8221104"
+      }
+    },
+    {
+      "input": {
+        "id": "8",
+        "customerCode": "C100959",
+        "orderDate": "2028-07-23",
+        "shippingType": "AIR"
+      },
+      "expected": {
+        "id": "8",
+        "customerCode": "C100959",
+        "orderDate": "2028-07-23",
+        "shippingType": "AIR",
+        "orderCode": "AI9592307"
+      }
+    },
+    {
+      "input": {
+        "id": "9",
+        "customerCode": "C101096",
+        "orderDate": "2030-01-31",
+        "shippingType": "ground"
+      },
+      "expected": {
+        "id": "9",
+        "customerCode": "C101096",
+        "orderDate": "2030-01-31",
+        "shippingType": "ground",
+        "orderCode": "GR0963101"
+      }
+    },
+    {
+      "input": {
+        "id": "10",
+        "customerCode": "C101233",
+        "orderDate": "2025-05-21",
+        "shippingType": "Priority"
+      },
+      "expected": {
+        "id": "10",
+        "customerCode": "C101233",
+        "orderDate": "2025-05-21",
+        "shippingType": "Priority",
+        "orderCode": "PR2332105"
+      }
+    },
+    {
+      "input": {
+        "id": "11",
+        "customerCode": "C101370",
+        "orderDate": "2027-08-09",
+        "shippingType": "express"
+      },
+      "expected": {
+        "id": "11",
+        "customerCode": "C101370",
+        "orderDate": "2027-08-09",
+        "shippingType": "express",
+        "orderCode": "EX3700908"
+      }
+    },
+    {
+      "input": {
+        "id": "12",
+        "customerCode": "C101507",
+        "orderDate": "2026-10-11",
+        "shippingType": "Standard"
+      },
+      "expected": {
+        "id": "12",
+        "customerCode": "C101507",
+        "orderDate": "2026-10-11",
+        "shippingType": "Standard",
+        "orderCode": "ST5071110"
+      }
+    },
+    {
+      "input": {
+        "id": "13",
+        "customerCode": "C101644",
+        "orderDate": "2025-11-11",
+        "shippingType": "AIR"
+      },
+      "expected": {
+        "id": "13",
+        "customerCode": "C101644",
+        "orderDate": "2025-11-11",
+        "shippingType": "AIR",
+        "orderCode": "AI6441111"
+      }
+    },
+    {
+      "input": {
+        "id": "14",
+        "customerCode": "C101781",
+        "orderDate": "2024-04-09",
+        "shippingType": "ground"
+      },
+      "expected": {
+        "id": "14",
+        "customerCode": "C101781",
+        "orderDate": "2024-04-09",
+        "shippingType": "ground",
+        "orderCode": "GR7810904"
+      }
+    },
+    {
+      "input": {
+        "id": "15",
+        "customerCode": "C101918",
+        "orderDate": "2026-12-25",
+        "shippingType": "Priority"
+      },
+      "expected": {
+        "id": "15",
+        "customerCode": "C101918",
+        "orderDate": "2026-12-25",
+        "shippingType": "Priority",
+        "orderCode": "PR9182512"
+      }
+    },
+    {
+      "input": {
+        "id": "16",
+        "customerCode": "C102055",
+        "orderDate": "2027-07-07",
+        "shippingType": "express"
+      },
+      "expected": {
+        "id": "16",
+        "customerCode": "C102055",
+        "orderDate": "2027-07-07",
+        "shippingType": "express",
+        "orderCode": "EX0550707"
+      }
+    },
+    {
+      "input": {
+        "id": "17",
+        "customerCode": "C102192",
+        "orderDate": "2026-01-19",
+        "shippingType": "Standard"
+      },
+      "expected": {
+        "id": "17",
+        "customerCode": "C102192",
+        "orderDate": "2026-01-19",
+        "shippingType": "Standard",
+        "orderCode": "ST1921901"
+      }
+    },
+    {
+      "input": {
+        "id": "18",
+        "customerCode": "C102329",
+        "orderDate": "2028-08-18",
+        "shippingType": "AIR"
+      },
+      "expected": {
+        "id": "18",
+        "customerCode": "C102329",
+        "orderDate": "2028-08-18",
+        "shippingType": "AIR",
+        "orderCode": "AI3291808"
+      }
+    },
+    {
+      "input": {
+        "id": "19",
+        "customerCode": "C102466",
+        "orderDate": "2025-12-13",
+        "shippingType": "ground"
+      },
+      "expected": {
+        "id": "19",
+        "customerCode": "C102466",
+        "orderDate": "2025-12-13",
+        "shippingType": "ground",
+        "orderCode": "GR4661312"
+      }
+    },
+    {
+      "input": {
+        "id": "20",
+        "customerCode": "C102603",
+        "orderDate": "2024-04-24",
+        "shippingType": "Priority"
+      },
+      "expected": {
+        "id": "20",
+        "customerCode": "C102603",
+        "orderDate": "2024-04-24",
+        "shippingType": "Priority",
+        "orderCode": "PR6032404"
+      }
+    }
+  ],
+  "meta": {
+    "inputType": "RMI.Order"
+  }
+}

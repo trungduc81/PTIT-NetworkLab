@@ -1,0 +1,968 @@
+{
+  "code": "BANK4309",
+  "protocol": "ObjectService",
+  "task": "requestListCustomer → submitListCustomer. Lọc khách ở mọi địa điểm theo totalSpent > 5000 và purchaseCount ≥ 5. Giữ thứ tự gốc.",
+  "tests": [
+    {
+      "input": [
+        {
+          "customerId": "C0-0",
+          "location": "HN",
+          "totalSpent": 5000,
+          "purchaseCount": 4
+        }
+      ],
+      "expected": []
+    },
+    {
+      "input": [
+        {
+          "customerId": "C1-0",
+          "location": "HN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C1-1",
+          "location": "HCM",
+          "totalSpent": 4999,
+          "purchaseCount": 6
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C1-0",
+          "location": "HN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 5
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C2-0",
+          "location": "HN",
+          "totalSpent": 4999,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C2-1",
+          "location": "HCM",
+          "totalSpent": 7000,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C2-2",
+          "location": "DN",
+          "totalSpent": 5000,
+          "purchaseCount": 1
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C2-1",
+          "location": "HCM",
+          "totalSpent": 7000,
+          "purchaseCount": 8
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C3-0",
+          "location": "HN",
+          "totalSpent": 7000,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C3-1",
+          "location": "HCM",
+          "totalSpent": 5000,
+          "purchaseCount": 1
+        },
+        {
+          "customerId": "C3-2",
+          "location": "DN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 4
+        },
+        {
+          "customerId": "C3-3",
+          "location": "HN",
+          "totalSpent": 4999,
+          "purchaseCount": 5
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C3-0",
+          "location": "HN",
+          "totalSpent": 7000,
+          "purchaseCount": 8
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C4-0",
+          "location": "HN",
+          "totalSpent": 5000,
+          "purchaseCount": 1
+        },
+        {
+          "customerId": "C4-1",
+          "location": "HCM",
+          "totalSpent": 5000.5,
+          "purchaseCount": 4
+        },
+        {
+          "customerId": "C4-2",
+          "location": "DN",
+          "totalSpent": 4999,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C4-3",
+          "location": "HN",
+          "totalSpent": 7000,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C4-4",
+          "location": "HCM",
+          "totalSpent": 5000,
+          "purchaseCount": 8
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C4-3",
+          "location": "HN",
+          "totalSpent": 7000,
+          "purchaseCount": 6
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C5-0",
+          "location": "HN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 4
+        },
+        {
+          "customerId": "C5-1",
+          "location": "HCM",
+          "totalSpent": 4999,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C5-2",
+          "location": "DN",
+          "totalSpent": 7000,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C5-3",
+          "location": "HN",
+          "totalSpent": 5000,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C5-4",
+          "location": "HCM",
+          "totalSpent": 5000.5,
+          "purchaseCount": 1
+        },
+        {
+          "customerId": "C5-5",
+          "location": "DN",
+          "totalSpent": 4999,
+          "purchaseCount": 4
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C5-2",
+          "location": "DN",
+          "totalSpent": 7000,
+          "purchaseCount": 6
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C6-0",
+          "location": "HN",
+          "totalSpent": 4999,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C6-1",
+          "location": "HCM",
+          "totalSpent": 7000,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C6-2",
+          "location": "DN",
+          "totalSpent": 5000,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C6-3",
+          "location": "HN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 1
+        },
+        {
+          "customerId": "C6-4",
+          "location": "HCM",
+          "totalSpent": 4999,
+          "purchaseCount": 4
+        },
+        {
+          "customerId": "C6-5",
+          "location": "DN",
+          "totalSpent": 7000,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C6-6",
+          "location": "HN",
+          "totalSpent": 5000,
+          "purchaseCount": 6
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C6-1",
+          "location": "HCM",
+          "totalSpent": 7000,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C6-5",
+          "location": "DN",
+          "totalSpent": 7000,
+          "purchaseCount": 5
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C7-0",
+          "location": "HN",
+          "totalSpent": 7000,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C7-1",
+          "location": "HCM",
+          "totalSpent": 5000,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C7-2",
+          "location": "DN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 1
+        },
+        {
+          "customerId": "C7-3",
+          "location": "HN",
+          "totalSpent": 4999,
+          "purchaseCount": 4
+        },
+        {
+          "customerId": "C7-4",
+          "location": "HCM",
+          "totalSpent": 7000,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C7-5",
+          "location": "DN",
+          "totalSpent": 5000,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C7-6",
+          "location": "HN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C7-7",
+          "location": "HCM",
+          "totalSpent": 4999,
+          "purchaseCount": 1
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C7-0",
+          "location": "HN",
+          "totalSpent": 7000,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C7-4",
+          "location": "HCM",
+          "totalSpent": 7000,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C7-6",
+          "location": "HN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 8
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C8-0",
+          "location": "HN",
+          "totalSpent": 5000,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C8-1",
+          "location": "HCM",
+          "totalSpent": 5000.5,
+          "purchaseCount": 1
+        },
+        {
+          "customerId": "C8-2",
+          "location": "DN",
+          "totalSpent": 4999,
+          "purchaseCount": 4
+        },
+        {
+          "customerId": "C8-3",
+          "location": "HN",
+          "totalSpent": 7000,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C8-4",
+          "location": "HCM",
+          "totalSpent": 5000,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C8-5",
+          "location": "DN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C8-6",
+          "location": "HN",
+          "totalSpent": 4999,
+          "purchaseCount": 1
+        },
+        {
+          "customerId": "C8-7",
+          "location": "HCM",
+          "totalSpent": 7000,
+          "purchaseCount": 4
+        },
+        {
+          "customerId": "C8-8",
+          "location": "DN",
+          "totalSpent": 5000,
+          "purchaseCount": 5
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C8-3",
+          "location": "HN",
+          "totalSpent": 7000,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C8-5",
+          "location": "DN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 8
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C9-0",
+          "location": "HN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 1
+        },
+        {
+          "customerId": "C9-1",
+          "location": "HCM",
+          "totalSpent": 4999,
+          "purchaseCount": 4
+        },
+        {
+          "customerId": "C9-2",
+          "location": "DN",
+          "totalSpent": 7000,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C9-3",
+          "location": "HN",
+          "totalSpent": 5000,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C9-4",
+          "location": "HCM",
+          "totalSpent": 5000.5,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C9-5",
+          "location": "DN",
+          "totalSpent": 4999,
+          "purchaseCount": 1
+        },
+        {
+          "customerId": "C9-6",
+          "location": "HN",
+          "totalSpent": 7000,
+          "purchaseCount": 4
+        },
+        {
+          "customerId": "C9-7",
+          "location": "HCM",
+          "totalSpent": 5000,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C9-8",
+          "location": "DN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C9-9",
+          "location": "HN",
+          "totalSpent": 4999,
+          "purchaseCount": 8
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C9-2",
+          "location": "DN",
+          "totalSpent": 7000,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C9-4",
+          "location": "HCM",
+          "totalSpent": 5000.5,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C9-8",
+          "location": "DN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 6
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C10-0",
+          "location": "HN",
+          "totalSpent": 4999,
+          "purchaseCount": 4
+        }
+      ],
+      "expected": []
+    },
+    {
+      "input": [
+        {
+          "customerId": "C11-0",
+          "location": "HN",
+          "totalSpent": 7000,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C11-1",
+          "location": "HCM",
+          "totalSpent": 5000,
+          "purchaseCount": 6
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C11-0",
+          "location": "HN",
+          "totalSpent": 7000,
+          "purchaseCount": 5
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C12-1",
+          "location": "HCM",
+          "totalSpent": 5000.5,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C12-0",
+          "location": "HN",
+          "totalSpent": 5000,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C12-2",
+          "location": "DN",
+          "totalSpent": 4999,
+          "purchaseCount": 1
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C12-1",
+          "location": "HCM",
+          "totalSpent": 5000.5,
+          "purchaseCount": 8
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C13-2",
+          "location": "DN",
+          "totalSpent": 7000,
+          "purchaseCount": 4
+        },
+        {
+          "customerId": "C13-0",
+          "location": "HN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C13-3",
+          "location": "HN",
+          "totalSpent": 5000,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C13-1",
+          "location": "HCM",
+          "totalSpent": 4999,
+          "purchaseCount": 1
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C13-0",
+          "location": "HN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 8
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C14-0",
+          "location": "HN",
+          "totalSpent": 4999,
+          "purchaseCount": 1
+        },
+        {
+          "customerId": "C14-1",
+          "location": "HCM",
+          "totalSpent": 7000,
+          "purchaseCount": 4
+        },
+        {
+          "customerId": "C14-2",
+          "location": "DN",
+          "totalSpent": 5000,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C14-4",
+          "location": "HCM",
+          "totalSpent": 4999,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C14-3",
+          "location": "HN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 6
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C14-3",
+          "location": "HN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 6
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C15-0",
+          "location": "HN",
+          "totalSpent": 7000,
+          "purchaseCount": 4
+        },
+        {
+          "customerId": "C15-3",
+          "location": "HN",
+          "totalSpent": 4999,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C15-1",
+          "location": "HCM",
+          "totalSpent": 5000,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C15-2",
+          "location": "DN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C15-4",
+          "location": "HCM",
+          "totalSpent": 7000,
+          "purchaseCount": 1
+        },
+        {
+          "customerId": "C15-5",
+          "location": "DN",
+          "totalSpent": 5000,
+          "purchaseCount": 4
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C15-2",
+          "location": "DN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 6
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C16-1",
+          "location": "HCM",
+          "totalSpent": 5000.5,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C16-5",
+          "location": "DN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C16-6",
+          "location": "HN",
+          "totalSpent": 4999,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C16-0",
+          "location": "HN",
+          "totalSpent": 5000,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C16-3",
+          "location": "HN",
+          "totalSpent": 7000,
+          "purchaseCount": 1
+        },
+        {
+          "customerId": "C16-4",
+          "location": "HCM",
+          "totalSpent": 5000,
+          "purchaseCount": 4
+        },
+        {
+          "customerId": "C16-2",
+          "location": "DN",
+          "totalSpent": 4999,
+          "purchaseCount": 8
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C16-1",
+          "location": "HCM",
+          "totalSpent": 5000.5,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C16-5",
+          "location": "DN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 5
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C17-1",
+          "location": "HCM",
+          "totalSpent": 4999,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C17-7",
+          "location": "HCM",
+          "totalSpent": 5000,
+          "purchaseCount": 1
+        },
+        {
+          "customerId": "C17-5",
+          "location": "DN",
+          "totalSpent": 4999,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C17-0",
+          "location": "HN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C17-6",
+          "location": "HN",
+          "totalSpent": 7000,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C17-4",
+          "location": "HCM",
+          "totalSpent": 5000.5,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C17-2",
+          "location": "DN",
+          "totalSpent": 7000,
+          "purchaseCount": 1
+        },
+        {
+          "customerId": "C17-3",
+          "location": "HN",
+          "totalSpent": 5000,
+          "purchaseCount": 4
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C17-0",
+          "location": "HN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C17-6",
+          "location": "HN",
+          "totalSpent": 7000,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C17-4",
+          "location": "HCM",
+          "totalSpent": 5000.5,
+          "purchaseCount": 5
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C18-3",
+          "location": "HN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C18-2",
+          "location": "DN",
+          "totalSpent": 5000,
+          "purchaseCount": 4
+        },
+        {
+          "customerId": "C18-6",
+          "location": "HN",
+          "totalSpent": 5000,
+          "purchaseCount": 1
+        },
+        {
+          "customerId": "C18-0",
+          "location": "HN",
+          "totalSpent": 4999,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C18-1",
+          "location": "HCM",
+          "totalSpent": 7000,
+          "purchaseCount": 1
+        },
+        {
+          "customerId": "C18-5",
+          "location": "DN",
+          "totalSpent": 7000,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C18-7",
+          "location": "HCM",
+          "totalSpent": 5000.5,
+          "purchaseCount": 4
+        },
+        {
+          "customerId": "C18-8",
+          "location": "DN",
+          "totalSpent": 4999,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C18-4",
+          "location": "HCM",
+          "totalSpent": 4999,
+          "purchaseCount": 6
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C18-3",
+          "location": "HN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C18-5",
+          "location": "DN",
+          "totalSpent": 7000,
+          "purchaseCount": 8
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C19-6",
+          "location": "HN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 4
+        },
+        {
+          "customerId": "C19-4",
+          "location": "HCM",
+          "totalSpent": 7000,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C19-1",
+          "location": "HCM",
+          "totalSpent": 5000,
+          "purchaseCount": 4
+        },
+        {
+          "customerId": "C19-8",
+          "location": "DN",
+          "totalSpent": 7000,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C19-9",
+          "location": "HN",
+          "totalSpent": 5000,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C19-0",
+          "location": "HN",
+          "totalSpent": 7000,
+          "purchaseCount": 1
+        },
+        {
+          "customerId": "C19-5",
+          "location": "DN",
+          "totalSpent": 5000,
+          "purchaseCount": 1
+        },
+        {
+          "customerId": "C19-2",
+          "location": "DN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C19-7",
+          "location": "HCM",
+          "totalSpent": 4999,
+          "purchaseCount": 5
+        },
+        {
+          "customerId": "C19-3",
+          "location": "HN",
+          "totalSpent": 4999,
+          "purchaseCount": 6
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C19-4",
+          "location": "HCM",
+          "totalSpent": 7000,
+          "purchaseCount": 8
+        },
+        {
+          "customerId": "C19-8",
+          "location": "DN",
+          "totalSpent": 7000,
+          "purchaseCount": 6
+        },
+        {
+          "customerId": "C19-2",
+          "location": "DN",
+          "totalSpent": 5000.5,
+          "purchaseCount": 5
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "methods": "requestListCustomer submitListCustomer"
+  }
+}

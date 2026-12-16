@@ -1,0 +1,87 @@
+{
+  "code": "BANK2206",
+  "protocol": "UDP808",
+  "task": "Đếm tổng số lần xuất hiện từng ký tự, phân biệt hoa thường. Theo thứ tự gặp lần đầu, ghép liền số lần rồi ký tự, ví dụ abba thành 2a2b.",
+  "tests": [
+    {
+      "input": "WEaCyQuNDIgTnzRMWnYzQvPFxrznYjknKkblbhxjbkNpMGVVTWyUzxaoSICQwHwPLNK",
+      "expected": "3W1E2a2C2y3Q1u3N1D2I1g2T4n4z1R2M2Y1v2P1F3x1r2j3k2K3b1l1h1p1G2V1U1o1S2w1H1L"
+    },
+    {
+      "input": "a",
+      "expected": "1a"
+    },
+    {
+      "input": "aaaa",
+      "expected": "4a"
+    },
+    {
+      "input": "aba",
+      "expected": "2a1b"
+    },
+    {
+      "input": "abc",
+      "expected": "1a1b1c"
+    },
+    {
+      "input": "abba",
+      "expected": "2a2b"
+    },
+    {
+      "input": "aaAaa",
+      "expected": "4a1A"
+    },
+    {
+      "input": "abcabc",
+      "expected": "2a2b2c"
+    },
+    {
+      "input": "cabbac",
+      "expected": "2c2a2b"
+    },
+    {
+      "input": "ZZxxaAZ",
+      "expected": "3Z2x1a1A"
+    },
+    {
+      "input": "HelloWorld",
+      "expected": "1H1e3l2o1W1r1d"
+    },
+    {
+      "input": "banana",
+      "expected": "1b3a2n"
+    },
+    {
+      "input": "mississippi",
+      "expected": "1m4i4s2p"
+    },
+    {
+      "input": "zyxxyz",
+      "expected": "2z2y2x"
+    },
+    {
+      "input": "tcpUDP",
+      "expected": "1t1c1p1U1D1P"
+    },
+    {
+      "input": "xyzXYZz",
+      "expected": "1x1y2z1X1Y1Z"
+    },
+    {
+      "input": "zzbbbccaaa",
+      "expected": "2z3b2c3a"
+    },
+    {
+      "input": "bbbbbbbbbb",
+      "expected": "10b"
+    },
+    {
+      "input": "ababababababababababababababab",
+      "expected": "15a15b"
+    },
+    {
+      "input": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "expected": "1a1b1c1d1e1f1g1h1i1j1k1l1m1n1o1p1q1r1s1t1u1v1w1x1y1z1A1B1C1D1E1F1G1H1I1J1K1L1M1N1O1P1Q1R1S1T1U1V1W1X1Y1Z"
+    }
+  ]
+}

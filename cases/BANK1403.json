@@ -1,0 +1,290 @@
+{
+  "code": "BANK1403",
+  "protocol": "TCP809",
+  "task": "TCP.Product. Gán discount bằng tổng chữ số của phần nguyên của price.",
+  "tests": [
+    {
+      "input": {
+        "id": 1,
+        "name": "Monitor 1",
+        "price": 123.75,
+        "discount": 0
+      },
+      "expected": {
+        "id": 1,
+        "name": "Monitor 1",
+        "price": 123.75,
+        "discount": 6
+      }
+    },
+    {
+      "input": {
+        "id": 2,
+        "name": "Monitor 2",
+        "price": 0.99,
+        "discount": 0
+      },
+      "expected": {
+        "id": 2,
+        "name": "Monitor 2",
+        "price": 0.99,
+        "discount": 0
+      }
+    },
+    {
+      "input": {
+        "id": 3,
+        "name": "Monitor 3",
+        "price": 1.0,
+        "discount": 0
+      },
+      "expected": {
+        "id": 3,
+        "name": "Monitor 3",
+        "price": 1.0,
+        "discount": 1
+      }
+    },
+    {
+      "input": {
+        "id": 4,
+        "name": "Monitor 4",
+        "price": 9.98,
+        "discount": 0
+      },
+      "expected": {
+        "id": 4,
+        "name": "Monitor 4",
+        "price": 9.98,
+        "discount": 9
+      }
+    },
+    {
+      "input": {
+        "id": 5,
+        "name": "Monitor 5",
+        "price": 10.99,
+        "discount": 0
+      },
+      "expected": {
+        "id": 5,
+        "name": "Monitor 5",
+        "price": 10.99,
+        "discount": 1
+      }
+    },
+    {
+      "input": {
+        "id": 6,
+        "name": "Monitor 6",
+        "price": 100.5,
+        "discount": 0
+      },
+      "expected": {
+        "id": 6,
+        "name": "Monitor 6",
+        "price": 100.5,
+        "discount": 1
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "name": "Monitor 7",
+        "price": 902.99,
+        "discount": 0
+      },
+      "expected": {
+        "id": 7,
+        "name": "Monitor 7",
+        "price": 902.99,
+        "discount": 11
+      }
+    },
+    {
+      "input": {
+        "id": 8,
+        "name": "Monitor 8",
+        "price": 450.0,
+        "discount": 0
+      },
+      "expected": {
+        "id": 8,
+        "name": "Monitor 8",
+        "price": 450.0,
+        "discount": 9
+      }
+    },
+    {
+      "input": {
+        "id": 9,
+        "name": "Monitor 9",
+        "price": 8181.25,
+        "discount": 0
+      },
+      "expected": {
+        "id": 9,
+        "name": "Monitor 9",
+        "price": 8181.25,
+        "discount": 18
+      }
+    },
+    {
+      "input": {
+        "id": 10,
+        "name": "Monitor 10",
+        "price": 9999.99,
+        "discount": 0
+      },
+      "expected": {
+        "id": 10,
+        "name": "Monitor 10",
+        "price": 9999.99,
+        "discount": 36
+      }
+    },
+    {
+      "input": {
+        "id": 11,
+        "name": "Monitor 11",
+        "price": 25010.75,
+        "discount": 0
+      },
+      "expected": {
+        "id": 11,
+        "name": "Monitor 11",
+        "price": 25010.75,
+        "discount": 8
+      }
+    },
+    {
+      "input": {
+        "id": 12,
+        "name": "Monitor 12",
+        "price": 11200.95,
+        "discount": 0
+      },
+      "expected": {
+        "id": 12,
+        "name": "Monitor 12",
+        "price": 11200.95,
+        "discount": 4
+      }
+    },
+    {
+      "input": {
+        "id": 13,
+        "name": "Monitor 13",
+        "price": 88.45,
+        "discount": 0
+      },
+      "expected": {
+        "id": 13,
+        "name": "Monitor 13",
+        "price": 88.45,
+        "discount": 16
+      }
+    },
+    {
+      "input": {
+        "id": 14,
+        "name": "Monitor 14",
+        "price": 22.999,
+        "discount": 0
+      },
+      "expected": {
+        "id": 14,
+        "name": "Monitor 14",
+        "price": 22.999,
+        "discount": 4
+      }
+    },
+    {
+      "input": {
+        "id": 15,
+        "name": "Monitor 15",
+        "price": 80.01,
+        "discount": 0
+      },
+      "expected": {
+        "id": 15,
+        "name": "Monitor 15",
+        "price": 80.01,
+        "discount": 8
+      }
+    },
+    {
+      "input": {
+        "id": 16,
+        "name": "Monitor 16",
+        "price": 90101.0,
+        "discount": 0
+      },
+      "expected": {
+        "id": 16,
+        "name": "Monitor 16",
+        "price": 90101.0,
+        "discount": 11
+      }
+    },
+    {
+      "input": {
+        "id": 17,
+        "name": "Monitor 17",
+        "price": 1500000.25,
+        "discount": 0
+      },
+      "expected": {
+        "id": 17,
+        "name": "Monitor 17",
+        "price": 1500000.25,
+        "discount": 6
+      }
+    },
+    {
+      "input": {
+        "id": 18,
+        "name": "Monitor 18",
+        "price": 105.5,
+        "discount": 0
+      },
+      "expected": {
+        "id": 18,
+        "name": "Monitor 18",
+        "price": 105.5,
+        "discount": 6
+      }
+    },
+    {
+      "input": {
+        "id": 19,
+        "name": "Monitor 19",
+        "price": 987654321.75,
+        "discount": 0
+      },
+      "expected": {
+        "id": 19,
+        "name": "Monitor 19",
+        "price": 987654321.75,
+        "discount": 45
+      }
+    },
+    {
+      "input": {
+        "id": 20,
+        "name": "Monitor 20",
+        "price": 1000000000.0,
+        "discount": 0
+      },
+      "expected": {
+        "id": 20,
+        "name": "Monitor 20",
+        "price": 1000000000.0,
+        "discount": 1
+      }
+    }
+  ],
+  "meta": {
+    "objectType": "TCP.Product"
+  }
+}

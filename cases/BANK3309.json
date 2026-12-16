@@ -1,0 +1,87 @@
+{
+  "code": "BANK3309",
+  "protocol": "RMICharacterService",
+  "task": "Nhận chuỗi JSON phẳng. Tách cặp theo chỉ số từ 0, nhóm chẵn trước lẻ sau, giữ thứ tự. Gửi dạng a: 1, c: 3; b: 2.",
+  "tests": [
+    {
+      "input": "{\"name\": \"An\", \"age\": 23, \"city\": \"Ha Noi\", \"id\": 1}",
+      "expected": "name: An, city: Ha Noi; age: 23, id: 1"
+    },
+    {
+      "input": "{\"b\": 2, \"a\": 1}",
+      "expected": "b: 2; a: 1"
+    },
+    {
+      "input": "{\"key\": \"sample\", \"value\": \"a b\", \"unit\": \"m\"}",
+      "expected": "key: sample, unit: m; value: a b"
+    },
+    {
+      "input": "{\"country\": \"Việt Nam\", \"year\": 2025, \"score\": -2, \"delta\": 4, \"status\": \"ok\"}",
+      "expected": "country: Việt Nam, score: -2, status: ok; year: 2025, delta: 4"
+    },
+    {
+      "input": "{\"z\": \"item 0\", \"id\": 1}",
+      "expected": "z: item 0; id: 1"
+    },
+    {
+      "input": "{\"z\": -1, \"id\": \"item 2\", \"count\": 1}",
+      "expected": "z: -1, count: 1; id: item 2"
+    },
+    {
+      "input": "{\"z\": \"item 2\", \"id\": -1, \"count\": \"item 4\", \"unitName\": 1}",
+      "expected": "z: item 2, count: item 4; id: -1, unitName: 1"
+    },
+    {
+      "input": "{\"z\": -3, \"id\": \"item 4\", \"count\": -1, \"unitName\": \"item 6\", \"r\": 1}",
+      "expected": "z: -3, count: -1, r: 1; id: item 4, unitName: item 6"
+    },
+    {
+      "input": "{\"z\": \"item 4\", \"id\": -3, \"count\": \"item 6\", \"unitName\": -1, \"r\": \"item 8\", \"group\": 1}",
+      "expected": "z: item 4, count: item 6, r: item 8; id: -3, unitName: -1, group: 1"
+    },
+    {
+      "input": "{\"z\": -5, \"id\": \"item 6\", \"count\": -3, \"unitName\": \"item 8\", \"r\": -1, \"group\": \"item 10\", \"grade\": 1}",
+      "expected": "z: -5, count: -3, r: -1, grade: 1; id: item 6, unitName: item 8, group: item 10"
+    },
+    {
+      "input": "{\"z\": \"item 6\", \"id\": -5, \"count\": \"item 8\", \"unitName\": -3, \"r\": \"item 10\", \"group\": -1, \"grade\": \"item 12\", \"price\": 1}",
+      "expected": "z: item 6, count: item 8, r: item 10, grade: item 12; id: -5, unitName: -3, group: -1, price: 1"
+    },
+    {
+      "input": "{\"z\": -7, \"id\": \"item 8\"}",
+      "expected": "z: -7; id: item 8"
+    },
+    {
+      "input": "{\"z\": \"item 8\", \"id\": -7, \"count\": \"item 10\"}",
+      "expected": "z: item 8, count: item 10; id: -7"
+    },
+    {
+      "input": "{\"z\": -9, \"id\": \"item 10\", \"count\": -7, \"unitName\": \"item 12\"}",
+      "expected": "z: -9, count: -7; id: item 10, unitName: item 12"
+    },
+    {
+      "input": "{\"z\": \"item 10\", \"id\": -9, \"count\": \"item 12\", \"unitName\": -7, \"r\": \"item 14\"}",
+      "expected": "z: item 10, count: item 12, r: item 14; id: -9, unitName: -7"
+    },
+    {
+      "input": "{\"z\": -11, \"id\": \"item 12\", \"count\": -9, \"unitName\": \"item 14\", \"r\": -7, \"group\": \"item 16\"}",
+      "expected": "z: -11, count: -9, r: -7; id: item 12, unitName: item 14, group: item 16"
+    },
+    {
+      "input": "{\"z\": \"item 12\", \"id\": -11, \"count\": \"item 14\", \"unitName\": -9, \"r\": \"item 16\", \"group\": -7, \"grade\": \"item 18\"}",
+      "expected": "z: item 12, count: item 14, r: item 16, grade: item 18; id: -11, unitName: -9, group: -7"
+    },
+    {
+      "input": "{\"z\": -13, \"id\": \"item 14\", \"count\": -11, \"unitName\": \"item 16\", \"r\": -9, \"group\": \"item 18\", \"grade\": -7, \"price\": \"item 20\"}",
+      "expected": "z: -13, count: -11, r: -9, grade: -7; id: item 14, unitName: item 16, group: item 18, price: item 20"
+    },
+    {
+      "input": "{\"z\": \"item 14\", \"id\": -13}",
+      "expected": "z: item 14; id: -13"
+    },
+    {
+      "input": "{\"z\": -15, \"id\": \"item 16\", \"count\": -13}",
+      "expected": "z: -15, count: -13; id: item 16"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "code": "BANK2207",
+  "protocol": "UDP808",
+  "task": "Nhận chuỗi chữ thường a–z. Gửi các cặp ký_tự:số_lần cách nhau bằng dấu phẩy, xếp theo tần suất giảm dần, hòa thì chữ cái tăng dần. Bỏ dấu phẩy cuối.",
+  "tests": [
+    {
+      "input": "hellooo",
+      "expected": "o:3,l:2,e:1,h:1"
+    },
+    {
+      "input": "z",
+      "expected": "z:1"
+    },
+    {
+      "input": "aaaa",
+      "expected": "a:4"
+    },
+    {
+      "input": "zyx",
+      "expected": "x:1,y:1,z:1"
+    },
+    {
+      "input": "ccbbaa",
+      "expected": "a:2,b:2,c:2"
+    },
+    {
+      "input": "ababa",
+      "expected": "a:3,b:2"
+    },
+    {
+      "input": "zzzzabbb",
+      "expected": "z:4,b:3,a:1"
+    },
+    {
+      "input": "abcabcxyz",
+      "expected": "a:2,b:2,c:2,x:1,y:1,z:1"
+    },
+    {
+      "input": "banana",
+      "expected": "a:3,n:2,b:1"
+    },
+    {
+      "input": "mississippi",
+      "expected": "i:4,s:4,p:2,m:1"
+    },
+    {
+      "input": "abracadabra",
+      "expected": "a:5,b:2,r:2,c:1,d:1"
+    },
+    {
+      "input": "xxzzzyyyy",
+      "expected": "y:4,z:3,x:2"
+    },
+    {
+      "input": "manyletters",
+      "expected": "e:2,t:2,a:1,l:1,m:1,n:1,r:1,s:1,y:1"
+    },
+    {
+      "input": "network",
+      "expected": "e:1,k:1,n:1,o:1,r:1,t:1,w:1"
+    },
+    {
+      "input": "computer",
+      "expected": "c:1,e:1,m:1,o:1,p:1,r:1,t:1,u:1"
+    },
+    {
+      "input": "protobuf",
+      "expected": "o:2,b:1,f:1,p:1,r:1,t:1,u:1"
+    },
+    {
+      "input": "aaaaaaaaaaaabb",
+      "expected": "a:12,b:2"
+    },
+    {
+      "input": "zzzxxxxxxxxxxxxxxx",
+      "expected": "x:15,z:3"
+    },
+    {
+      "input": "dcbadcbadcbadcbadcbadcbadcbadcbadcbadcba",
+      "expected": "a:10,b:10,c:10,d:10"
+    },
+    {
+      "input": "zyxwvutsrqponmlkjihgfedcba",
+      "expected": "a:1,b:1,c:1,d:1,e:1,f:1,g:1,h:1,i:1,j:1,k:1,l:1,m:1,n:1,o:1,p:1,q:1,r:1,s:1,t:1,u:1,v:1,w:1,x:1,y:1,z:1"
+    }
+  ]
+}

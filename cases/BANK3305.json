@@ -1,0 +1,87 @@
+{
+  "code": "BANK3305",
+  "protocol": "RMICharacterService",
+  "task": "Mã hóa URL theo UTF-8, chỉ giữ chữ và số ASCII cùng -._~. Khoảng trắng thành %20.",
+  "tests": [
+    {
+      "input": "a",
+      "expected": "a"
+    },
+    {
+      "input": "ab",
+      "expected": "ab"
+    },
+    {
+      "input": "abc",
+      "expected": "abc"
+    },
+    {
+      "input": "abcd",
+      "expected": "abcd"
+    },
+    {
+      "input": "Hà Nội",
+      "expected": "H%C3%A0%20N%E1%BB%99i"
+    },
+    {
+      "input": "a/b?x=y&n=2",
+      "expected": "a%2Fb%3Fx%3Dy%26n%3D2"
+    },
+    {
+      "input": "a b",
+      "expected": "a%20b"
+    },
+    {
+      "input": "a+b",
+      "expected": "a%2Bb"
+    },
+    {
+      "input": "a%b",
+      "expected": "a%25b"
+    },
+    {
+      "input": "  spaces  ",
+      "expected": "%20%20spaces%20%20"
+    },
+    {
+      "input": "P!@#$^&",
+      "expected": "P%21%40%23%24%5E%26"
+    },
+    {
+      "input": "é",
+      "expected": "%C3%A9"
+    },
+    {
+      "input": "café 123",
+      "expected": "caf%C3%A9%20123"
+    },
+    {
+      "input": "零",
+      "expected": "%E9%9B%B6"
+    },
+    {
+      "input": "hello! world?",
+      "expected": "hello%21%20world%3F"
+    },
+    {
+      "input": "name=one;id=42",
+      "expected": "name%3Done%3Bid%3D42"
+    },
+    {
+      "input": "[]{}",
+      "expected": "%5B%5D%7B%7D"
+    },
+    {
+      "input": "ABC_01.log",
+      "expected": "ABC_01.log"
+    },
+    {
+      "input": "đường dẫn",
+      "expected": "%C4%91%C6%B0%E1%BB%9Dng%20d%E1%BA%ABn"
+    },
+    {
+      "input": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "expected": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    }
+  ]
+}

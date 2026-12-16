@@ -1,0 +1,90 @@
+{
+  "code": "BANK4204",
+  "protocol": "CharacterService",
+  "task": "requestString → submitString. Giữ các chữ cái Unicode theo đúng hoa thường, rồi đảo ngược. Gửi chuỗi rỗng nếu không có chữ.",
+  "tests": [
+    {
+      "input": "hello@ world! 2024",
+      "expected": "dlrowolleh"
+    },
+    {
+      "input": "abc",
+      "expected": "cba"
+    },
+    {
+      "input": "A",
+      "expected": "A"
+    },
+    {
+      "input": "012345",
+      "expected": ""
+    },
+    {
+      "input": ".!?",
+      "expected": ""
+    },
+    {
+      "input": "   ",
+      "expected": ""
+    },
+    {
+      "input": "abcDEF123",
+      "expected": "FEDcba"
+    },
+    {
+      "input": "x-y_z",
+      "expected": "zyx"
+    },
+    {
+      "input": "1a2b3c4",
+      "expected": "cba"
+    },
+    {
+      "input": "   A  B  C   ",
+      "expected": "CBA"
+    },
+    {
+      "input": "PTIT<>Lab",
+      "expected": "baLTITP"
+    },
+    {
+      "input": "x & y",
+      "expected": "yx"
+    },
+    {
+      "input": "Áo dài 42",
+      "expected": "iàdoÁ"
+    },
+    {
+      "input": "Mạng máy tính!",
+      "expected": "hnítyámgnạM"
+    },
+    {
+      "input": "dữ_liệu",
+      "expected": "uệilữd"
+    },
+    {
+      "input": "Java 21.0.1",
+      "expected": "avaJ"
+    },
+    {
+      "input": "one\ttwo",
+      "expected": "owteno"
+    },
+    {
+      "input": "XYZ: aBc",
+      "expected": "cBaZYX"
+    },
+    {
+      "input": "a+b=c",
+      "expected": "cba"
+    },
+    {
+      "input": "v1.0 [build#2] @server",
+      "expected": "revresdliubv"
+    }
+  ],
+  "meta": {
+    "methods": "requestString submitString"
+  }
+}

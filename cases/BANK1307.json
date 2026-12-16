@@ -1,0 +1,87 @@
+{
+  "code": "BANK1307",
+  "protocol": "TCP808",
+  "task": "Sắp từ tăng theo String.compareTo, phân biệt hoa thường. Nối bằng một khoảng trắng.",
+  "tests": [
+    {
+      "input": "zoo Cat apple Zoo cat",
+      "expected": "Cat Zoo apple cat zoo"
+    },
+    {
+      "input": "small",
+      "expected": "small"
+    },
+    {
+      "input": "aa a ab a",
+      "expected": "a a aa ab"
+    },
+    {
+      "input": "A b C d E",
+      "expected": "A C E b d"
+    },
+    {
+      "input": "z  one  Two",
+      "expected": "Two one z"
+    },
+    {
+      "input": "2 10 20 1",
+      "expected": "1 10 2 20"
+    },
+    {
+      "input": "x x x",
+      "expected": "x x x"
+    },
+    {
+      "input": "PTIT ptit Ptit",
+      "expected": "PTIT Ptit ptit"
+    },
+    {
+      "input": "packet Cat packet",
+      "expected": "Cat packet packet"
+    },
+    {
+      "input": "TCP packet up Apple",
+      "expected": "Apple TCP packet up"
+    },
+    {
+      "input": "apple a String matrix Apple",
+      "expected": "Apple String a apple matrix"
+    },
+    {
+      "input": "Cat banana server lab client is",
+      "expected": "Cat banana client is lab server"
+    },
+    {
+      "input": "XYZ alpha lab server Java socket go",
+      "expected": "Java XYZ alpha go lab server socket"
+    },
+    {
+      "input": "JavaScript Bee Bee socket matrix banana buffer Queue",
+      "expected": "Bee Bee JavaScript Queue banana buffer matrix socket"
+    },
+    {
+      "input": "programming server by programming Cat lab lab Apple lab",
+      "expected": "Apple Cat by lab lab lab programming programming server"
+    },
+    {
+      "input": "buffer Stream TCP Bee Apple XYZ packet output String client",
+      "expected": "Apple Bee Stream String TCP XYZ buffer client output packet"
+    },
+    {
+      "input": "client Bee String TCP up apple NETWORK java socket by String",
+      "expected": "Bee NETWORK String String TCP apple by client java socket up"
+    },
+    {
+      "input": "is so go TCP up client so lab Bee XYZ TCP buffer",
+      "expected": "Bee TCP TCP XYZ buffer client go is lab so so up"
+    },
+    {
+      "input": "java so lab ACE banana apple String lab String NETWORK buffer Stream up",
+      "expected": "ACE NETWORK Stream String String apple banana buffer java lab lab so up"
+    },
+    {
+      "input": "alpha buffer Apple so connection String socket so packet output so Apple JavaScript Queue",
+      "expected": "Apple Apple JavaScript Queue String alpha buffer connection output packet so so so socket"
+    }
+  ]
+}

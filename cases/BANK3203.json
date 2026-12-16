@@ -1,0 +1,207 @@
+{
+  "code": "BANK3203",
+  "protocol": "RMIDataService",
+  "task": "Nhận Integer N. Trả List<Integer> thừa số nguyên tố tăng dần, giữ trùng. N bằng 1 cho danh sách rỗng.",
+  "tests": [
+    {
+      "input": 84,
+      "expected": [
+        2,
+        2,
+        3,
+        7
+      ]
+    },
+    {
+      "input": 1,
+      "expected": []
+    },
+    {
+      "input": 2,
+      "expected": [
+        2
+      ]
+    },
+    {
+      "input": 4,
+      "expected": [
+        2,
+        2
+      ]
+    },
+    {
+      "input": 9,
+      "expected": [
+        3,
+        3
+      ]
+    },
+    {
+      "input": 12,
+      "expected": [
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "input": 29,
+      "expected": [
+        29
+      ]
+    },
+    {
+      "input": 64,
+      "expected": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "input": 91,
+      "expected": [
+        7,
+        13
+      ]
+    },
+    {
+      "input": 625,
+      "expected": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "input": 1024,
+      "expected": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "input": 2310,
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ]
+    },
+    {
+      "input": 9999,
+      "expected": [
+        3,
+        3,
+        11,
+        101
+      ]
+    },
+    {
+      "input": 65537,
+      "expected": [
+        65537
+      ]
+    },
+    {
+      "input": 99991,
+      "expected": [
+        99991
+      ]
+    },
+    {
+      "input": 999983,
+      "expected": [
+        999983
+      ]
+    },
+    {
+      "input": 1000000,
+      "expected": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "input": 123456789,
+      "expected": [
+        3,
+        3,
+        3607,
+        3803
+      ]
+    },
+    {
+      "input": 1073741824,
+      "expected": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "input": 2147483646,
+      "expected": [
+        2,
+        3,
+        3,
+        7,
+        11,
+        31,
+        151,
+        331
+      ]
+    }
+  ]
+}

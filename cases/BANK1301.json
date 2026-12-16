@@ -1,0 +1,87 @@
+{
+  "code": "BANK1301",
+  "protocol": "TCP808",
+  "task": "Nhận danh sách tên miền. Lọc đúng đuôi .edu, giữ thứ tự và trùng lặp. Nối bằng dấu phẩy và một khoảng trắng, gửi dòng rỗng nếu thiếu.",
+  "tests": [
+    {
+      "input": "lab.edu, dept.net, A123.edu",
+      "expected": "lab.edu, A123.edu"
+    },
+    {
+      "input": "school.edu",
+      "expected": "school.edu"
+    },
+    {
+      "input": "vn.net",
+      "expected": ""
+    },
+    {
+      "input": "a.edu.vn, b.edu, c.io",
+      "expected": "b.edu"
+    },
+    {
+      "input": "i.edu, i.edu, i.edu",
+      "expected": "i.edu, i.edu, i.edu"
+    },
+    {
+      "input": "net.edu.com, university.edu",
+      "expected": "university.edu"
+    },
+    {
+      "input": "mail.school.edu, x.edu, test.edu.net",
+      "expected": "mail.school.edu, x.edu"
+    },
+    {
+      "input": "education.net, x.com, ptit.vn",
+      "expected": ""
+    },
+    {
+      "input": "abc.edu, xyz.edu, z.edu",
+      "expected": "abc.edu, xyz.edu, z.edu"
+    },
+    {
+      "input": "Host3x0.io, Host3x1.io, Host3x2.vn",
+      "expected": ""
+    },
+    {
+      "input": "Host4x0.edu, Host4x1.com, Host4x2.edu, Host4x3.edu",
+      "expected": "Host4x0.edu, Host4x2.edu, Host4x3.edu"
+    },
+    {
+      "input": "Host5x0.io, Host5x1.vn, Host5x2.edu, Host5x3.edu, Host5x4.edu",
+      "expected": "Host5x2.edu, Host5x3.edu, Host5x4.edu"
+    },
+    {
+      "input": "Host6x0.io, Host6x1.edu, Host6x2.com, Host6x3.com, Host6x4.net, Host6x5.io",
+      "expected": "Host6x1.edu"
+    },
+    {
+      "input": "Host7x0.com, Host7x1.vn, Host7x2.io, Host7x3.net, Host7x4.io, Host7x5.edu, Host7x6.io",
+      "expected": "Host7x5.edu"
+    },
+    {
+      "input": "Host8x0.edu, Host8x1.io, Host8x2.io, Host8x3.vn, Host8x4.net, Host8x5.edu, Host8x6.vn, Host8x7.io",
+      "expected": "Host8x0.edu, Host8x5.edu"
+    },
+    {
+      "input": "Host9x0.edu, Host9x1.net, Host9x2.edu, Host9x3.io, Host9x4.io, Host9x5.edu, Host9x6.edu, Host9x7.net, Host9x8.io",
+      "expected": "Host9x0.edu, Host9x2.edu, Host9x5.edu, Host9x6.edu"
+    },
+    {
+      "input": "Host10x0.net, Host10x1.edu, Host10x2.edu, Host10x3.io, Host10x4.vn, Host10x5.com, Host10x6.net, Host10x7.com, Host10x8.edu, Host10x9.io",
+      "expected": "Host10x1.edu, Host10x2.edu, Host10x8.edu"
+    },
+    {
+      "input": "Host11x0.edu, Host11x1.com, Host11x2.vn, Host11x3.edu, Host11x4.net, Host11x5.edu, Host11x6.edu, Host11x7.net, Host11x8.vn, Host11x9.io, Host11x10.edu",
+      "expected": "Host11x0.edu, Host11x3.edu, Host11x5.edu, Host11x6.edu, Host11x10.edu"
+    },
+    {
+      "input": "Host12x0.edu, Host12x1.edu, Host12x2.edu, Host12x3.net, Host12x4.net, Host12x5.vn, Host12x6.vn, Host12x7.edu, Host12x8.io, Host12x9.io, Host12x10.com, Host12x11.vn",
+      "expected": "Host12x0.edu, Host12x1.edu, Host12x2.edu, Host12x7.edu"
+    },
+    {
+      "input": "Host13x0.vn, Host13x1.com, Host13x2.edu, Host13x3.io, Host13x4.io, Host13x5.vn, Host13x6.com, Host13x7.edu, Host13x8.io, Host13x9.com, Host13x10.vn, Host13x11.net, Host13x12.edu",
+      "expected": "Host13x2.edu, Host13x7.edu, Host13x12.edu"
+    }
+  ]
+}

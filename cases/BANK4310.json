@@ -1,0 +1,792 @@
+{
+  "code": "BANK4310",
+  "protocol": "ObjectService",
+  "task": "requestListCustomerY → submitListCustomerY. Tại 31/03/2026, giữ khách có ngày giao dịch cuối trước 30/09/2025 (trừ 6 tháng lịch).",
+  "tests": [
+    {
+      "input": [
+        {
+          "customerId": "C0-0",
+          "lastTransactionDate": "2025-09-30T00:00:00Z"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "input": [
+        {
+          "customerId": "C1-0",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        },
+        {
+          "customerId": "C1-1",
+          "lastTransactionDate": "2025-10-01T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C1-0",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C2-0",
+          "lastTransactionDate": "2025-10-01T00:00:00Z"
+        },
+        {
+          "customerId": "C2-1",
+          "lastTransactionDate": "2025-10-05T00:00:00Z"
+        },
+        {
+          "customerId": "C2-2",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C2-2",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C3-0",
+          "lastTransactionDate": "2025-10-05T00:00:00Z"
+        },
+        {
+          "customerId": "C3-1",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        },
+        {
+          "customerId": "C3-2",
+          "lastTransactionDate": "2026-01-08T00:00:00Z"
+        },
+        {
+          "customerId": "C3-3",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C3-1",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        },
+        {
+          "customerId": "C3-3",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C4-0",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        },
+        {
+          "customerId": "C4-1",
+          "lastTransactionDate": "2026-01-08T00:00:00Z"
+        },
+        {
+          "customerId": "C4-2",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        },
+        {
+          "customerId": "C4-3",
+          "lastTransactionDate": "2025-10-02T00:00:00Z"
+        },
+        {
+          "customerId": "C4-4",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C4-0",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        },
+        {
+          "customerId": "C4-2",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        },
+        {
+          "customerId": "C4-4",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C5-0",
+          "lastTransactionDate": "2026-01-08T00:00:00Z"
+        },
+        {
+          "customerId": "C5-1",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        },
+        {
+          "customerId": "C5-2",
+          "lastTransactionDate": "2025-10-02T00:00:00Z"
+        },
+        {
+          "customerId": "C5-3",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        },
+        {
+          "customerId": "C5-4",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C5-5",
+          "lastTransactionDate": "2025-09-30T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C5-1",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        },
+        {
+          "customerId": "C5-3",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        },
+        {
+          "customerId": "C5-4",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C6-0",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        },
+        {
+          "customerId": "C6-1",
+          "lastTransactionDate": "2025-10-02T00:00:00Z"
+        },
+        {
+          "customerId": "C6-2",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        },
+        {
+          "customerId": "C6-3",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C6-4",
+          "lastTransactionDate": "2025-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C6-5",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        },
+        {
+          "customerId": "C6-6",
+          "lastTransactionDate": "2025-10-01T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C6-0",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        },
+        {
+          "customerId": "C6-2",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        },
+        {
+          "customerId": "C6-3",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C6-5",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C7-0",
+          "lastTransactionDate": "2025-10-02T00:00:00Z"
+        },
+        {
+          "customerId": "C7-1",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        },
+        {
+          "customerId": "C7-2",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C7-3",
+          "lastTransactionDate": "2025-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C7-4",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        },
+        {
+          "customerId": "C7-5",
+          "lastTransactionDate": "2025-10-01T00:00:00Z"
+        },
+        {
+          "customerId": "C7-6",
+          "lastTransactionDate": "2025-10-05T00:00:00Z"
+        },
+        {
+          "customerId": "C7-7",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C7-1",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        },
+        {
+          "customerId": "C7-2",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C7-4",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        },
+        {
+          "customerId": "C7-7",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C8-0",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        },
+        {
+          "customerId": "C8-1",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C8-2",
+          "lastTransactionDate": "2025-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C8-3",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        },
+        {
+          "customerId": "C8-4",
+          "lastTransactionDate": "2025-10-01T00:00:00Z"
+        },
+        {
+          "customerId": "C8-5",
+          "lastTransactionDate": "2025-10-05T00:00:00Z"
+        },
+        {
+          "customerId": "C8-6",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        },
+        {
+          "customerId": "C8-7",
+          "lastTransactionDate": "2026-01-08T00:00:00Z"
+        },
+        {
+          "customerId": "C8-8",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C8-0",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        },
+        {
+          "customerId": "C8-1",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C8-3",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        },
+        {
+          "customerId": "C8-6",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        },
+        {
+          "customerId": "C8-8",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C9-0",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C9-1",
+          "lastTransactionDate": "2025-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C9-2",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        },
+        {
+          "customerId": "C9-3",
+          "lastTransactionDate": "2025-10-01T00:00:00Z"
+        },
+        {
+          "customerId": "C9-4",
+          "lastTransactionDate": "2025-10-05T00:00:00Z"
+        },
+        {
+          "customerId": "C9-5",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        },
+        {
+          "customerId": "C9-6",
+          "lastTransactionDate": "2026-01-08T00:00:00Z"
+        },
+        {
+          "customerId": "C9-7",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        },
+        {
+          "customerId": "C9-8",
+          "lastTransactionDate": "2025-10-02T00:00:00Z"
+        },
+        {
+          "customerId": "C9-9",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C9-0",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C9-2",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        },
+        {
+          "customerId": "C9-5",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        },
+        {
+          "customerId": "C9-7",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        },
+        {
+          "customerId": "C9-9",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C10-0",
+          "lastTransactionDate": "2025-09-30T00:00:00Z"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "input": [
+        {
+          "customerId": "C11-0",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        },
+        {
+          "customerId": "C11-1",
+          "lastTransactionDate": "2025-10-01T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C11-0",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C12-1",
+          "lastTransactionDate": "2025-10-05T00:00:00Z"
+        },
+        {
+          "customerId": "C12-2",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        },
+        {
+          "customerId": "C12-0",
+          "lastTransactionDate": "2025-10-01T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C12-2",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C13-3",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        },
+        {
+          "customerId": "C13-2",
+          "lastTransactionDate": "2026-01-08T00:00:00Z"
+        },
+        {
+          "customerId": "C13-1",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        },
+        {
+          "customerId": "C13-0",
+          "lastTransactionDate": "2025-10-05T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C13-3",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        },
+        {
+          "customerId": "C13-1",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C14-3",
+          "lastTransactionDate": "2025-10-02T00:00:00Z"
+        },
+        {
+          "customerId": "C14-4",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        },
+        {
+          "customerId": "C14-0",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        },
+        {
+          "customerId": "C14-2",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        },
+        {
+          "customerId": "C14-1",
+          "lastTransactionDate": "2026-01-08T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C14-4",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        },
+        {
+          "customerId": "C14-0",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        },
+        {
+          "customerId": "C14-2",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C15-2",
+          "lastTransactionDate": "2025-10-02T00:00:00Z"
+        },
+        {
+          "customerId": "C15-5",
+          "lastTransactionDate": "2025-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C15-4",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C15-1",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        },
+        {
+          "customerId": "C15-3",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        },
+        {
+          "customerId": "C15-0",
+          "lastTransactionDate": "2026-01-08T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C15-4",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C15-1",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        },
+        {
+          "customerId": "C15-3",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C16-5",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        },
+        {
+          "customerId": "C16-6",
+          "lastTransactionDate": "2025-10-01T00:00:00Z"
+        },
+        {
+          "customerId": "C16-0",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        },
+        {
+          "customerId": "C16-1",
+          "lastTransactionDate": "2025-10-02T00:00:00Z"
+        },
+        {
+          "customerId": "C16-2",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        },
+        {
+          "customerId": "C16-3",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C16-4",
+          "lastTransactionDate": "2025-09-30T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C16-5",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        },
+        {
+          "customerId": "C16-0",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        },
+        {
+          "customerId": "C16-2",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        },
+        {
+          "customerId": "C16-3",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C17-1",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        },
+        {
+          "customerId": "C17-3",
+          "lastTransactionDate": "2025-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C17-7",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        },
+        {
+          "customerId": "C17-0",
+          "lastTransactionDate": "2025-10-02T00:00:00Z"
+        },
+        {
+          "customerId": "C17-4",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        },
+        {
+          "customerId": "C17-2",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C17-5",
+          "lastTransactionDate": "2025-10-01T00:00:00Z"
+        },
+        {
+          "customerId": "C17-6",
+          "lastTransactionDate": "2025-10-05T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C17-1",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        },
+        {
+          "customerId": "C17-7",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        },
+        {
+          "customerId": "C17-4",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        },
+        {
+          "customerId": "C17-2",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C18-5",
+          "lastTransactionDate": "2025-10-05T00:00:00Z"
+        },
+        {
+          "customerId": "C18-4",
+          "lastTransactionDate": "2025-10-01T00:00:00Z"
+        },
+        {
+          "customerId": "C18-8",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        },
+        {
+          "customerId": "C18-3",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        },
+        {
+          "customerId": "C18-6",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        },
+        {
+          "customerId": "C18-0",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        },
+        {
+          "customerId": "C18-7",
+          "lastTransactionDate": "2026-01-08T00:00:00Z"
+        },
+        {
+          "customerId": "C18-2",
+          "lastTransactionDate": "2025-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C18-1",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C18-8",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        },
+        {
+          "customerId": "C18-3",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        },
+        {
+          "customerId": "C18-6",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        },
+        {
+          "customerId": "C18-0",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        },
+        {
+          "customerId": "C18-1",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C19-7",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        },
+        {
+          "customerId": "C19-4",
+          "lastTransactionDate": "2025-10-05T00:00:00Z"
+        },
+        {
+          "customerId": "C19-1",
+          "lastTransactionDate": "2025-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C19-9",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        },
+        {
+          "customerId": "C19-0",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C19-8",
+          "lastTransactionDate": "2025-10-02T00:00:00Z"
+        },
+        {
+          "customerId": "C19-3",
+          "lastTransactionDate": "2025-10-01T00:00:00Z"
+        },
+        {
+          "customerId": "C19-6",
+          "lastTransactionDate": "2026-01-08T00:00:00Z"
+        },
+        {
+          "customerId": "C19-5",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        },
+        {
+          "customerId": "C19-2",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C19-7",
+          "lastTransactionDate": "2025-06-22T00:00:00Z"
+        },
+        {
+          "customerId": "C19-9",
+          "lastTransactionDate": "2025-09-28T00:00:00Z"
+        },
+        {
+          "customerId": "C19-0",
+          "lastTransactionDate": "2024-09-30T00:00:00Z"
+        },
+        {
+          "customerId": "C19-5",
+          "lastTransactionDate": "2025-09-25T00:00:00Z"
+        },
+        {
+          "customerId": "C19-2",
+          "lastTransactionDate": "2025-09-29T00:00:00Z"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "methods": "requestListCustomerY submitListCustomerY"
+  }
+}

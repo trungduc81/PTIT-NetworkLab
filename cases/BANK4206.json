@@ -1,0 +1,190 @@
+{
+  "code": "BANK4206",
+  "protocol": "CharacterService",
+  "task": "requestStringArray → submitString. Từ mảng, gửi từ dài nhất rồi từ ngắn nhất, ngăn bằng dấu chấm phẩy không có khoảng trắng như ví dụ. Lấy từ đầu tiên khi hòa.",
+  "tests": [
+    {
+      "input": [
+        "apple",
+        "banana",
+        "fig",
+        "pineapple"
+      ],
+      "expected": "pineapple;fig"
+    },
+    {
+      "input": [
+        "a"
+      ],
+      "expected": "a;a"
+    },
+    {
+      "input": [
+        "apple",
+        "apple"
+      ],
+      "expected": "apple;apple"
+    },
+    {
+      "input": [
+        "z",
+        "b",
+        "a"
+      ],
+      "expected": "z;z"
+    },
+    {
+      "input": [
+        "hi",
+        "by",
+        "me",
+        "us"
+      ],
+      "expected": "hi;hi"
+    },
+    {
+      "input": [
+        "java",
+        "SOAP",
+        "RMI",
+        "tcp",
+        "UDP"
+      ],
+      "expected": "java;RMI"
+    },
+    {
+      "input": [
+        "sky",
+        "dry",
+        "why",
+        "myth"
+      ],
+      "expected": "myth;sky"
+    },
+    {
+      "input": [
+        "bee",
+        "tree",
+        "free",
+        "bee"
+      ],
+      "expected": "tree;bee"
+    },
+    {
+      "input": [
+        "e",
+        "aa",
+        "iii",
+        "oooo",
+        "uuuuu"
+      ],
+      "expected": "uuuuu;e"
+    },
+    {
+      "input": [
+        "eee",
+        "ii",
+        "a",
+        "b"
+      ],
+      "expected": "eee;a"
+    },
+    {
+      "input": [
+        "longest",
+        "tallest",
+        "b",
+        "a"
+      ],
+      "expected": "longest;b"
+    },
+    {
+      "input": [
+        "pie",
+        "i",
+        "pie"
+      ],
+      "expected": "pie;i"
+    },
+    {
+      "input": [
+        "abc",
+        "bca",
+        "cab",
+        "bbb"
+      ],
+      "expected": "abc;abc"
+    },
+    {
+      "input": [
+        "book",
+        "array",
+        "bit",
+        "byte",
+        "stream"
+      ],
+      "expected": "stream;bit"
+    },
+    {
+      "input": [
+        "Alpha",
+        "Echo",
+        "ALPHA",
+        "echo"
+      ],
+      "expected": "Alpha;Echo"
+    },
+    {
+      "input": [
+        "green",
+        "red",
+        "blue",
+        "yellow",
+        "cyan"
+      ],
+      "expected": "yellow;red"
+    },
+    {
+      "input": [
+        "b",
+        "b",
+        "z",
+        "a",
+        "z"
+      ],
+      "expected": "b;b"
+    },
+    {
+      "input": [
+        "apple",
+        "a",
+        "pineapple",
+        "a"
+      ],
+      "expected": "pineapple;a"
+    },
+    {
+      "input": [
+        "AEIOU",
+        "aeiou",
+        "Y",
+        "I",
+        "u"
+      ],
+      "expected": "AEIOU;Y"
+    },
+    {
+      "input": [
+        "queue",
+        "education",
+        "sky",
+        "sky",
+        "code"
+      ],
+      "expected": "education;sky"
+    }
+  ],
+  "meta": {
+    "methods": "requestStringArray submitString"
+  }
+}

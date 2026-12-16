@@ -1,0 +1,87 @@
+{
+  "code": "BANK2203",
+  "protocol": "UDP808",
+  "task": "Nhận str1;str2. Xóa mọi ký tự của str1 xuất hiện trong str2, phân biệt hoa thường. Gửi phần còn lại theo thứ tự cũ, có thể rỗng.",
+  "tests": [
+    {
+      "input": "abcdef;bdf",
+      "expected": "ace"
+    },
+    {
+      "input": "a;a",
+      "expected": ""
+    },
+    {
+      "input": "a;b",
+      "expected": "a"
+    },
+    {
+      "input": "abcd;dcba",
+      "expected": ""
+    },
+    {
+      "input": "aabbcc;bb",
+      "expected": "aacc"
+    },
+    {
+      "input": "abc;xyz",
+      "expected": "abc"
+    },
+    {
+      "input": "AaaA;A",
+      "expected": "aa"
+    },
+    {
+      "input": "Hello World;lo",
+      "expected": "He Wrd"
+    },
+    {
+      "input": "abcabc;ac",
+      "expected": "bb"
+    },
+    {
+      "input": "mississippi;is",
+      "expected": "mpp"
+    },
+    {
+      "input": "foo;oooo",
+      "expected": "f"
+    },
+    {
+      "input": "A1B2C3;123",
+      "expected": "ABC"
+    },
+    {
+      "input": "one-two-three;-e",
+      "expected": "ontwothr"
+    },
+    {
+      "input": "network;wrk",
+      "expected": "neto"
+    },
+    {
+      "input": "a b c;a b",
+      "expected": "c"
+    },
+    {
+      "input": "01230123;03",
+      "expected": "1212"
+    },
+    {
+      "input": "AABBcc;aBC",
+      "expected": "AAcc"
+    },
+    {
+      "input": "UDP socket;U DP",
+      "expected": "socket"
+    },
+    {
+      "input": "hello!;!h",
+      "expected": "ello"
+    },
+    {
+      "input": "bạn bè;ạè",
+      "expected": "bn b"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "code": "BANK1204",
+  "protocol": "TCP807",
+  "task": "Nhận UTF rồi int s. Theo ví dụ A → D khi s = 3, dịch vòng tiến s trên A–Z và a–z, giữ ký tự khác. Gửi UTF.",
+  "tests": [
+    {
+      "input": [
+        "A",
+        3
+      ],
+      "expected": "D"
+    },
+    {
+      "input": [
+        "XyZ",
+        3
+      ],
+      "expected": "AbC"
+    },
+    {
+      "input": [
+        "Hello, World!",
+        13
+      ],
+      "expected": "Uryyb, Jbeyq!"
+    },
+    {
+      "input": [
+        "aBcD",
+        0
+      ],
+      "expected": "aBcD"
+    },
+    {
+      "input": [
+        "XyZa",
+        26
+      ],
+      "expected": "XyZa"
+    },
+    {
+      "input": [
+        "A-Z a-z",
+        27
+      ],
+      "expected": "B-A b-a"
+    },
+    {
+      "input": [
+        "zZyY",
+        53
+      ],
+      "expected": "aAzZ"
+    },
+    {
+      "input": [
+        "42?",
+        15
+      ],
+      "expected": "42?"
+    },
+    {
+      "input": [
+        "Ptit 2024",
+        25
+      ],
+      "expected": "Oshs 2024"
+    },
+    {
+      "input": [
+        "Caesar Cipher",
+        5
+      ],
+      "expected": "Hfjxfw Hnumjw"
+    },
+    {
+      "input": [
+        "AbC 123 xYz",
+        52
+      ],
+      "expected": "AbC 123 xYz"
+    },
+    {
+      "input": [
+        "mnoPQR",
+        1
+      ],
+      "expected": "nopQRS"
+    },
+    {
+      "input": [
+        "RMI.TCP",
+        11
+      ],
+      "expected": "CXT.ENA"
+    },
+    {
+      "input": [
+        "Testing: Aaa!",
+        12
+      ],
+      "expected": "Fqefuzs: Mmm!"
+    },
+    {
+      "input": [
+        "x",
+        4
+      ],
+      "expected": "b"
+    },
+    {
+      "input": [
+        "Qq",
+        19
+      ],
+      "expected": "Jj"
+    },
+    {
+      "input": [
+        "bAcK",
+        24
+      ],
+      "expected": "zYaI"
+    },
+    {
+      "input": [
+        "Az By Cx",
+        2
+      ],
+      "expected": "Cb Da Ez"
+    },
+    {
+      "input": [
+        "abcdefghijklmnopqrstuvwxyz",
+        17
+      ],
+      "expected": "rstuvwxyzabcdefghijklmnopq"
+    },
+    {
+      "input": [
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        20
+      ],
+      "expected": "UVWXYZABCDEFGHIJKLMNOPQRST"
+    }
+  ],
+  "meta": {
+    "dataIn": "UTF int",
+    "dataOut": "UTF"
+  }
+}

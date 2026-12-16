@@ -1,0 +1,87 @@
+{
+  "code": "BANK1309",
+  "protocol": "TCP808",
+  "task": "Đảo ký tự của từng từ, giữ thứ tự các từ. Giữa các từ có một khoảng trắng.",
+  "tests": [
+    {
+      "input": "java network lab",
+      "expected": "avaj krowten bal"
+    },
+    {
+      "input": "a b c",
+      "expected": "a b c"
+    },
+    {
+      "input": "abc",
+      "expected": "cba"
+    },
+    {
+      "input": "ab cd ef gh",
+      "expected": "ba dc fe hg"
+    },
+    {
+      "input": "level noon civic",
+      "expected": "level noon civic"
+    },
+    {
+      "input": "Java! 1234 Ok.",
+      "expected": "!avaJ 4321 .kO"
+    },
+    {
+      "input": "hello hello",
+      "expected": "olleh olleh"
+    },
+    {
+      "input": "Lập trình mạng",
+      "expected": "pậL hnìrt gnạm"
+    },
+    {
+      "input": "banana programming Cat",
+      "expected": "ananab gnimmargorp taC"
+    },
+    {
+      "input": "a XYZ apple Cat",
+      "expected": "a ZYX elppa taC"
+    },
+    {
+      "input": "alpha Bee Queue lab so",
+      "expected": "ahpla eeB eueuQ bal os"
+    },
+    {
+      "input": "Cat Bee matrix JavaScript packet JavaScript",
+      "expected": "taC eeB xirtam tpircSavaJ tekcap tpircSavaJ"
+    },
+    {
+      "input": "String Apple socket up buffer apple packet",
+      "expected": "gnirtS elppA tekcos pu reffub elppa tekcap"
+    },
+    {
+      "input": "banana XYZ connection is Cat is Stream Stream",
+      "expected": "ananab ZYX noitcennoc si taC si maertS maertS"
+    },
+    {
+      "input": "Java matrix Stream programming Loop Cat lab Stream JavaScript",
+      "expected": "avaJ xirtam maertS gnimmargorp pooL taC bal maertS tpircSavaJ"
+    },
+    {
+      "input": "output JavaScript packet NETWORK java Stream client NETWORK go matrix",
+      "expected": "tuptuo tpircSavaJ tekcap KROWTEN avaj maertS tneilc KROWTEN og xirtam"
+    },
+    {
+      "input": "JavaScript packet XYZ Queue programming packet go packet matrix by socket",
+      "expected": "tpircSavaJ tekcap ZYX eueuQ gnimmargorp tekcap og tekcap xirtam yb tekcos"
+    },
+    {
+      "input": "alpha by NETWORK up Queue programming socket Apple NETWORK server Bee server",
+      "expected": "ahpla yb KROWTEN pu eueuQ gnimmargorp tekcos elppA KROWTEN revres eeB revres"
+    },
+    {
+      "input": "Loop banana java up ACE JavaScript banana buffer Stream Bee Java Bee server",
+      "expected": "pooL ananab avaj pu ECA tpircSavaJ ananab reffub maertS eeB avaJ eeB revres"
+    },
+    {
+      "input": "by packet buffer XYZ connection XYZ Java ACE banana Apple banana packet programming apple",
+      "expected": "yb tekcap reffub ZYX noitcennoc ZYX avaJ ECA ananab elppA ananab tekcap gnimmargorp elppa"
+    }
+  ]
+}

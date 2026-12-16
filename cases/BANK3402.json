@@ -1,0 +1,350 @@
+{
+  "code": "BANK3402",
+  "protocol": "RMIObjectService",
+  "task": "RMI.Book. Tạo code từ chữ đầu từng từ của author viết hoa, hai số cuối năm, độ dài title kể cả khoảng trắng và pageCount đệm 0 cho đủ ít nhất ba chữ số.",
+  "tests": [
+    {
+      "input": {
+        "id": "1",
+        "author": "Anna Lane",
+        "title": "Clouds",
+        "yearPublished": 2000,
+        "pageCount": 1
+      },
+      "expected": {
+        "id": "1",
+        "author": "Anna Lane",
+        "title": "Clouds",
+        "yearPublished": 2000,
+        "pageCount": 1,
+        "code": "AL006001"
+      }
+    },
+    {
+      "input": {
+        "id": "2",
+        "author": "Ben Rice",
+        "title": "Open Sky",
+        "yearPublished": 2001,
+        "pageCount": 9
+      },
+      "expected": {
+        "id": "2",
+        "author": "Ben Rice",
+        "title": "Open Sky",
+        "yearPublished": 2001,
+        "pageCount": 9,
+        "code": "BR018009"
+      }
+    },
+    {
+      "input": {
+        "id": "3",
+        "author": "Cara Giles",
+        "title": "Start Again",
+        "yearPublished": 2012,
+        "pageCount": 10
+      },
+      "expected": {
+        "id": "3",
+        "author": "Cara Giles",
+        "title": "Start Again",
+        "yearPublished": 2012,
+        "pageCount": 10,
+        "code": "CG1211010"
+      }
+    },
+    {
+      "input": {
+        "id": "4",
+        "author": "David Hall",
+        "title": "Morning",
+        "yearPublished": 1987,
+        "pageCount": 15
+      },
+      "expected": {
+        "id": "4",
+        "author": "David Hall",
+        "title": "Morning",
+        "yearPublished": 1987,
+        "pageCount": 15,
+        "code": "DH877015"
+      }
+    },
+    {
+      "input": {
+        "id": "5",
+        "author": "Ivy Jones",
+        "title": "Road to the Lake",
+        "yearPublished": 1999,
+        "pageCount": 88
+      },
+      "expected": {
+        "id": "5",
+        "author": "Ivy Jones",
+        "title": "Road to the Lake",
+        "yearPublished": 1999,
+        "pageCount": 88,
+        "code": "IJ9916088"
+      }
+    },
+    {
+      "input": {
+        "id": "6",
+        "author": "Anna Lane",
+        "title": "Desert Sun",
+        "yearPublished": 1890,
+        "pageCount": 99
+      },
+      "expected": {
+        "id": "6",
+        "author": "Anna Lane",
+        "title": "Desert Sun",
+        "yearPublished": 1890,
+        "pageCount": 99,
+        "code": "AL9010099"
+      }
+    },
+    {
+      "input": {
+        "id": "7",
+        "author": "Ben Rice",
+        "title": "River Walk",
+        "yearPublished": 1755,
+        "pageCount": 100
+      },
+      "expected": {
+        "id": "7",
+        "author": "Ben Rice",
+        "title": "River Walk",
+        "yearPublished": 1755,
+        "pageCount": 100,
+        "code": "BR5510100"
+      }
+    },
+    {
+      "input": {
+        "id": "8",
+        "author": "Cara Giles",
+        "title": "Ancient Maps",
+        "yearPublished": 2009,
+        "pageCount": 101
+      },
+      "expected": {
+        "id": "8",
+        "author": "Cara Giles",
+        "title": "Ancient Maps",
+        "yearPublished": 2009,
+        "pageCount": 101,
+        "code": "CG0912101"
+      }
+    },
+    {
+      "input": {
+        "id": "9",
+        "author": "David Hall",
+        "title": "Moon",
+        "yearPublished": 2010,
+        "pageCount": 120
+      },
+      "expected": {
+        "id": "9",
+        "author": "David Hall",
+        "title": "Moon",
+        "yearPublished": 2010,
+        "pageCount": 120,
+        "code": "DH104120"
+      }
+    },
+    {
+      "input": {
+        "id": "10",
+        "author": "Ivy Jones",
+        "title": "City Streets",
+        "yearPublished": 2011,
+        "pageCount": 201
+      },
+      "expected": {
+        "id": "10",
+        "author": "Ivy Jones",
+        "title": "City Streets",
+        "yearPublished": 2011,
+        "pageCount": 201,
+        "code": "IJ1112201"
+      }
+    },
+    {
+      "input": {
+        "id": "11",
+        "author": "Anna Lane",
+        "title": "Under the Oak",
+        "yearPublished": 1975,
+        "pageCount": 258
+      },
+      "expected": {
+        "id": "11",
+        "author": "Anna Lane",
+        "title": "Under the Oak",
+        "yearPublished": 1975,
+        "pageCount": 258,
+        "code": "AL7513258"
+      }
+    },
+    {
+      "input": {
+        "id": "12",
+        "author": "Ben Rice",
+        "title": "Silent Hill",
+        "yearPublished": 1880,
+        "pageCount": 301
+      },
+      "expected": {
+        "id": "12",
+        "author": "Ben Rice",
+        "title": "Silent Hill",
+        "yearPublished": 1880,
+        "pageCount": 301,
+        "code": "BR8011301"
+      }
+    },
+    {
+      "input": {
+        "id": "13",
+        "author": "Cara Giles",
+        "title": "Summer Rain",
+        "yearPublished": 1954,
+        "pageCount": 360
+      },
+      "expected": {
+        "id": "13",
+        "author": "Cara Giles",
+        "title": "Summer Rain",
+        "yearPublished": 1954,
+        "pageCount": 360,
+        "code": "CG5411360"
+      }
+    },
+    {
+      "input": {
+        "id": "14",
+        "author": "David Hall",
+        "title": "The Old Orchard",
+        "yearPublished": 1966,
+        "pageCount": 387
+      },
+      "expected": {
+        "id": "14",
+        "author": "David Hall",
+        "title": "The Old Orchard",
+        "yearPublished": 1966,
+        "pageCount": 387,
+        "code": "DH6615387"
+      }
+    },
+    {
+      "input": {
+        "id": "15",
+        "author": "Ivy Jones",
+        "title": "Winter",
+        "yearPublished": 1955,
+        "pageCount": 404
+      },
+      "expected": {
+        "id": "15",
+        "author": "Ivy Jones",
+        "title": "Winter",
+        "yearPublished": 1955,
+        "pageCount": 404,
+        "code": "IJ556404"
+      }
+    },
+    {
+      "input": {
+        "id": "16",
+        "author": "Anna Lane",
+        "title": "Night and Day",
+        "yearPublished": 1944,
+        "pageCount": 459
+      },
+      "expected": {
+        "id": "16",
+        "author": "Anna Lane",
+        "title": "Night and Day",
+        "yearPublished": 1944,
+        "pageCount": 459,
+        "code": "AL4413459"
+      }
+    },
+    {
+      "input": {
+        "id": "17",
+        "author": "Ben Rice",
+        "title": "Across the Bay",
+        "yearPublished": 2020,
+        "pageCount": 520
+      },
+      "expected": {
+        "id": "17",
+        "author": "Ben Rice",
+        "title": "Across the Bay",
+        "yearPublished": 2020,
+        "pageCount": 520,
+        "code": "BR2014520"
+      }
+    },
+    {
+      "input": {
+        "id": "18",
+        "author": "Cara Giles",
+        "title": "Lost Stars",
+        "yearPublished": 1991,
+        "pageCount": 680
+      },
+      "expected": {
+        "id": "18",
+        "author": "Cara Giles",
+        "title": "Lost Stars",
+        "yearPublished": 1991,
+        "pageCount": 680,
+        "code": "CG9110680"
+      }
+    },
+    {
+      "input": {
+        "id": "19",
+        "author": "David Hall",
+        "title": "Paper",
+        "yearPublished": 1995,
+        "pageCount": 999
+      },
+      "expected": {
+        "id": "19",
+        "author": "David Hall",
+        "title": "Paper",
+        "yearPublished": 1995,
+        "pageCount": 999,
+        "code": "DH955999"
+      }
+    },
+    {
+      "input": {
+        "id": "20",
+        "author": "Ivy Jones",
+        "title": "Sky and Sea",
+        "yearPublished": 2024,
+        "pageCount": 1010
+      },
+      "expected": {
+        "id": "20",
+        "author": "Ivy Jones",
+        "title": "Sky and Sea",
+        "yearPublished": 2024,
+        "pageCount": 1010,
+        "code": "IJ24111010"
+      }
+    }
+  ],
+  "meta": {
+    "inputType": "RMI.Book"
+  }
+}

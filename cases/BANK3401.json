@@ -1,0 +1,331 @@
+{
+  "code": "BANK3401",
+  "protocol": "RMIObjectService",
+  "task": "RMI.Employee. Đặt finalSalary = baseSalary × (1 + (y + tổng chữ số của y + số ước dương của y) / 100.0), y là experienceYears.",
+  "tests": [
+    {
+      "input": {
+        "id": "1",
+        "name": "Mai Anh",
+        "baseSalary": 900.0,
+        "experienceYears": 1,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "1",
+        "name": "Mai Anh",
+        "baseSalary": 900.0,
+        "experienceYears": 1,
+        "finalSalary": 927.0
+      }
+    },
+    {
+      "input": {
+        "id": "2",
+        "name": "Lê Văn Bình",
+        "baseSalary": 1025.25,
+        "experienceYears": 2,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "2",
+        "name": "Lê Văn Bình",
+        "baseSalary": 1025.25,
+        "experienceYears": 2,
+        "finalSalary": 1086.765
+      }
+    },
+    {
+      "input": {
+        "id": "3",
+        "name": "Trần Ngọc Chi",
+        "baseSalary": 1150.5,
+        "experienceYears": 3,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "3",
+        "name": "Trần Ngọc Chi",
+        "baseSalary": 1150.5,
+        "experienceYears": 3,
+        "finalSalary": 1242.5400000000002
+      }
+    },
+    {
+      "input": {
+        "id": "4",
+        "name": "Ngô Hoàng Dũng",
+        "baseSalary": 1275.75,
+        "experienceYears": 4,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "4",
+        "name": "Ngô Hoàng Dũng",
+        "baseSalary": 1275.75,
+        "experienceYears": 4,
+        "finalSalary": 1416.0825000000002
+      }
+    },
+    {
+      "input": {
+        "id": "5",
+        "name": "Đỗ Xuân An",
+        "baseSalary": 1401.0,
+        "experienceYears": 5,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "5",
+        "name": "Đỗ Xuân An",
+        "baseSalary": 1401.0,
+        "experienceYears": 5,
+        "finalSalary": 1569.1200000000001
+      }
+    },
+    {
+      "input": {
+        "id": "6",
+        "name": "Bui Hong Phuc",
+        "baseSalary": 1526.25,
+        "experienceYears": 6,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "6",
+        "name": "Bui Hong Phuc",
+        "baseSalary": 1526.25,
+        "experienceYears": 6,
+        "finalSalary": 1770.4499999999998
+      }
+    },
+    {
+      "input": {
+        "id": "7",
+        "name": "Trinh Quoc Huy",
+        "baseSalary": 1651.5,
+        "experienceYears": 7,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "7",
+        "name": "Trinh Quoc Huy",
+        "baseSalary": 1651.5,
+        "experienceYears": 7,
+        "finalSalary": 1915.7399999999998
+      }
+    },
+    {
+      "input": {
+        "id": "8",
+        "name": "Dao Tuan Anh",
+        "baseSalary": 1776.75,
+        "experienceYears": 9,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "8",
+        "name": "Dao Tuan Anh",
+        "baseSalary": 1776.75,
+        "experienceYears": 9,
+        "finalSalary": 2149.8675
+      }
+    },
+    {
+      "input": {
+        "id": "9",
+        "name": "Ho Thi Lan",
+        "baseSalary": 1902.0,
+        "experienceYears": 10,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "9",
+        "name": "Ho Thi Lan",
+        "baseSalary": 1902.0,
+        "experienceYears": 10,
+        "finalSalary": 2187.2999999999997
+      }
+    },
+    {
+      "input": {
+        "id": "10",
+        "name": "Phan Van Nam",
+        "baseSalary": 2027.25,
+        "experienceYears": 11,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "10",
+        "name": "Phan Van Nam",
+        "baseSalary": 2027.25,
+        "experienceYears": 11,
+        "finalSalary": 2331.3374999999996
+      }
+    },
+    {
+      "input": {
+        "id": "11",
+        "name": "Ly Thu",
+        "baseSalary": 2152.5,
+        "experienceYears": 12,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "11",
+        "name": "Ly Thu",
+        "baseSalary": 2152.5,
+        "experienceYears": 12,
+        "finalSalary": 2604.525
+      }
+    },
+    {
+      "input": {
+        "id": "12",
+        "name": "Vu Kien",
+        "baseSalary": 2277.75,
+        "experienceYears": 14,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "12",
+        "name": "Vu Kien",
+        "baseSalary": 2277.75,
+        "experienceYears": 14,
+        "finalSalary": 2801.6325
+      }
+    },
+    {
+      "input": {
+        "id": "13",
+        "name": "Lam Huy Khang",
+        "baseSalary": 2403.0,
+        "experienceYears": 16,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "13",
+        "name": "Lam Huy Khang",
+        "baseSalary": 2403.0,
+        "experienceYears": 16,
+        "finalSalary": 3075.84
+      }
+    },
+    {
+      "input": {
+        "id": "14",
+        "name": "Ha My",
+        "baseSalary": 2528.25,
+        "experienceYears": 18,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "14",
+        "name": "Ha My",
+        "baseSalary": 2528.25,
+        "experienceYears": 18,
+        "finalSalary": 3362.5725
+      }
+    },
+    {
+      "input": {
+        "id": "15",
+        "name": "Cao Thi Minh Chau",
+        "baseSalary": 2653.5,
+        "experienceYears": 20,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "15",
+        "name": "Cao Thi Minh Chau",
+        "baseSalary": 2653.5,
+        "experienceYears": 20,
+        "finalSalary": 3396.48
+      }
+    },
+    {
+      "input": {
+        "id": "16",
+        "name": "Đinh Minh Ánh",
+        "baseSalary": 2778.75,
+        "experienceYears": 23,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "16",
+        "name": "Đinh Minh Ánh",
+        "baseSalary": 2778.75,
+        "experienceYears": 23,
+        "finalSalary": 3612.375
+      }
+    },
+    {
+      "input": {
+        "id": "17",
+        "name": "Bach Nam",
+        "baseSalary": 2904.0,
+        "experienceYears": 25,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "17",
+        "name": "Bach Nam",
+        "baseSalary": 2904.0,
+        "experienceYears": 25,
+        "finalSalary": 3920.4
+      }
+    },
+    {
+      "input": {
+        "id": "18",
+        "name": "Tran Le Bao Nhi",
+        "baseSalary": 3029.25,
+        "experienceYears": 27,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "18",
+        "name": "Tran Le Bao Nhi",
+        "baseSalary": 3029.25,
+        "experienceYears": 27,
+        "finalSalary": 4240.95
+      }
+    },
+    {
+      "input": {
+        "id": "19",
+        "name": "Van Hai",
+        "baseSalary": 3154.5,
+        "experienceYears": 30,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "19",
+        "name": "Van Hai",
+        "baseSalary": 3154.5,
+        "experienceYears": 30,
+        "finalSalary": 4447.844999999999
+      }
+    },
+    {
+      "input": {
+        "id": "20",
+        "name": "Le Anh Tu",
+        "baseSalary": 3279.75,
+        "experienceYears": 36,
+        "finalSalary": 0.0
+      },
+      "expected": {
+        "id": "20",
+        "name": "Le Anh Tu",
+        "baseSalary": 3279.75,
+        "experienceYears": 36,
+        "finalSalary": 5050.8150000000005
+      }
+    }
+  ],
+  "meta": {
+    "inputType": "RMI.Employee",
+    "epsilon": 1e-06
+  }
+}

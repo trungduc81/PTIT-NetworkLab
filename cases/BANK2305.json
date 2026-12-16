@@ -1,0 +1,330 @@
+{
+  "code": "BANK2305",
+  "protocol": "UDP809",
+  "task": "UDP.Book. Viết hoa đầu từng từ của title. Đổi author từ First Last sang Last, First. Chia isbn thành nhóm 3-1-2-6-1 bằng dấu gạch ngang và chuyển publishDate từ yyyy-MM-dd sang MM/yyyy.",
+  "tests": [
+    {
+      "input": {
+        "id": "B001",
+        "title": "networks",
+        "author": "Anna Lake",
+        "isbn": "9781079193213",
+        "publishDate": "2023-07-15"
+      },
+      "expected": {
+        "id": "B001",
+        "title": "Networks",
+        "author": "Lake, Anna",
+        "isbn": "978-1-07-919321-3",
+        "publishDate": "07/2023"
+      }
+    },
+    {
+      "input": {
+        "id": "B002",
+        "title": "green fields",
+        "author": "Jane Lee",
+        "isbn": "9782158386427",
+        "publishDate": "2000-02-29"
+      },
+      "expected": {
+        "id": "B002",
+        "title": "Green Fields",
+        "author": "Lee, Jane",
+        "isbn": "978-2-15-838642-7",
+        "publishDate": "02/2000"
+      }
+    },
+    {
+      "input": {
+        "id": "B003",
+        "title": "river and sea",
+        "author": "Tom Smith",
+        "isbn": "9783237579631",
+        "publishDate": "1999-12-31"
+      },
+      "expected": {
+        "id": "B003",
+        "title": "River And Sea",
+        "author": "Smith, Tom",
+        "isbn": "978-3-23-757963-1",
+        "publishDate": "12/1999"
+      }
+    },
+    {
+      "input": {
+        "id": "B004",
+        "title": "a long walk home",
+        "author": "Ada Stone",
+        "isbn": "9784316772844",
+        "publishDate": "2024-01-01"
+      },
+      "expected": {
+        "id": "B004",
+        "title": "A Long Walk Home",
+        "author": "Stone, Ada",
+        "isbn": "978-4-31-677284-4",
+        "publishDate": "01/2024"
+      }
+    },
+    {
+      "input": {
+        "id": "B005",
+        "title": "the moon at noon",
+        "author": "Eli Lake",
+        "isbn": "9785395966056",
+        "publishDate": "2009-09-09"
+      },
+      "expected": {
+        "id": "B005",
+        "title": "The Moon At Noon",
+        "author": "Lake, Eli",
+        "isbn": "978-5-39-596605-6",
+        "publishDate": "09/2009"
+      }
+    },
+    {
+      "input": {
+        "id": "B006",
+        "title": "networks",
+        "author": "Anna Lee",
+        "isbn": "9780475159267",
+        "publishDate": "1995-05-23"
+      },
+      "expected": {
+        "id": "B006",
+        "title": "Networks",
+        "author": "Lee, Anna",
+        "isbn": "978-0-47-515926-7",
+        "publishDate": "05/1995"
+      }
+    },
+    {
+      "input": {
+        "id": "B007",
+        "title": "green fields",
+        "author": "Jane Smith",
+        "isbn": "9781554352470",
+        "publishDate": "2007-02-28"
+      },
+      "expected": {
+        "id": "B007",
+        "title": "Green Fields",
+        "author": "Smith, Jane",
+        "isbn": "978-1-55-435247-0",
+        "publishDate": "02/2007"
+      }
+    },
+    {
+      "input": {
+        "id": "B008",
+        "title": "river and sea",
+        "author": "Tom Stone",
+        "isbn": "9782633545684",
+        "publishDate": "2006-06-08"
+      },
+      "expected": {
+        "id": "B008",
+        "title": "River And Sea",
+        "author": "Stone, Tom",
+        "isbn": "978-2-63-354568-4",
+        "publishDate": "06/2006"
+      }
+    },
+    {
+      "input": {
+        "id": "B009",
+        "title": "a long walk home",
+        "author": "Ada Lake",
+        "isbn": "9783712738898",
+        "publishDate": "2008-04-30"
+      },
+      "expected": {
+        "id": "B009",
+        "title": "A Long Walk Home",
+        "author": "Lake, Ada",
+        "isbn": "978-3-71-273889-8",
+        "publishDate": "04/2008"
+      }
+    },
+    {
+      "input": {
+        "id": "B010",
+        "title": "the moon at noon",
+        "author": "Eli Lee",
+        "isbn": "9784791932108",
+        "publishDate": "2010-10-10"
+      },
+      "expected": {
+        "id": "B010",
+        "title": "The Moon At Noon",
+        "author": "Lee, Eli",
+        "isbn": "978-4-79-193210-8",
+        "publishDate": "10/2010"
+      }
+    },
+    {
+      "input": {
+        "id": "B011",
+        "title": "networks",
+        "author": "Anna Smith",
+        "isbn": "9785871125311",
+        "publishDate": "2011-03-02"
+      },
+      "expected": {
+        "id": "B011",
+        "title": "Networks",
+        "author": "Smith, Anna",
+        "isbn": "978-5-87-112531-1",
+        "publishDate": "03/2011"
+      }
+    },
+    {
+      "input": {
+        "id": "B012",
+        "title": "green fields",
+        "author": "Jane Stone",
+        "isbn": "9780950318523",
+        "publishDate": "2012-02-29"
+      },
+      "expected": {
+        "id": "B012",
+        "title": "Green Fields",
+        "author": "Stone, Jane",
+        "isbn": "978-0-95-031852-3",
+        "publishDate": "02/2012"
+      }
+    },
+    {
+      "input": {
+        "id": "B013",
+        "title": "river and sea",
+        "author": "Tom Lake",
+        "isbn": "9781029511739",
+        "publishDate": "2013-07-04"
+      },
+      "expected": {
+        "id": "B013",
+        "title": "River And Sea",
+        "author": "Lake, Tom",
+        "isbn": "978-1-02-951173-9",
+        "publishDate": "07/2013"
+      }
+    },
+    {
+      "input": {
+        "id": "B014",
+        "title": "a long walk home",
+        "author": "Ada Lee",
+        "isbn": "9782108704943",
+        "publishDate": "2014-09-30"
+      },
+      "expected": {
+        "id": "B014",
+        "title": "A Long Walk Home",
+        "author": "Lee, Ada",
+        "isbn": "978-2-10-870494-3",
+        "publishDate": "09/2014"
+      }
+    },
+    {
+      "input": {
+        "id": "B015",
+        "title": "the moon at noon",
+        "author": "Eli Smith",
+        "isbn": "9783187898158",
+        "publishDate": "2015-11-17"
+      },
+      "expected": {
+        "id": "B015",
+        "title": "The Moon At Noon",
+        "author": "Smith, Eli",
+        "isbn": "978-3-18-789815-8",
+        "publishDate": "11/2015"
+      }
+    },
+    {
+      "input": {
+        "id": "B016",
+        "title": "networks",
+        "author": "Anna Stone",
+        "isbn": "9784267091360",
+        "publishDate": "2016-08-05"
+      },
+      "expected": {
+        "id": "B016",
+        "title": "Networks",
+        "author": "Stone, Anna",
+        "isbn": "978-4-26-709136-0",
+        "publishDate": "08/2016"
+      }
+    },
+    {
+      "input": {
+        "id": "B017",
+        "title": "green fields",
+        "author": "Jane Lake",
+        "isbn": "9785346284574",
+        "publishDate": "2017-12-20"
+      },
+      "expected": {
+        "id": "B017",
+        "title": "Green Fields",
+        "author": "Lake, Jane",
+        "isbn": "978-5-34-628457-4",
+        "publishDate": "12/2017"
+      }
+    },
+    {
+      "input": {
+        "id": "B018",
+        "title": "river and sea",
+        "author": "Tom Lee",
+        "isbn": "9780425477786",
+        "publishDate": "2018-03-31"
+      },
+      "expected": {
+        "id": "B018",
+        "title": "River And Sea",
+        "author": "Lee, Tom",
+        "isbn": "978-0-42-547778-6",
+        "publishDate": "03/2018"
+      }
+    },
+    {
+      "input": {
+        "id": "B019",
+        "title": "a long walk home",
+        "author": "Ada Smith",
+        "isbn": "9781504670999",
+        "publishDate": "2019-11-01"
+      },
+      "expected": {
+        "id": "B019",
+        "title": "A Long Walk Home",
+        "author": "Smith, Ada",
+        "isbn": "978-1-50-467099-9",
+        "publishDate": "11/2019"
+      }
+    },
+    {
+      "input": {
+        "id": "B020",
+        "title": "the moon at noon",
+        "author": "Eli Stone",
+        "isbn": "9782583864200",
+        "publishDate": "2020-02-29"
+      },
+      "expected": {
+        "id": "B020",
+        "title": "The Moon At Noon",
+        "author": "Stone, Eli",
+        "isbn": "978-2-58-386420-0",
+        "publishDate": "02/2020"
+      }
+    }
+  ],
+  "meta": {
+    "objectType": "UDP.Book"
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "code": "BANK1405",
+  "protocol": "TCP809",
+  "task": "TCP.Address. Viết hoa chữ cái đầu từng từ của addressLine. Chuyển postalCode sáu chữ số sang xxx-xxx, giữ số 0 đầu.",
+  "tests": [
+    {
+      "input": {
+        "id": 1,
+        "code": "A001",
+        "addressLine": "1 le loi",
+        "city": "Hue",
+        "postalCode": "037651"
+      },
+      "expected": {
+        "id": 1,
+        "code": "A001",
+        "addressLine": "1 Le Loi",
+        "city": "Hue",
+        "postalCode": "037-651"
+      }
+    },
+    {
+      "input": {
+        "id": 2,
+        "code": "A002",
+        "addressLine": "4 dien bien phu",
+        "city": "Da Nang",
+        "postalCode": "075302"
+      },
+      "expected": {
+        "id": 2,
+        "code": "A002",
+        "addressLine": "4 Dien Bien Phu",
+        "city": "Da Nang",
+        "postalCode": "075-302"
+      }
+    },
+    {
+      "input": {
+        "id": 3,
+        "code": "A003",
+        "addressLine": "9 tran hung dao",
+        "city": "Ho Chi Minh",
+        "postalCode": "112953"
+      },
+      "expected": {
+        "id": 3,
+        "code": "A003",
+        "addressLine": "9 Tran Hung Dao",
+        "city": "Ho Chi Minh",
+        "postalCode": "112-953"
+      }
+    },
+    {
+      "input": {
+        "id": 4,
+        "code": "A004",
+        "addressLine": "16 nguyễn trãi",
+        "city": "Ha Noi",
+        "postalCode": "150604"
+      },
+      "expected": {
+        "id": 4,
+        "code": "A004",
+        "addressLine": "16 Nguyễn Trãi",
+        "city": "Ha Noi",
+        "postalCode": "150-604"
+      }
+    },
+    {
+      "input": {
+        "id": 5,
+        "code": "A005",
+        "addressLine": "25 duong lang",
+        "city": "Hue",
+        "postalCode": "188255"
+      },
+      "expected": {
+        "id": 5,
+        "code": "A005",
+        "addressLine": "25 Duong Lang",
+        "city": "Hue",
+        "postalCode": "188-255"
+      }
+    },
+    {
+      "input": {
+        "id": 6,
+        "code": "A006",
+        "addressLine": "36 le loi",
+        "city": "Da Nang",
+        "postalCode": "225906"
+      },
+      "expected": {
+        "id": 6,
+        "code": "A006",
+        "addressLine": "36 Le Loi",
+        "city": "Da Nang",
+        "postalCode": "225-906"
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "code": "A007",
+        "addressLine": "49 dien bien phu",
+        "city": "Ho Chi Minh",
+        "postalCode": "263557"
+      },
+      "expected": {
+        "id": 7,
+        "code": "A007",
+        "addressLine": "49 Dien Bien Phu",
+        "city": "Ho Chi Minh",
+        "postalCode": "263-557"
+      }
+    },
+    {
+      "input": {
+        "id": 8,
+        "code": "A008",
+        "addressLine": "64 tran hung dao",
+        "city": "Ha Noi",
+        "postalCode": "301208"
+      },
+      "expected": {
+        "id": 8,
+        "code": "A008",
+        "addressLine": "64 Tran Hung Dao",
+        "city": "Ha Noi",
+        "postalCode": "301-208"
+      }
+    },
+    {
+      "input": {
+        "id": 9,
+        "code": "A009",
+        "addressLine": "81 nguyễn trãi",
+        "city": "Hue",
+        "postalCode": "338859"
+      },
+      "expected": {
+        "id": 9,
+        "code": "A009",
+        "addressLine": "81 Nguyễn Trãi",
+        "city": "Hue",
+        "postalCode": "338-859"
+      }
+    },
+    {
+      "input": {
+        "id": 10,
+        "code": "A010",
+        "addressLine": "100 duong lang",
+        "city": "Da Nang",
+        "postalCode": "376510"
+      },
+      "expected": {
+        "id": 10,
+        "code": "A010",
+        "addressLine": "100 Duong Lang",
+        "city": "Da Nang",
+        "postalCode": "376-510"
+      }
+    },
+    {
+      "input": {
+        "id": 11,
+        "code": "A011",
+        "addressLine": "121 le loi",
+        "city": "Ho Chi Minh",
+        "postalCode": "414161"
+      },
+      "expected": {
+        "id": 11,
+        "code": "A011",
+        "addressLine": "121 Le Loi",
+        "city": "Ho Chi Minh",
+        "postalCode": "414-161"
+      }
+    },
+    {
+      "input": {
+        "id": 12,
+        "code": "A012",
+        "addressLine": "144 dien bien phu",
+        "city": "Ha Noi",
+        "postalCode": "451812"
+      },
+      "expected": {
+        "id": 12,
+        "code": "A012",
+        "addressLine": "144 Dien Bien Phu",
+        "city": "Ha Noi",
+        "postalCode": "451-812"
+      }
+    },
+    {
+      "input": {
+        "id": 13,
+        "code": "A013",
+        "addressLine": "169 tran hung dao",
+        "city": "Hue",
+        "postalCode": "489463"
+      },
+      "expected": {
+        "id": 13,
+        "code": "A013",
+        "addressLine": "169 Tran Hung Dao",
+        "city": "Hue",
+        "postalCode": "489-463"
+      }
+    },
+    {
+      "input": {
+        "id": 14,
+        "code": "A014",
+        "addressLine": "196 nguyễn trãi",
+        "city": "Da Nang",
+        "postalCode": "527114"
+      },
+      "expected": {
+        "id": 14,
+        "code": "A014",
+        "addressLine": "196 Nguyễn Trãi",
+        "city": "Da Nang",
+        "postalCode": "527-114"
+      }
+    },
+    {
+      "input": {
+        "id": 15,
+        "code": "A015",
+        "addressLine": "225 duong lang",
+        "city": "Ho Chi Minh",
+        "postalCode": "564765"
+      },
+      "expected": {
+        "id": 15,
+        "code": "A015",
+        "addressLine": "225 Duong Lang",
+        "city": "Ho Chi Minh",
+        "postalCode": "564-765"
+      }
+    },
+    {
+      "input": {
+        "id": 16,
+        "code": "A016",
+        "addressLine": "256 le loi",
+        "city": "Ha Noi",
+        "postalCode": "602416"
+      },
+      "expected": {
+        "id": 16,
+        "code": "A016",
+        "addressLine": "256 Le Loi",
+        "city": "Ha Noi",
+        "postalCode": "602-416"
+      }
+    },
+    {
+      "input": {
+        "id": 17,
+        "code": "A017",
+        "addressLine": "289 dien bien phu",
+        "city": "Hue",
+        "postalCode": "640067"
+      },
+      "expected": {
+        "id": 17,
+        "code": "A017",
+        "addressLine": "289 Dien Bien Phu",
+        "city": "Hue",
+        "postalCode": "640-067"
+      }
+    },
+    {
+      "input": {
+        "id": 18,
+        "code": "A018",
+        "addressLine": "324 tran hung dao",
+        "city": "Da Nang",
+        "postalCode": "677718"
+      },
+      "expected": {
+        "id": 18,
+        "code": "A018",
+        "addressLine": "324 Tran Hung Dao",
+        "city": "Da Nang",
+        "postalCode": "677-718"
+      }
+    },
+    {
+      "input": {
+        "id": 19,
+        "code": "A019",
+        "addressLine": "361 nguyễn trãi",
+        "city": "Ho Chi Minh",
+        "postalCode": "715369"
+      },
+      "expected": {
+        "id": 19,
+        "code": "A019",
+        "addressLine": "361 Nguyễn Trãi",
+        "city": "Ho Chi Minh",
+        "postalCode": "715-369"
+      }
+    },
+    {
+      "input": {
+        "id": 20,
+        "code": "A020",
+        "addressLine": "400 duong lang",
+        "city": "Ha Noi",
+        "postalCode": "753020"
+      },
+      "expected": {
+        "id": 20,
+        "code": "A020",
+        "addressLine": "400 Duong Lang",
+        "city": "Ha Noi",
+        "postalCode": "753-020"
+      }
+    }
+  ],
+  "meta": {
+    "objectType": "TCP.Address"
+  }
+}

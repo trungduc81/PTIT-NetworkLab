@@ -1,0 +1,87 @@
+{
+  "code": "BANK1310",
+  "protocol": "TCP808",
+  "task": "Lọc từ chứa ít nhất hai nguyên âm a e i o u, kể cả lặp, không phân biệt hoa thường. Giữ thứ tự, nối bằng phẩy và một khoảng trắng. Gửi dòng rỗng nếu thiếu.",
+  "tests": [
+    {
+      "input": "book at school",
+      "expected": "book, school"
+    },
+    {
+      "input": "try sky fly",
+      "expected": ""
+    },
+    {
+      "input": "a e i o u",
+      "expected": ""
+    },
+    {
+      "input": "queue",
+      "expected": "queue"
+    },
+    {
+      "input": "AA bb Abc",
+      "expected": "AA"
+    },
+    {
+      "input": "Apple apple Apple",
+      "expected": "Apple, apple, Apple"
+    },
+    {
+      "input": "zoo Pool book",
+      "expected": "zoo, Pool, book"
+    },
+    {
+      "input": "one two three four five",
+      "expected": "one, three, four, five"
+    },
+    {
+      "input": "a1e",
+      "expected": "a1e"
+    },
+    {
+      "input": "ou",
+      "expected": "ou"
+    },
+    {
+      "input": "go Apple programming",
+      "expected": "Apple, programming"
+    },
+    {
+      "input": "programming Cat TCP alpha",
+      "expected": "programming, alpha"
+    },
+    {
+      "input": "Stream Java a Queue NETWORK",
+      "expected": "Stream, Java, Queue, NETWORK"
+    },
+    {
+      "input": "a Loop programming matrix String programming",
+      "expected": "Loop, programming, matrix, programming"
+    },
+    {
+      "input": "so JavaScript PTIT socket lab Queue matrix",
+      "expected": "JavaScript, socket, Queue, matrix"
+    },
+    {
+      "input": "banana ACE matrix Loop so socket java Java",
+      "expected": "banana, ACE, matrix, Loop, socket, java, Java"
+    },
+    {
+      "input": "String Java is a XYZ apple connection Bee output",
+      "expected": "Java, apple, connection, Bee, output"
+    },
+    {
+      "input": "go is socket Cat server connection packet JavaScript java a",
+      "expected": "socket, server, connection, packet, JavaScript, java"
+    },
+    {
+      "input": "String up client Stream lab Java Bee Queue alpha socket output",
+      "expected": "client, Stream, Java, Bee, Queue, alpha, socket, output"
+    },
+    {
+      "input": "socket go go NETWORK matrix Bee PTIT by JavaScript a Bee buffer",
+      "expected": "socket, NETWORK, matrix, Bee, JavaScript, Bee, buffer"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "code": "BANK1305",
+  "protocol": "TCP808",
+  "task": "Liệt kê chữ và số lặp, phân biệt hoa thường, theo lần đầu xuất hiện. Gửi dạng a:2,X:3, có dấu phẩy cuối. Gửi dòng rỗng nếu thiếu.",
+  "tests": [
+    {
+      "input": "x1XXx 11",
+      "expected": "x:2,1:3,X:2,"
+    },
+    {
+      "input": "abc123",
+      "expected": ""
+    },
+    {
+      "input": "zzzz",
+      "expected": "z:4,"
+    },
+    {
+      "input": "11001100",
+      "expected": "1:4,0:4,"
+    },
+    {
+      "input": "!!!!  %%%",
+      "expected": ""
+    },
+    {
+      "input": "aAABbbB",
+      "expected": "A:2,B:2,b:2,"
+    },
+    {
+      "input": "999999999999",
+      "expected": "9:12,"
+    },
+    {
+      "input": "2a3a322",
+      "expected": "2:3,a:2,3:2,"
+    },
+    {
+      "input": "abc cba",
+      "expected": "a:2,b:2,c:2,"
+    },
+    {
+      "input": "+y-0 .!97B",
+      "expected": ""
+    },
+    {
+      "input": "f+-.%7X-3--",
+      "expected": ""
+    },
+    {
+      "input": "C d@  .B~Bz#",
+      "expected": "B:2,"
+    },
+    {
+      "input": " $~ez01X%CdB1",
+      "expected": "1:2,"
+    },
+    {
+      "input": "@~+.%9%7XX@1f3",
+      "expected": "X:2,"
+    },
+    {
+      "input": "$@fC~z-ez1e!%$@",
+      "expected": "z:2,e:2,"
+    },
+    {
+      "input": "~y-d1ABC$1-9BCyX",
+      "expected": "y:2,1:2,B:2,C:2,"
+    },
+    {
+      "input": "_9yzCx#+C9!+d11+9",
+      "expected": "9:3,C:2,1:2,"
+    },
+    {
+      "input": "~-fX9791 9-3fAdX~C",
+      "expected": "f:2,X:2,9:3,"
+    },
+    {
+      "input": "@ @.$!# y#%%e~B91~9",
+      "expected": "9:2,"
+    },
+    {
+      "input": ".z-CzB+#!$Ay#%A@_-z%",
+      "expected": "z:3,A:2,"
+    }
+  ]
+}

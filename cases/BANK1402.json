@@ -1,0 +1,290 @@
+{
+  "code": "BANK1402",
+  "protocol": "TCP809",
+  "task": "TCP.Laptop. Đổi chỗ từ đầu và cuối trong name. Đảo chữ số của quantity rồi đọc lại dưới dạng số nguyên.",
+  "tests": [
+    {
+      "input": {
+        "id": 1,
+        "code": "L001",
+        "name": "E14 thinkpad lenovo",
+        "quantity": 1899
+      },
+      "expected": {
+        "id": 1,
+        "code": "L001",
+        "name": "lenovo thinkpad E14",
+        "quantity": 9981
+      }
+    },
+    {
+      "input": {
+        "id": 2,
+        "code": "L002",
+        "name": "air macbook",
+        "quantity": 7
+      },
+      "expected": {
+        "id": 2,
+        "code": "L002",
+        "name": "macbook air",
+        "quantity": 7
+      }
+    },
+    {
+      "input": {
+        "id": 3,
+        "code": "L003",
+        "name": "14 pro notebook studio",
+        "quantity": 1012
+      },
+      "expected": {
+        "id": 3,
+        "code": "L003",
+        "name": "studio pro notebook 14",
+        "quantity": 2101
+      }
+    },
+    {
+      "input": {
+        "id": 4,
+        "code": "L004",
+        "name": "G7 elitebook hp",
+        "quantity": 1100
+      },
+      "expected": {
+        "id": 4,
+        "code": "L004",
+        "name": "hp elitebook G7",
+        "quantity": 11
+      }
+    },
+    {
+      "input": {
+        "id": 5,
+        "code": "L005",
+        "name": "tablet",
+        "quantity": 88
+      },
+      "expected": {
+        "id": 5,
+        "code": "L005",
+        "name": "tablet",
+        "quantity": 88
+      }
+    },
+    {
+      "input": {
+        "id": 6,
+        "code": "L006",
+        "name": "black 13 plus xps dell",
+        "quantity": 1001
+      },
+      "expected": {
+        "id": 6,
+        "code": "L006",
+        "name": "dell 13 plus xps black",
+        "quantity": 1001
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "code": "L007",
+        "name": "A5 vivobook asus",
+        "quantity": 1
+      },
+      "expected": {
+        "id": 7,
+        "code": "L007",
+        "name": "asus vivobook A5",
+        "quantity": 1
+      }
+    },
+    {
+      "input": {
+        "id": 8,
+        "code": "L008",
+        "name": "11 latitude dell",
+        "quantity": 100
+      },
+      "expected": {
+        "id": 8,
+        "code": "L008",
+        "name": "dell latitude 11",
+        "quantity": 1
+      }
+    },
+    {
+      "input": {
+        "id": 9,
+        "code": "L009",
+        "name": "pro surface",
+        "quantity": 45678
+      },
+      "expected": {
+        "id": 9,
+        "code": "L009",
+        "name": "surface pro",
+        "quantity": 87654
+      }
+    },
+    {
+      "input": {
+        "id": 10,
+        "code": "L010",
+        "name": "gold 7 slim yoga lenovo",
+        "quantity": 72
+      },
+      "expected": {
+        "id": 10,
+        "code": "L010",
+        "name": "lenovo 7 slim yoga gold",
+        "quantity": 27
+      }
+    },
+    {
+      "input": {
+        "id": 11,
+        "code": "L011",
+        "name": "P14s gen 3 thinkpad",
+        "quantity": 42
+      },
+      "expected": {
+        "id": 11,
+        "code": "L011",
+        "name": "thinkpad gen 3 P14s",
+        "quantity": 24
+      }
+    },
+    {
+      "input": {
+        "id": 12,
+        "code": "L012",
+        "name": "14 swift acer",
+        "quantity": 3001
+      },
+      "expected": {
+        "id": 12,
+        "code": "L012",
+        "name": "acer swift 14",
+        "quantity": 1003
+      }
+    },
+    {
+      "input": {
+        "id": 13,
+        "code": "L013",
+        "name": "X zenbook",
+        "quantity": 5
+      },
+      "expected": {
+        "id": 13,
+        "code": "L013",
+        "name": "zenbook X",
+        "quantity": 5
+      }
+    },
+    {
+      "input": {
+        "id": 14,
+        "code": "L014",
+        "name": "15 pavilion hp",
+        "quantity": 24680
+      },
+      "expected": {
+        "id": 14,
+        "code": "L014",
+        "name": "hp pavilion 15",
+        "quantity": 8642
+      }
+    },
+    {
+      "input": {
+        "id": 15,
+        "code": "L015",
+        "name": "g3 precision dell",
+        "quantity": 45654
+      },
+      "expected": {
+        "id": 15,
+        "code": "L015",
+        "name": "dell precision g3",
+        "quantity": 45654
+      }
+    },
+    {
+      "input": {
+        "id": 16,
+        "code": "L016",
+        "name": "ultra book galaxy",
+        "quantity": 90000
+      },
+      "expected": {
+        "id": 16,
+        "code": "L016",
+        "name": "galaxy book ultra",
+        "quantity": 9
+      }
+    },
+    {
+      "input": {
+        "id": 17,
+        "code": "L017",
+        "name": "M3 macbook",
+        "quantity": 1256
+      },
+      "expected": {
+        "id": 17,
+        "code": "L017",
+        "name": "macbook M3",
+        "quantity": 6521
+      }
+    },
+    {
+      "input": {
+        "id": 18,
+        "code": "L018",
+        "name": "32 x1 carbon lenovo",
+        "quantity": 178032
+      },
+      "expected": {
+        "id": 18,
+        "code": "L018",
+        "name": "lenovo x1 carbon 32",
+        "quantity": 230871
+      }
+    },
+    {
+      "input": {
+        "id": 19,
+        "code": "L019",
+        "name": "mini 4 surface",
+        "quantity": 19876
+      },
+      "expected": {
+        "id": 19,
+        "code": "L019",
+        "name": "surface 4 mini",
+        "quantity": 67891
+      }
+    },
+    {
+      "input": {
+        "id": 20,
+        "code": "L020",
+        "name": "16 pro creator msi",
+        "quantity": 543210987
+      },
+      "expected": {
+        "id": 20,
+        "code": "L020",
+        "name": "msi pro creator 16",
+        "quantity": 789012345
+      }
+    }
+  ],
+  "meta": {
+    "objectType": "TCP.Laptop"
+  }
+}

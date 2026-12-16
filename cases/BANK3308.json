@@ -1,0 +1,87 @@
+{
+  "code": "BANK3308",
+  "protocol": "RMICharacterService",
+  "task": "Đếm mọi ký tự kể cả khoảng trắng theo thứ tự gặp đầu tiên. Gửi JSON dạng {\"a\": 2, \"b\": 1}, phân biệt hoa thường.",
+  "tests": [
+    {
+      "input": "a",
+      "expected": "{\"a\": 1}"
+    },
+    {
+      "input": "ab",
+      "expected": "{\"a\": 1, \"b\": 1}"
+    },
+    {
+      "input": "ba",
+      "expected": "{\"b\": 1, \"a\": 1}"
+    },
+    {
+      "input": "AAA",
+      "expected": "{\"A\": 3}"
+    },
+    {
+      "input": "aaAA",
+      "expected": "{\"a\": 2, \"A\": 2}"
+    },
+    {
+      "input": "ABACA",
+      "expected": "{\"A\": 3, \"B\": 1, \"C\": 1}"
+    },
+    {
+      "input": "XYZZYX",
+      "expected": "{\"X\": 2, \"Y\": 2, \"Z\": 2}"
+    },
+    {
+      "input": "x y x",
+      "expected": "{\"x\": 2, \" \": 2, \"y\": 1}"
+    },
+    {
+      "input": "ABab",
+      "expected": "{\"A\": 1, \"B\": 1, \"a\": 1, \"b\": 1}"
+    },
+    {
+      "input": "123211",
+      "expected": "{\"1\": 3, \"2\": 2, \"3\": 1}"
+    },
+    {
+      "input": "a! a!",
+      "expected": "{\"a\": 2, \"!\": 2, \" \": 1}"
+    },
+    {
+      "input": "Tôi đi học",
+      "expected": "{\"T\": 1, \"ô\": 1, \"i\": 2, \" \": 2, \"đ\": 1, \"h\": 1, \"ọ\": 1, \"c\": 1}"
+    },
+    {
+      "input": "RMI test",
+      "expected": "{\"R\": 1, \"M\": 1, \"I\": 1, \" \": 1, \"t\": 2, \"e\": 1, \"s\": 1}"
+    },
+    {
+      "input": "Xin Chào",
+      "expected": "{\"X\": 1, \"i\": 1, \"n\": 1, \" \": 1, \"C\": 1, \"h\": 1, \"à\": 1, \"o\": 1}"
+    },
+    {
+      "input": "DDDDDDDDDDDDEEEEEEEEEE",
+      "expected": "{\"D\": 12, \"E\": 10}"
+    },
+    {
+      "input": "ABCAABCDE",
+      "expected": "{\"A\": 3, \"B\": 2, \"C\": 2, \"D\": 1, \"E\": 1}"
+    },
+    {
+      "input": "   ",
+      "expected": "{\" \": 3}"
+    },
+    {
+      "input": "abc123ABC",
+      "expected": "{\"a\": 1, \"b\": 1, \"c\": 1, \"1\": 1, \"2\": 1, \"3\": 1, \"A\": 1, \"B\": 1, \"C\": 1}"
+    },
+    {
+      "input": "ZzZzZz__",
+      "expected": "{\"Z\": 3, \"z\": 3, \"_\": 2}"
+    },
+    {
+      "input": "Mississippi",
+      "expected": "{\"M\": 1, \"i\": 4, \"s\": 4, \"p\": 2}"
+    }
+  ]
+}

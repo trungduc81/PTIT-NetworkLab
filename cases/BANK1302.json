@@ -1,0 +1,150 @@
+{
+  "code": "BANK1302",
+  "protocol": "TCP808",
+  "task": "Gửi hai dòng gồm từ dài nhất đầu tiên và vị trí bắt đầu tính từ 0 trong dòng gốc. Tách từ theo khoảng trắng.",
+  "tests": [
+    {
+      "input": "we write programs",
+      "expected": [
+        "programs",
+        "9"
+      ]
+    },
+    {
+      "input": "single",
+      "expected": [
+        "single",
+        "0"
+      ]
+    },
+    {
+      "input": "  A  longer word",
+      "expected": [
+        "longer",
+        "5"
+      ]
+    },
+    {
+      "input": "red blue gray",
+      "expected": [
+        "blue",
+        "4"
+      ]
+    },
+    {
+      "input": "one  two  three  ",
+      "expected": [
+        "three",
+        "10"
+      ]
+    },
+    {
+      "input": "PTIT is here",
+      "expected": [
+        "PTIT",
+        "0"
+      ]
+    },
+    {
+      "input": "a 12345 z",
+      "expected": [
+        "12345",
+        "2"
+      ]
+    },
+    {
+      "input": "I am I",
+      "expected": [
+        "am",
+        "2"
+      ]
+    },
+    {
+      "input": "ab cd e fg",
+      "expected": [
+        "ab",
+        "0"
+      ]
+    },
+    {
+      "input": "test\tnewbie  end",
+      "expected": [
+        "newbie",
+        "5"
+      ]
+    },
+    {
+      "input": "String Loop up",
+      "expected": [
+        "String",
+        "0"
+      ]
+    },
+    {
+      "input": "banana Loop up alpha",
+      "expected": [
+        "banana",
+        "0"
+      ]
+    },
+    {
+      "input": "client banana banana banana is",
+      "expected": [
+        "client",
+        "0"
+      ]
+    },
+    {
+      "input": "TCP buffer XYZ lab banana Stream",
+      "expected": [
+        "buffer",
+        "4"
+      ]
+    },
+    {
+      "input": "banana by banana Cat TCP TCP java",
+      "expected": [
+        "banana",
+        "0"
+      ]
+    },
+    {
+      "input": "server JavaScript up matrix server buffer packet Cat",
+      "expected": [
+        "JavaScript",
+        "7"
+      ]
+    },
+    {
+      "input": "String ACE a ACE alpha Cat Queue a a",
+      "expected": [
+        "String",
+        "0"
+      ]
+    },
+    {
+      "input": "XYZ client ACE Queue socket programming lab output Queue server",
+      "expected": [
+        "programming",
+        "28"
+      ]
+    },
+    {
+      "input": "JavaScript is Queue server alpha JavaScript String up TCP a JavaScript",
+      "expected": [
+        "JavaScript",
+        "0"
+      ]
+    },
+    {
+      "input": "lab apple lab Queue apple Java server TCP programming NETWORK alpha Loop",
+      "expected": [
+        "programming",
+        "42"
+      ]
+    }
+  ],
+  "meta": {
+    "answerLines": 2
+  }
+}

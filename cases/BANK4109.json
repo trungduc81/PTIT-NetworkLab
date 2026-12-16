@@ -1,0 +1,150 @@
+{
+  "code": "BANK4109",
+  "protocol": "DataService",
+  "task": "getDataDouble → submitDataIntArray. Đổi double sang [tử, mẫu] tối giản theo giá trị thập phân, mẫu dương.",
+  "tests": [
+    {
+      "input": 0.75,
+      "expected": [
+        3,
+        4
+      ]
+    },
+    {
+      "input": 0.0,
+      "expected": [
+        0,
+        1
+      ]
+    },
+    {
+      "input": 1.0,
+      "expected": [
+        1,
+        1
+      ]
+    },
+    {
+      "input": 2.0,
+      "expected": [
+        2,
+        1
+      ]
+    },
+    {
+      "input": -3.0,
+      "expected": [
+        -3,
+        1
+      ]
+    },
+    {
+      "input": 0.5,
+      "expected": [
+        1,
+        2
+      ]
+    },
+    {
+      "input": -0.125,
+      "expected": [
+        -1,
+        8
+      ]
+    },
+    {
+      "input": 0.1,
+      "expected": [
+        1,
+        10
+      ]
+    },
+    {
+      "input": 0.2,
+      "expected": [
+        1,
+        5
+      ]
+    },
+    {
+      "input": 0.01,
+      "expected": [
+        1,
+        100
+      ]
+    },
+    {
+      "input": 0.001,
+      "expected": [
+        1,
+        1000
+      ]
+    },
+    {
+      "input": 0.0625,
+      "expected": [
+        1,
+        16
+      ]
+    },
+    {
+      "input": 2.25,
+      "expected": [
+        9,
+        4
+      ]
+    },
+    {
+      "input": 1.2,
+      "expected": [
+        6,
+        5
+      ]
+    },
+    {
+      "input": -3.375,
+      "expected": [
+        -27,
+        8
+      ]
+    },
+    {
+      "input": 12.34,
+      "expected": [
+        617,
+        50
+      ]
+    },
+    {
+      "input": 0.333,
+      "expected": [
+        333,
+        1000
+      ]
+    },
+    {
+      "input": 3.14159,
+      "expected": [
+        314159,
+        100000
+      ]
+    },
+    {
+      "input": 100.125,
+      "expected": [
+        801,
+        8
+      ]
+    },
+    {
+      "input": 999.999,
+      "expected": [
+        999999,
+        1000
+      ]
+    }
+  ],
+  "meta": {
+    "methods": "getDataDouble submitDataIntArray"
+  }
+}

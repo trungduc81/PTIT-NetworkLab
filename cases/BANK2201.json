@@ -1,0 +1,87 @@
+{
+  "code": "BANK2201",
+  "protocol": "UDP808",
+  "task": "Tìm ký tự xuất hiện nhiều nhất, phân biệt hoa thường. Nếu hòa chọn ký tự gặp trước. Đánh số từ 1 và giữ dấu phẩy cuối như 8:4,9,",
+  "tests": [
+    {
+      "input": "Qnc8d5x78aldSGWWmaAAjyg3",
+      "expected": "8:4,9,"
+    },
+    {
+      "input": "z",
+      "expected": "z:1,"
+    },
+    {
+      "input": "aaa",
+      "expected": "a:1,2,3,"
+    },
+    {
+      "input": "bbaa",
+      "expected": "b:1,2,"
+    },
+    {
+      "input": "aba",
+      "expected": "a:1,3,"
+    },
+    {
+      "input": "123451",
+      "expected": "1:1,6,"
+    },
+    {
+      "input": "aAaaA",
+      "expected": "a:1,3,4,"
+    },
+    {
+      "input": "1ABa1bB",
+      "expected": "1:1,5,"
+    },
+    {
+      "input": "zxy",
+      "expected": "z:1,"
+    },
+    {
+      "input": "aabbccaa",
+      "expected": "a:1,2,7,8,"
+    },
+    {
+      "input": "xyzXYZxyz",
+      "expected": "x:1,7,"
+    },
+    {
+      "input": "bbcaaaa",
+      "expected": "a:4,5,6,7,"
+    },
+    {
+      "input": "a1a2a3a4a",
+      "expected": "a:1,3,5,7,9,"
+    },
+    {
+      "input": "abcABCc",
+      "expected": "c:3,7,"
+    },
+    {
+      "input": "0A0a00",
+      "expected": "0:1,3,5,6,"
+    },
+    {
+      "input": "XYZxxYyy",
+      "expected": "Y:2,6,"
+    },
+    {
+      "input": "pppQQQp",
+      "expected": "p:1,2,3,7,"
+    },
+    {
+      "input": "hHhHhH",
+      "expected": "h:1,3,5,"
+    },
+    {
+      "input": "networkprogramming",
+      "expected": "r:6,9,12,"
+    },
+    {
+      "input": "XXXXXXXXXXXXXXXXXXXXyyyyyyyyyyyyyyyyyyyyy",
+      "expected": "y:21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,"
+    }
+  ]
+}

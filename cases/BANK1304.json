@@ -1,0 +1,87 @@
+{
+  "code": "BANK1304",
+  "protocol": "TCP808",
+  "task": "Chỉ giữ các chữ cái ASCII. Mỗi chữ lấy lần đầu, phân biệt hoa thường và giữ thứ tự.",
+  "tests": [
+    {
+      "input": "Hello, Hello!",
+      "expected": "Helo"
+    },
+    {
+      "input": "aaaaaa",
+      "expected": "a"
+    },
+    {
+      "input": "123$",
+      "expected": ""
+    },
+    {
+      "input": "xXyYXx",
+      "expected": "xXyY"
+    },
+    {
+      "input": "Z-A_Z",
+      "expected": "ZA"
+    },
+    {
+      "input": "No repeats",
+      "expected": "Norepats"
+    },
+    {
+      "input": "ABabCDcd",
+      "expected": "ABabCDcd"
+    },
+    {
+      "input": "aa..221BB99",
+      "expected": "aB"
+    },
+    {
+      "input": "PTIT 2024",
+      "expected": "PTI"
+    },
+    {
+      "input": "Cxx1ee17C_",
+      "expected": "Cxe"
+    },
+    {
+      "input": "@X0@zydy%7!",
+      "expected": "Xzyd"
+    },
+    {
+      "input": "X07ex!1zy-B3",
+      "expected": "XexzyB"
+    },
+    {
+      "input": "~ByCf!  1d0C9",
+      "expected": "ByCfd"
+    },
+    {
+      "input": "z.B$!3d0%! $@z",
+      "expected": "zBd"
+    },
+    {
+      "input": "BByyd A~!d93@@X",
+      "expected": "BydAX"
+    },
+    {
+      "input": "9%3-@X% #~y1~ !@",
+      "expected": "Xy"
+    },
+    {
+      "input": "#00f7d!d B3%ef@X$",
+      "expected": "fdBeX"
+    },
+    {
+      "input": "@@d.ex_-~#9.d+x3fX",
+      "expected": "dexfX"
+    },
+    {
+      "input": "1#B@$-f9.fy3X#0x%e~",
+      "expected": "BfyXxe"
+    },
+    {
+      "input": "@1B1 _!e-$C#~edBf @3",
+      "expected": "BeCdf"
+    }
+  ]
+}

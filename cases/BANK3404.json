@@ -1,0 +1,270 @@
+{
+  "code": "BANK3404",
+  "protocol": "RMIObjectService",
+  "task": "RMI.Student. Chuẩn hóa name, chỉ viết hoa đầu mỗi từ theo mô tả. Tạo code ghép B, hai số cuối enrollmentYear, tên in hoa, dấu gạch dưới và chữ đầu họ đệm in hoa.",
+  "tests": [
+    {
+      "input": {
+        "id": "1",
+        "name": "MAI ANH",
+        "enrollmentYear": 2000
+      },
+      "expected": {
+        "id": "1",
+        "name": "Mai Anh",
+        "enrollmentYear": 2000,
+        "code": "B00ANH_M"
+      }
+    },
+    {
+      "input": {
+        "id": "2",
+        "name": "lê văn bình",
+        "enrollmentYear": 2001
+      },
+      "expected": {
+        "id": "2",
+        "name": "Lê Văn Bình",
+        "enrollmentYear": 2001,
+        "code": "B01BÌNH_LV"
+      }
+    },
+    {
+      "input": {
+        "id": "3",
+        "name": "tRẦN nGỌC cHI",
+        "enrollmentYear": 2002
+      },
+      "expected": {
+        "id": "3",
+        "name": "Trần Ngọc Chi",
+        "enrollmentYear": 2002,
+        "code": "B02CHI_TN"
+      }
+    },
+    {
+      "input": {
+        "id": "4",
+        "name": "Ngô Hoàng Dũng",
+        "enrollmentYear": 2003
+      },
+      "expected": {
+        "id": "4",
+        "name": "Ngô Hoàng Dũng",
+        "enrollmentYear": 2003,
+        "code": "B03DŨNG_NH"
+      }
+    },
+    {
+      "input": {
+        "id": "5",
+        "name": "ĐỖ XUÂN AN",
+        "enrollmentYear": 2004
+      },
+      "expected": {
+        "id": "5",
+        "name": "Đỗ Xuân An",
+        "enrollmentYear": 2004,
+        "code": "B04AN_ĐX"
+      }
+    },
+    {
+      "input": {
+        "id": "6",
+        "name": "bui hong phuc",
+        "enrollmentYear": 2005
+      },
+      "expected": {
+        "id": "6",
+        "name": "Bui Hong Phuc",
+        "enrollmentYear": 2005,
+        "code": "B05PHUC_BH"
+      }
+    },
+    {
+      "input": {
+        "id": "7",
+        "name": "tRINH qUOC hUY",
+        "enrollmentYear": 2006
+      },
+      "expected": {
+        "id": "7",
+        "name": "Trinh Quoc Huy",
+        "enrollmentYear": 2006,
+        "code": "B06HUY_TQ"
+      }
+    },
+    {
+      "input": {
+        "id": "8",
+        "name": "Dao Tuan Anh",
+        "enrollmentYear": 2007
+      },
+      "expected": {
+        "id": "8",
+        "name": "Dao Tuan Anh",
+        "enrollmentYear": 2007,
+        "code": "B07ANH_DT"
+      }
+    },
+    {
+      "input": {
+        "id": "9",
+        "name": "HO THI LAN",
+        "enrollmentYear": 2008
+      },
+      "expected": {
+        "id": "9",
+        "name": "Ho Thi Lan",
+        "enrollmentYear": 2008,
+        "code": "B08LAN_HT"
+      }
+    },
+    {
+      "input": {
+        "id": "10",
+        "name": "phan van nam",
+        "enrollmentYear": 2009
+      },
+      "expected": {
+        "id": "10",
+        "name": "Phan Van Nam",
+        "enrollmentYear": 2009,
+        "code": "B09NAM_PV"
+      }
+    },
+    {
+      "input": {
+        "id": "11",
+        "name": "lY tHU",
+        "enrollmentYear": 2010
+      },
+      "expected": {
+        "id": "11",
+        "name": "Ly Thu",
+        "enrollmentYear": 2010,
+        "code": "B10THU_L"
+      }
+    },
+    {
+      "input": {
+        "id": "12",
+        "name": "Vu Kien",
+        "enrollmentYear": 2011
+      },
+      "expected": {
+        "id": "12",
+        "name": "Vu Kien",
+        "enrollmentYear": 2011,
+        "code": "B11KIEN_V"
+      }
+    },
+    {
+      "input": {
+        "id": "13",
+        "name": "LAM HUY KHANG",
+        "enrollmentYear": 2012
+      },
+      "expected": {
+        "id": "13",
+        "name": "Lam Huy Khang",
+        "enrollmentYear": 2012,
+        "code": "B12KHANG_LH"
+      }
+    },
+    {
+      "input": {
+        "id": "14",
+        "name": "ha my",
+        "enrollmentYear": 2013
+      },
+      "expected": {
+        "id": "14",
+        "name": "Ha My",
+        "enrollmentYear": 2013,
+        "code": "B13MY_H"
+      }
+    },
+    {
+      "input": {
+        "id": "15",
+        "name": "cAO tHI mINH cHAU",
+        "enrollmentYear": 2014
+      },
+      "expected": {
+        "id": "15",
+        "name": "Cao Thi Minh Chau",
+        "enrollmentYear": 2014,
+        "code": "B14CHAU_CTM"
+      }
+    },
+    {
+      "input": {
+        "id": "16",
+        "name": "Đinh Minh Ánh",
+        "enrollmentYear": 2015
+      },
+      "expected": {
+        "id": "16",
+        "name": "Đinh Minh Ánh",
+        "enrollmentYear": 2015,
+        "code": "B15ÁNH_ĐM"
+      }
+    },
+    {
+      "input": {
+        "id": "17",
+        "name": "BACH NAM",
+        "enrollmentYear": 2016
+      },
+      "expected": {
+        "id": "17",
+        "name": "Bach Nam",
+        "enrollmentYear": 2016,
+        "code": "B16NAM_B"
+      }
+    },
+    {
+      "input": {
+        "id": "18",
+        "name": "tran le bao nhi",
+        "enrollmentYear": 2017
+      },
+      "expected": {
+        "id": "18",
+        "name": "Tran Le Bao Nhi",
+        "enrollmentYear": 2017,
+        "code": "B17NHI_TLB"
+      }
+    },
+    {
+      "input": {
+        "id": "19",
+        "name": "vAN hAI",
+        "enrollmentYear": 2018
+      },
+      "expected": {
+        "id": "19",
+        "name": "Van Hai",
+        "enrollmentYear": 2018,
+        "code": "B18HAI_V"
+      }
+    },
+    {
+      "input": {
+        "id": "20",
+        "name": "Le Anh Tu",
+        "enrollmentYear": 2019
+      },
+      "expected": {
+        "id": "20",
+        "name": "Le Anh Tu",
+        "enrollmentYear": 2019,
+        "code": "B19TU_LA"
+      }
+    }
+  ],
+  "meta": {
+    "inputType": "RMI.Student"
+  }
+}

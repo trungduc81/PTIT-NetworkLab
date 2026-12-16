@@ -1,0 +1,87 @@
+{
+  "code": "BANK2205",
+  "protocol": "UDP808",
+  "task": "Chỉ giữ chữ cái A–Z, a–z. Giữ lần xuất hiện đầu tiên của từng chữ theo thứ tự cũ, phân biệt hoa thường. Có thể gửi phần dữ liệu rỗng.",
+  "tests": [
+    {
+      "input": "a1a!!BbB2",
+      "expected": "aBb"
+    },
+    {
+      "input": "x",
+      "expected": "x"
+    },
+    {
+      "input": "AaaAa",
+      "expected": "Aa"
+    },
+    {
+      "input": "abc",
+      "expected": "abc"
+    },
+    {
+      "input": "9876",
+      "expected": ""
+    },
+    {
+      "input": "$#@!",
+      "expected": ""
+    },
+    {
+      "input": "a b c a",
+      "expected": "abc"
+    },
+    {
+      "input": "TCP/UDP",
+      "expected": "TCPUD"
+    },
+    {
+      "input": "abBAab",
+      "expected": "abBA"
+    },
+    {
+      "input": "0Xx0Yy",
+      "expected": "XxYy"
+    },
+    {
+      "input": "hello-world!",
+      "expected": "helowrd"
+    },
+    {
+      "input": "Foo_foo",
+      "expected": "Fof"
+    },
+    {
+      "input": "1a2b3c4a5b",
+      "expected": "abc"
+    },
+    {
+      "input": "Java 21",
+      "expected": "Jav"
+    },
+    {
+      "input": "x-x_y@y",
+      "expected": "xy"
+    },
+    {
+      "input": "123abcABC123",
+      "expected": "abcABC"
+    },
+    {
+      "input": "AaBbCc!",
+      "expected": "AaBbCc"
+    },
+    {
+      "input": "a.a,b:b",
+      "expected": "ab"
+    },
+    {
+      "input": "zzzz",
+      "expected": "z"
+    },
+    {
+      "input": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "expected": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    }
+  ]
+}

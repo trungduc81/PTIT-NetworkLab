@@ -1,0 +1,87 @@
+{
+  "code": "BANK3304",
+  "protocol": "RMICharacterService",
+  "task": "Mã hóa chuỗi UTF-8 bằng Base64 chuẩn, có đệm và không xuống dòng.",
+  "tests": [
+    {
+      "input": "a",
+      "expected": "YQ=="
+    },
+    {
+      "input": "ab",
+      "expected": "YWI="
+    },
+    {
+      "input": "abc",
+      "expected": "YWJj"
+    },
+    {
+      "input": "abcd",
+      "expected": "YWJjZA=="
+    },
+    {
+      "input": "Hà Nội",
+      "expected": "SMOgIE7hu5lp"
+    },
+    {
+      "input": "a/b?x=y&n=2",
+      "expected": "YS9iP3g9eSZuPTI="
+    },
+    {
+      "input": "a b",
+      "expected": "YSBi"
+    },
+    {
+      "input": "a+b",
+      "expected": "YSti"
+    },
+    {
+      "input": "a%b",
+      "expected": "YSVi"
+    },
+    {
+      "input": "  spaces  ",
+      "expected": "ICBzcGFjZXMgIA=="
+    },
+    {
+      "input": "P!@#$^&",
+      "expected": "UCFAIyReJg=="
+    },
+    {
+      "input": "é",
+      "expected": "w6k="
+    },
+    {
+      "input": "café 123",
+      "expected": "Y2Fmw6kgMTIz"
+    },
+    {
+      "input": "零",
+      "expected": "6Zu2"
+    },
+    {
+      "input": "hello! world?",
+      "expected": "aGVsbG8hIHdvcmxkPw=="
+    },
+    {
+      "input": "name=one;id=42",
+      "expected": "bmFtZT1vbmU7aWQ9NDI="
+    },
+    {
+      "input": "[]{}",
+      "expected": "W117fQ=="
+    },
+    {
+      "input": "ABC_01.log",
+      "expected": "QUJDXzAxLmxvZw=="
+    },
+    {
+      "input": "đường dẫn",
+      "expected": "xJHGsOG7nW5nIGThuqtu"
+    },
+    {
+      "input": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "expected": "WFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWA=="
+    }
+  ]
+}

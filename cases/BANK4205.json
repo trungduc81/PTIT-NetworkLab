@@ -1,0 +1,90 @@
+{
+  "code": "BANK4205",
+  "protocol": "CharacterService",
+  "task": "requestString → submitString. Tách theo khoảng trắng, gửi từ dài nhất rồi từ ngắn nhất, ngăn bằng dấu chấm phẩy và một khoảng trắng. Lấy từ đầu tiên khi hòa.",
+  "tests": [
+    {
+      "input": "this is a sample test",
+      "expected": "sample; a"
+    },
+    {
+      "input": "one",
+      "expected": "one; one"
+    },
+    {
+      "input": "a b",
+      "expected": "a; a"
+    },
+    {
+      "input": "first word short",
+      "expected": "first; word"
+    },
+    {
+      "input": "long a long b",
+      "expected": "long; a"
+    },
+    {
+      "input": "x xy xyz",
+      "expected": "xyz; x"
+    },
+    {
+      "input": "abc de f",
+      "expected": "abc; f"
+    },
+    {
+      "input": "  extra   spaces   here ",
+      "expected": "spaces; here"
+    },
+    {
+      "input": "UP Down Stop GO",
+      "expected": "Down; UP"
+    },
+    {
+      "input": "how do we do",
+      "expected": "how; do"
+    },
+    {
+      "input": "abc abc abc",
+      "expected": "abc; abc"
+    },
+    {
+      "input": "one  two three",
+      "expected": "three; one"
+    },
+    {
+      "input": " networking lab ",
+      "expected": "networking; lab"
+    },
+    {
+      "input": "z longest alphabet d",
+      "expected": "alphabet; z"
+    },
+    {
+      "input": "one\ttwo\tthree",
+      "expected": "three; one"
+    },
+    {
+      "input": "Tiếng Việt học lập trình",
+      "expected": "Tiếng; học"
+    },
+    {
+      "input": "a longer long aa",
+      "expected": "longer; a"
+    },
+    {
+      "input": "server server connection",
+      "expected": "connection; server"
+    },
+    {
+      "input": "java code with SOAP",
+      "expected": "java; java"
+    },
+    {
+      "input": "a bb ccc dddd eeeee ffffff ggggggg",
+      "expected": "ggggggg; a"
+    }
+  ],
+  "meta": {
+    "methods": "requestString submitString"
+  }
+}

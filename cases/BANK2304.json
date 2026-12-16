@@ -1,0 +1,250 @@
+{
+  "code": "BANK2304",
+  "protocol": "UDP809",
+  "task": "UDP.Product. Đổi chỗ từ đầu và cuối trong name. Đảo chữ số của quantity rồi đọc lại dưới dạng số nguyên.",
+  "tests": [
+    {
+      "input": {
+        "id": "P001",
+        "name": "E14 thinkpad lenovo",
+        "quantity": 1899
+      },
+      "expected": {
+        "id": "P001",
+        "name": "lenovo thinkpad E14",
+        "quantity": 9981
+      }
+    },
+    {
+      "input": {
+        "id": "P002",
+        "name": "air macbook",
+        "quantity": 7
+      },
+      "expected": {
+        "id": "P002",
+        "name": "macbook air",
+        "quantity": 7
+      }
+    },
+    {
+      "input": {
+        "id": "P003",
+        "name": "14 pro notebook studio",
+        "quantity": 1012
+      },
+      "expected": {
+        "id": "P003",
+        "name": "studio pro notebook 14",
+        "quantity": 2101
+      }
+    },
+    {
+      "input": {
+        "id": "P004",
+        "name": "G7 elitebook hp",
+        "quantity": 1100
+      },
+      "expected": {
+        "id": "P004",
+        "name": "hp elitebook G7",
+        "quantity": 11
+      }
+    },
+    {
+      "input": {
+        "id": "P005",
+        "name": "tablet",
+        "quantity": 88
+      },
+      "expected": {
+        "id": "P005",
+        "name": "tablet",
+        "quantity": 88
+      }
+    },
+    {
+      "input": {
+        "id": "P006",
+        "name": "black 13 plus xps dell",
+        "quantity": 1001
+      },
+      "expected": {
+        "id": "P006",
+        "name": "dell 13 plus xps black",
+        "quantity": 1001
+      }
+    },
+    {
+      "input": {
+        "id": "P007",
+        "name": "A5 vivobook asus",
+        "quantity": 1
+      },
+      "expected": {
+        "id": "P007",
+        "name": "asus vivobook A5",
+        "quantity": 1
+      }
+    },
+    {
+      "input": {
+        "id": "P008",
+        "name": "11 latitude dell",
+        "quantity": 100
+      },
+      "expected": {
+        "id": "P008",
+        "name": "dell latitude 11",
+        "quantity": 1
+      }
+    },
+    {
+      "input": {
+        "id": "P009",
+        "name": "pro surface",
+        "quantity": 45678
+      },
+      "expected": {
+        "id": "P009",
+        "name": "surface pro",
+        "quantity": 87654
+      }
+    },
+    {
+      "input": {
+        "id": "P010",
+        "name": "gold 7 slim yoga lenovo",
+        "quantity": 72
+      },
+      "expected": {
+        "id": "P010",
+        "name": "lenovo 7 slim yoga gold",
+        "quantity": 27
+      }
+    },
+    {
+      "input": {
+        "id": "P011",
+        "name": "P14s gen 3 thinkpad",
+        "quantity": 42
+      },
+      "expected": {
+        "id": "P011",
+        "name": "thinkpad gen 3 P14s",
+        "quantity": 24
+      }
+    },
+    {
+      "input": {
+        "id": "P012",
+        "name": "14 swift acer",
+        "quantity": 3001
+      },
+      "expected": {
+        "id": "P012",
+        "name": "acer swift 14",
+        "quantity": 1003
+      }
+    },
+    {
+      "input": {
+        "id": "P013",
+        "name": "X zenbook",
+        "quantity": 5
+      },
+      "expected": {
+        "id": "P013",
+        "name": "zenbook X",
+        "quantity": 5
+      }
+    },
+    {
+      "input": {
+        "id": "P014",
+        "name": "15 pavilion hp",
+        "quantity": 24680
+      },
+      "expected": {
+        "id": "P014",
+        "name": "hp pavilion 15",
+        "quantity": 8642
+      }
+    },
+    {
+      "input": {
+        "id": "P015",
+        "name": "g3 precision dell",
+        "quantity": 45654
+      },
+      "expected": {
+        "id": "P015",
+        "name": "dell precision g3",
+        "quantity": 45654
+      }
+    },
+    {
+      "input": {
+        "id": "P016",
+        "name": "ultra book galaxy",
+        "quantity": 90000
+      },
+      "expected": {
+        "id": "P016",
+        "name": "galaxy book ultra",
+        "quantity": 9
+      }
+    },
+    {
+      "input": {
+        "id": "P017",
+        "name": "M3 macbook",
+        "quantity": 1256
+      },
+      "expected": {
+        "id": "P017",
+        "name": "macbook M3",
+        "quantity": 6521
+      }
+    },
+    {
+      "input": {
+        "id": "P018",
+        "name": "32 x1 carbon lenovo",
+        "quantity": 178032
+      },
+      "expected": {
+        "id": "P018",
+        "name": "lenovo x1 carbon 32",
+        "quantity": 230871
+      }
+    },
+    {
+      "input": {
+        "id": "P019",
+        "name": "mini 4 surface",
+        "quantity": 19876
+      },
+      "expected": {
+        "id": "P019",
+        "name": "surface 4 mini",
+        "quantity": 67891
+      }
+    },
+    {
+      "input": {
+        "id": "P020",
+        "name": "16 pro creator msi",
+        "quantity": 543210987
+      },
+      "expected": {
+        "id": "P020",
+        "name": "msi pro creator 16",
+        "quantity": 789012345
+      }
+    }
+  ],
+  "meta": {
+    "objectType": "UDP.Product"
+  }
+}

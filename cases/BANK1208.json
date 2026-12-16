@@ -1,0 +1,151 @@
+{
+  "code": "BANK1208",
+  "protocol": "TCP807",
+  "task": "Nhận int không âm. Gửi hai UTF lần lượt là bát phân và thập lục phân, dùng A–F in hoa.",
+  "tests": [
+    {
+      "input": 255,
+      "expected": [
+        "377",
+        "FF"
+      ]
+    },
+    {
+      "input": 0,
+      "expected": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "input": 1,
+      "expected": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "input": 2,
+      "expected": [
+        "2",
+        "2"
+      ]
+    },
+    {
+      "input": 7,
+      "expected": [
+        "7",
+        "7"
+      ]
+    },
+    {
+      "input": 8,
+      "expected": [
+        "10",
+        "8"
+      ]
+    },
+    {
+      "input": 10,
+      "expected": [
+        "12",
+        "A"
+      ]
+    },
+    {
+      "input": 15,
+      "expected": [
+        "17",
+        "F"
+      ]
+    },
+    {
+      "input": 16,
+      "expected": [
+        "20",
+        "10"
+      ]
+    },
+    {
+      "input": 31,
+      "expected": [
+        "37",
+        "1F"
+      ]
+    },
+    {
+      "input": 64,
+      "expected": [
+        "100",
+        "40"
+      ]
+    },
+    {
+      "input": 127,
+      "expected": [
+        "177",
+        "7F"
+      ]
+    },
+    {
+      "input": 128,
+      "expected": [
+        "200",
+        "80"
+      ]
+    },
+    {
+      "input": 256,
+      "expected": [
+        "400",
+        "100"
+      ]
+    },
+    {
+      "input": 1023,
+      "expected": [
+        "1777",
+        "3FF"
+      ]
+    },
+    {
+      "input": 4095,
+      "expected": [
+        "7777",
+        "FFF"
+      ]
+    },
+    {
+      "input": 65535,
+      "expected": [
+        "177777",
+        "FFFF"
+      ]
+    },
+    {
+      "input": 65536,
+      "expected": [
+        "200000",
+        "10000"
+      ]
+    },
+    {
+      "input": 11259375,
+      "expected": [
+        "52746757",
+        "ABCDEF"
+      ]
+    },
+    {
+      "input": 2147483647,
+      "expected": [
+        "17777777777",
+        "7FFFFFFF"
+      ]
+    }
+  ],
+  "meta": {
+    "dataIn": "int",
+    "dataOut": "UTF UTF"
+  }
+}

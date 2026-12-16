@@ -1,0 +1,87 @@
+{
+  "code": "BANK2209",
+  "protocol": "UDP808",
+  "task": "Sắp các từ giảm dần theo String.compareTo của Java, phân biệt hoa thường. Gửi các từ cách nhau bằng dấu phẩy và giữ cả từ lặp.",
+  "tests": [
+    {
+      "input": "The quick brown fox",
+      "expected": "quick,fox,brown,The"
+    },
+    {
+      "input": "a b",
+      "expected": "b,a"
+    },
+    {
+      "input": "z a",
+      "expected": "z,a"
+    },
+    {
+      "input": "abc abc",
+      "expected": "abc,abc"
+    },
+    {
+      "input": "a aa aaa",
+      "expected": "aaa,aa,a"
+    },
+    {
+      "input": "cat dog bird",
+      "expected": "dog,cat,bird"
+    },
+    {
+      "input": "zoo fox ant",
+      "expected": "zoo,fox,ant"
+    },
+    {
+      "input": "All all ALL",
+      "expected": "all,All,ALL"
+    },
+    {
+      "input": "a Z A z",
+      "expected": "z,a,Z,A"
+    },
+    {
+      "input": "blue red blue",
+      "expected": "red,blue,blue"
+    },
+    {
+      "input": "moon sun star",
+      "expected": "sun,star,moon"
+    },
+    {
+      "input": "Java java JAVa",
+      "expected": "java,Java,JAVa"
+    },
+    {
+      "input": "one two three four",
+      "expected": "two,three,one,four"
+    },
+    {
+      "input": "hello world",
+      "expected": "world,hello"
+    },
+    {
+      "input": "net network networking",
+      "expected": "networking,network,net"
+    },
+    {
+      "input": "b ba ab a",
+      "expected": "ba,b,ab,a"
+    },
+    {
+      "input": "aa aA Aa AA",
+      "expected": "aa,aA,Aa,AA"
+    },
+    {
+      "input": "tin hoc mang",
+      "expected": "tin,mang,hoc"
+    },
+    {
+      "input": "zz xy x z",
+      "expected": "zz,z,xy,x"
+    },
+    {
+      "input": "a c b d e f",
+      "expected": "f,e,d,c,b,a"
+    }
+  ]
+}

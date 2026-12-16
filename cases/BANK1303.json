@@ -1,0 +1,150 @@
+{
+  "code": "BANK1303",
+  "protocol": "TCP808",
+  "task": "Gửi hai dòng lần lượt gồm chữ và số ASCII, rồi các ký tự khác (kể cả khoảng trắng). Giữ thứ tự, gửi cả dòng rỗng.",
+  "tests": [
+    {
+      "input": "Az1!3?",
+      "expected": [
+        "Az13",
+        "!?"
+      ]
+    },
+    {
+      "input": "OnlyLetters",
+      "expected": [
+        "OnlyLetters",
+        ""
+      ]
+    },
+    {
+      "input": "12345",
+      "expected": [
+        "12345",
+        ""
+      ]
+    },
+    {
+      "input": "!!!###",
+      "expected": [
+        "",
+        "!!!###"
+      ]
+    },
+    {
+      "input": "ab  c  9",
+      "expected": [
+        "abc9",
+        "    "
+      ]
+    },
+    {
+      "input": "..a..b..",
+      "expected": [
+        "ab",
+        "......"
+      ]
+    },
+    {
+      "input": "a1_b2-c3",
+      "expected": [
+        "a1b2c3",
+        "_-"
+      ]
+    },
+    {
+      "input": "x+Y=2",
+      "expected": [
+        "xY2",
+        "+="
+      ]
+    },
+    {
+      "input": "9@8#7$6%5",
+      "expected": [
+        "98765",
+        "@#$%"
+      ]
+    },
+    {
+      "input": "A0..1Xxd1_",
+      "expected": [
+        "A01Xxd1",
+        ".._"
+      ]
+    },
+    {
+      "input": "7d0XA_ ..y7",
+      "expected": [
+        "7d0XAy7",
+        "_ .."
+      ]
+    },
+    {
+      "input": "#-~3#-3%~+x0",
+      "expected": [
+        "33x0",
+        "#-~#-%~+"
+      ]
+    },
+    {
+      "input": "ydX%By7 B7Cdy",
+      "expected": [
+        "ydXBy7B7Cdy",
+        "% "
+      ]
+    },
+    {
+      "input": "#e%y3+xB$39C03",
+      "expected": [
+        "ey3xB39C03",
+        "#%+$"
+      ]
+    },
+    {
+      "input": "79zfBC+1xz30@f7",
+      "expected": [
+        "79zfBC1xz30f7",
+        "+@"
+      ]
+    },
+    {
+      "input": "$@3%7-9!@-_df1dd",
+      "expected": [
+        "379df1dd",
+        "$@%-!@-_"
+      ]
+    },
+    {
+      "input": "x@d#@X0-.A_#9 .!1",
+      "expected": [
+        "xdX0A91",
+        "@#@-._# .!"
+      ]
+    },
+    {
+      "input": "% X%-@1$xf.B~dA!0B",
+      "expected": [
+        "X1xfBdA0B",
+        "% %-@$.~!"
+      ]
+    },
+    {
+      "input": "!7.y9z~10%%!Cf$xCAx",
+      "expected": [
+        "7y9z10CfxCAx",
+        "!.~%%!$"
+      ]
+    },
+    {
+      "input": "9$xA.!-3dB97$C+!%d+X",
+      "expected": [
+        "9xA3dB97CdX",
+        "$.!-$+!%+"
+      ]
+    }
+  ],
+  "meta": {
+    "answerLines": 2
+  }
+}

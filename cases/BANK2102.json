@@ -1,0 +1,87 @@
+{
+  "code": "BANK2102",
+  "protocol": "UDP807",
+  "task": "Nhận các cặp đoạn:vị_trí cách nhau bằng dấu phẩy. Ghép liền các đoạn theo vị trí số tăng từ 1.",
+  "tests": [
+    {
+      "input": "veM3xgA1g:4,IPFfgEanY:5,aWXISzDwe:2,PHupvPc:3,PR3gH8ahN:6,UEEKHLIt:7,M6dpWTE:1",
+      "expected": "M6dpWTEaWXISzDwePHupvPcveM3xgA1gIPFfgEanYPR3gH8ahNUEEKHLIt"
+    },
+    {
+      "input": "PTIT:1",
+      "expected": "PTIT"
+    },
+    {
+      "input": "Lab:2,Net:1",
+      "expected": "NetLab"
+    },
+    {
+      "input": "abc:1,xyz:2",
+      "expected": "abcxyz"
+    },
+    {
+      "input": "Aa:3,Aa:1,aA:2",
+      "expected": "AaaAAa"
+    },
+    {
+      "input": "0:4,1:3,2:2,3:1",
+      "expected": "3210"
+    },
+    {
+      "input": "DJ7:2,sF:1,OBfg:3",
+      "expected": "sFDJ7OBfg"
+    },
+    {
+      "input": "z1u:2,O7nqC:4,by:1,Ci3D:3",
+      "expected": "byz1uCi3DO7nqC"
+    },
+    {
+      "input": "FJ:1,AYek:3,XHjL8:4,XMV:2,41YIQJ:5",
+      "expected": "FJXMVAYekXHjL841YIQJ"
+    },
+    {
+      "input": "pyfsRy2:6,iE:1,Bp3zrN:5,g7pl:3,mDL4J:4,5rd:2",
+      "expected": "iE5rdg7plmDL4JBp3zrNpyfsRy2"
+    },
+    {
+      "input": "a:7,IH:1,fBvmX:4,cCRq57:5,f3Z:2,evnRyOR:6,1acK:3",
+      "expected": "IHf3Z1acKfBvmXcCRq57evnRyORa"
+    },
+    {
+      "input": "7pMLThg:6,fcZsV:4,eX:8,L:7,VAhmvb:5,tL0n:3,PG2:2,Yj:1",
+      "expected": "YjPG2tL0nfcZsVVAhmvb7pMLThgLeX"
+    },
+    {
+      "input": "zO:8,BRS:9,RI:1,plK:2,sTufx:4,V5v6CJ:5,CBEiybt:6,T:7,1UiF:3",
+      "expected": "RIplK1UiFsTufxV5v6CJCBEiybtTzOBRS"
+    },
+    {
+      "input": "MtG:2,71w5:3,sW:1,QOzBiqn:6,es:8,kdOJS:4,gg6:9,Gz6Z:10,duQGKt:5,S:7",
+      "expected": "sWMtG71w5kdOJSduQGKtQOzBiqnSesgg6Gz6Z"
+    },
+    {
+      "input": "Kx:8,5OA:2,ad5Gs:4,PVC:9,oSB9q:11,E:7,rVLscb3:6,0Nvl:10,ycLeOA:5,AF:1,O7G6:3",
+      "expected": "AF5OAO7G6ad5GsycLeOArVLscb3EKxPVC0NvloSB9q"
+    },
+    {
+      "input": "rD1o:10,25Q:2,EKBNV:4,hGx8:3,6d:8,rpW:9,4:7,k2vLLW:12,W1:1,MEYUQJW:6,C4pnNn:5,r2UxD:11",
+      "expected": "W125QhGx8EKBNVC4pnNnMEYUQJW46drpWrD1or2UxDk2vLLW"
+    },
+    {
+      "input": "1U:1,NgxnmFx:13,GSf3f:11,7iP:9,j08L:3,l1sHyy:12,bPXbb:4,q:7,yB:8,udtSs7L:6,j9a:2,Wf1gvg:5,Shmg:10",
+      "expected": "1Uj9aj08LbPXbbWf1gvgudtSs7LqyB7iPShmgGSf3fl1sHyyNgxnmFx"
+    },
+    {
+      "input": "O:7,Kc:8,ZpvLQ:4,MR0:2,jf:1,ESJzdfF:6,7CB3:10,oTDohh:12,bl0iZ:11,x5qKuqv:13,14HH:3,HI1qCK:5,JM8:9,v:14",
+      "expected": "jfMR014HHZpvLQHI1qCKESJzdfFOKcJM87CB3bl0iZoTDohhx5qKuqvv"
+    },
+    {
+      "input": "5C4aQm:12,VwahW:11,uiM8:10,DqBFk6:5,k:7,l:14,vPQ:9,muqT:3,HraWRqR:13,CBlrU:4,xxhKrHS:6,IW:15,E31:2,Ic:8,Eu:1",
+      "expected": "EuE31muqTCBlrUDqBFk6xxhKrHSkIcvPQuiM8VwahW5C4aQmHraWRqRlIW"
+    },
+    {
+      "input": "nvQ:9,kTsM5:4,hIza6U:5,hMuEgs:12,o7T5:3,FBXtoVF:13,1fo:2,hni:16,HU:15,8:7,U:14,xqQb:10,0D:1,3CbfW:11,DTFNS2x:6,Dq:8",
+      "expected": "0D1foo7T5kTsM5hIza6UDTFNS2x8DqnvQxqQb3CbfWhMuEgsFBXtoVFUHUhni"
+    }
+  ]
+}

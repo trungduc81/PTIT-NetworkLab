@@ -1,0 +1,890 @@
+{
+  "code": "BANK4305",
+  "protocol": "ObjectService",
+  "task": "requestListOrder → submitListOrder. Giữ đơn hàng của khách có tổng amount cao nhất, tính mọi trạng thái. Hòa thì chọn khách xuất hiện trước. Giữ thứ tự gốc.",
+  "tests": [
+    {
+      "input": [
+        {
+          "customerId": "C0-0",
+          "amount": 98.25,
+          "status": "completed"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C0-0",
+          "amount": 98.25,
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C1-0",
+          "amount": 298.5,
+          "status": "pending"
+        },
+        {
+          "customerId": "C1-1",
+          "amount": 103.0,
+          "status": "canceled"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C1-0",
+          "amount": 298.5,
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C2-0",
+          "amount": 500,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C2-1",
+          "amount": 500,
+          "status": "completed"
+        },
+        {
+          "customerId": "C2-2",
+          "amount": 17.75,
+          "status": "pending"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C2-0",
+          "amount": 500,
+          "status": "canceled"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C3-0",
+          "amount": 284.25,
+          "status": "completed"
+        },
+        {
+          "customerId": "C3-1",
+          "amount": 113.25,
+          "status": "pending"
+        },
+        {
+          "customerId": "C3-2",
+          "amount": 35.75,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C3-0",
+          "amount": 53.0,
+          "status": "completed"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C3-0",
+          "amount": 284.25,
+          "status": "completed"
+        },
+        {
+          "customerId": "C3-0",
+          "amount": 53.0,
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C4-0",
+          "amount": 1.0,
+          "status": "pending"
+        },
+        {
+          "customerId": "C4-1",
+          "amount": 79.5,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C4-2",
+          "amount": 267.5,
+          "status": "completed"
+        },
+        {
+          "customerId": "C4-0",
+          "amount": 187.0,
+          "status": "pending"
+        },
+        {
+          "customerId": "C4-1",
+          "amount": 189.5,
+          "status": "canceled"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C4-1",
+          "amount": 79.5,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C4-1",
+          "amount": 189.5,
+          "status": "canceled"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C5-0",
+          "amount": 13.0,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C5-1",
+          "amount": 46.0,
+          "status": "completed"
+        },
+        {
+          "customerId": "C5-2",
+          "amount": 207.0,
+          "status": "pending"
+        },
+        {
+          "customerId": "C5-0",
+          "amount": 268.0,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C5-1",
+          "amount": 240.75,
+          "status": "completed"
+        },
+        {
+          "customerId": "C5-2",
+          "amount": 54.75,
+          "status": "pending"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C5-1",
+          "amount": 46.0,
+          "status": "completed"
+        },
+        {
+          "customerId": "C5-1",
+          "amount": 240.75,
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C6-0",
+          "amount": 222.75,
+          "status": "completed"
+        },
+        {
+          "customerId": "C6-1",
+          "amount": 39.5,
+          "status": "pending"
+        },
+        {
+          "customerId": "C6-2",
+          "amount": 252.75,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C6-0",
+          "amount": 175.75,
+          "status": "completed"
+        },
+        {
+          "customerId": "C6-1",
+          "amount": 235.75,
+          "status": "pending"
+        },
+        {
+          "customerId": "C6-2",
+          "amount": 187.5,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C6-0",
+          "amount": 52.75,
+          "status": "completed"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C6-0",
+          "amount": 222.75,
+          "status": "completed"
+        },
+        {
+          "customerId": "C6-0",
+          "amount": 175.75,
+          "status": "completed"
+        },
+        {
+          "customerId": "C6-0",
+          "amount": 52.75,
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C7-0",
+          "amount": 28.75,
+          "status": "pending"
+        },
+        {
+          "customerId": "C7-1",
+          "amount": 112.25,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C7-2",
+          "amount": 48.5,
+          "status": "completed"
+        },
+        {
+          "customerId": "C7-0",
+          "amount": 91.5,
+          "status": "pending"
+        },
+        {
+          "customerId": "C7-1",
+          "amount": 280.5,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C7-2",
+          "amount": 220.25,
+          "status": "completed"
+        },
+        {
+          "customerId": "C7-0",
+          "amount": 269.5,
+          "status": "pending"
+        },
+        {
+          "customerId": "C7-1",
+          "amount": 230.75,
+          "status": "canceled"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C7-1",
+          "amount": 112.25,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C7-1",
+          "amount": 280.5,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C7-1",
+          "amount": 230.75,
+          "status": "canceled"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C8-0",
+          "amount": 18.75,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C8-1",
+          "amount": 62.0,
+          "status": "completed"
+        },
+        {
+          "customerId": "C8-2",
+          "amount": 107.5,
+          "status": "pending"
+        },
+        {
+          "customerId": "C8-0",
+          "amount": 4.75,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C8-1",
+          "amount": 140.0,
+          "status": "completed"
+        },
+        {
+          "customerId": "C8-2",
+          "amount": 91.25,
+          "status": "pending"
+        },
+        {
+          "customerId": "C8-0",
+          "amount": 55.5,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C8-1",
+          "amount": 4.0,
+          "status": "completed"
+        },
+        {
+          "customerId": "C8-2",
+          "amount": 52.75,
+          "status": "pending"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C8-2",
+          "amount": 107.5,
+          "status": "pending"
+        },
+        {
+          "customerId": "C8-2",
+          "amount": 91.25,
+          "status": "pending"
+        },
+        {
+          "customerId": "C8-2",
+          "amount": 52.75,
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C9-0",
+          "amount": 59.75,
+          "status": "completed"
+        },
+        {
+          "customerId": "C9-1",
+          "amount": 270.75,
+          "status": "pending"
+        },
+        {
+          "customerId": "C9-2",
+          "amount": 208.0,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C9-0",
+          "amount": 128.75,
+          "status": "completed"
+        },
+        {
+          "customerId": "C9-1",
+          "amount": 85.25,
+          "status": "pending"
+        },
+        {
+          "customerId": "C9-2",
+          "amount": 164.75,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C9-0",
+          "amount": 45.75,
+          "status": "completed"
+        },
+        {
+          "customerId": "C9-1",
+          "amount": 196.5,
+          "status": "pending"
+        },
+        {
+          "customerId": "C9-2",
+          "amount": 85.25,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C9-0",
+          "amount": 247.25,
+          "status": "completed"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C9-1",
+          "amount": 270.75,
+          "status": "pending"
+        },
+        {
+          "customerId": "C9-1",
+          "amount": 85.25,
+          "status": "pending"
+        },
+        {
+          "customerId": "C9-1",
+          "amount": 196.5,
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C10-0",
+          "amount": 24.5,
+          "status": "pending"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C10-0",
+          "amount": 24.5,
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C11-0",
+          "amount": 269.75,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C11-1",
+          "amount": 202.25,
+          "status": "completed"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C11-0",
+          "amount": 269.75,
+          "status": "canceled"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C12-1",
+          "amount": 256.25,
+          "status": "pending"
+        },
+        {
+          "customerId": "C12-0",
+          "amount": 99.0,
+          "status": "completed"
+        },
+        {
+          "customerId": "C12-2",
+          "amount": 127.0,
+          "status": "canceled"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C12-1",
+          "amount": 256.25,
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C13-0",
+          "amount": 9.25,
+          "status": "pending"
+        },
+        {
+          "customerId": "C13-2",
+          "amount": 24.75,
+          "status": "completed"
+        },
+        {
+          "customerId": "C13-0",
+          "amount": 210.0,
+          "status": "pending"
+        },
+        {
+          "customerId": "C13-1",
+          "amount": 164.25,
+          "status": "canceled"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C13-0",
+          "amount": 9.25,
+          "status": "pending"
+        },
+        {
+          "customerId": "C13-0",
+          "amount": 210.0,
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C14-0",
+          "amount": 162.0,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C14-2",
+          "amount": 3.25,
+          "status": "pending"
+        },
+        {
+          "customerId": "C14-1",
+          "amount": 112.5,
+          "status": "completed"
+        },
+        {
+          "customerId": "C14-0",
+          "amount": 122.5,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C14-1",
+          "amount": 58.75,
+          "status": "completed"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C14-0",
+          "amount": 162.0,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C14-0",
+          "amount": 122.5,
+          "status": "canceled"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C15-0",
+          "amount": 35.25,
+          "status": "completed"
+        },
+        {
+          "customerId": "C15-2",
+          "amount": 224.75,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C15-0",
+          "amount": 282.75,
+          "status": "completed"
+        },
+        {
+          "customerId": "C15-2",
+          "amount": 196.5,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C15-1",
+          "amount": 216.75,
+          "status": "pending"
+        },
+        {
+          "customerId": "C15-1",
+          "amount": 19.0,
+          "status": "pending"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C15-2",
+          "amount": 224.75,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C15-2",
+          "amount": 196.5,
+          "status": "canceled"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C16-1",
+          "amount": 163.75,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C16-0",
+          "amount": 293.25,
+          "status": "pending"
+        },
+        {
+          "customerId": "C16-0",
+          "amount": 225.25,
+          "status": "pending"
+        },
+        {
+          "customerId": "C16-0",
+          "amount": 157.75,
+          "status": "pending"
+        },
+        {
+          "customerId": "C16-2",
+          "amount": 171.5,
+          "status": "completed"
+        },
+        {
+          "customerId": "C16-1",
+          "amount": 217.5,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C16-2",
+          "amount": 83.5,
+          "status": "completed"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C16-0",
+          "amount": 293.25,
+          "status": "pending"
+        },
+        {
+          "customerId": "C16-0",
+          "amount": 225.25,
+          "status": "pending"
+        },
+        {
+          "customerId": "C16-0",
+          "amount": 157.75,
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C17-1",
+          "amount": 51.75,
+          "status": "completed"
+        },
+        {
+          "customerId": "C17-0",
+          "amount": 56.25,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C17-0",
+          "amount": 257.0,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C17-2",
+          "amount": 263.5,
+          "status": "pending"
+        },
+        {
+          "customerId": "C17-2",
+          "amount": 76.0,
+          "status": "pending"
+        },
+        {
+          "customerId": "C17-0",
+          "amount": 75.0,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C17-1",
+          "amount": 267.75,
+          "status": "completed"
+        },
+        {
+          "customerId": "C17-1",
+          "amount": 79.75,
+          "status": "completed"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C17-1",
+          "amount": 51.75,
+          "status": "completed"
+        },
+        {
+          "customerId": "C17-1",
+          "amount": 267.75,
+          "status": "completed"
+        },
+        {
+          "customerId": "C17-1",
+          "amount": 79.75,
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C18-0",
+          "amount": 145.0,
+          "status": "completed"
+        },
+        {
+          "customerId": "C18-0",
+          "amount": 209.25,
+          "status": "completed"
+        },
+        {
+          "customerId": "C18-2",
+          "amount": 211.0,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C18-1",
+          "amount": 5.25,
+          "status": "pending"
+        },
+        {
+          "customerId": "C18-2",
+          "amount": 102.0,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C18-2",
+          "amount": 69.75,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C18-0",
+          "amount": 62.25,
+          "status": "completed"
+        },
+        {
+          "customerId": "C18-1",
+          "amount": 260.5,
+          "status": "pending"
+        },
+        {
+          "customerId": "C18-1",
+          "amount": 2.0,
+          "status": "pending"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C18-0",
+          "amount": 145.0,
+          "status": "completed"
+        },
+        {
+          "customerId": "C18-0",
+          "amount": 209.25,
+          "status": "completed"
+        },
+        {
+          "customerId": "C18-0",
+          "amount": 62.25,
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "customerId": "C19-1",
+          "amount": 6.25,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C19-0",
+          "amount": 26.25,
+          "status": "pending"
+        },
+        {
+          "customerId": "C19-0",
+          "amount": 268.0,
+          "status": "pending"
+        },
+        {
+          "customerId": "C19-0",
+          "amount": 6.0,
+          "status": "pending"
+        },
+        {
+          "customerId": "C19-1",
+          "amount": 295.0,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C19-1",
+          "amount": 207.75,
+          "status": "canceled"
+        },
+        {
+          "customerId": "C19-0",
+          "amount": 37.75,
+          "status": "pending"
+        },
+        {
+          "customerId": "C19-2",
+          "amount": 183.5,
+          "status": "completed"
+        },
+        {
+          "customerId": "C19-2",
+          "amount": 210.75,
+          "status": "completed"
+        },
+        {
+          "customerId": "C19-2",
+          "amount": 119.75,
+          "status": "completed"
+        }
+      ],
+      "expected": [
+        {
+          "customerId": "C19-2",
+          "amount": 183.5,
+          "status": "completed"
+        },
+        {
+          "customerId": "C19-2",
+          "amount": 210.75,
+          "status": "completed"
+        },
+        {
+          "customerId": "C19-2",
+          "amount": 119.75,
+          "status": "completed"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "methods": "requestListOrder submitListOrder"
+  }
+}

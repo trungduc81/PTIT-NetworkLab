@@ -1,0 +1,87 @@
+{
+  "code": "BANK2204",
+  "protocol": "UDP808",
+  "task": "Nhận chuỗi các từ cách nhau bằng một khoảng trắng. Gửi chuỗi đã viết hoa chữ đầu từng từ và viết thường phần còn lại.",
+  "tests": [
+    {
+      "input": "nGUYEN vAN nAM",
+      "expected": "Nguyen Van Nam"
+    },
+    {
+      "input": "a",
+      "expected": "A"
+    },
+    {
+      "input": "HELLO",
+      "expected": "Hello"
+    },
+    {
+      "input": "A B C",
+      "expected": "A B C"
+    },
+    {
+      "input": "du lieu",
+      "expected": "Du Lieu"
+    },
+    {
+      "input": "java Socket",
+      "expected": "Java Socket"
+    },
+    {
+      "input": "tCp uDp",
+      "expected": "Tcp Udp"
+    },
+    {
+      "input": "tHIS is A TeST",
+      "expected": "This Is A Test"
+    },
+    {
+      "input": "hA NOi",
+      "expected": "Ha Noi"
+    },
+    {
+      "input": "abc def ghi",
+      "expected": "Abc Def Ghi"
+    },
+    {
+      "input": "an an AN",
+      "expected": "An An An"
+    },
+    {
+      "input": "Server Client",
+      "expected": "Server Client"
+    },
+    {
+      "input": "x Y z",
+      "expected": "X Y Z"
+    },
+    {
+      "input": "bIeN dOi cHuOi",
+      "expected": "Bien Doi Chuoi"
+    },
+    {
+      "input": "lAp TrINh mAng",
+      "expected": "Lap Trinh Mang"
+    },
+    {
+      "input": "foo BAR",
+      "expected": "Foo Bar"
+    },
+    {
+      "input": "chuAn Hoa van Ban",
+      "expected": "Chuan Hoa Van Ban"
+    },
+    {
+      "input": "MỘT HAI BA",
+      "expected": "Một Hai Ba"
+    },
+    {
+      "input": "hÀ nỘi",
+      "expected": "Hà Nội"
+    },
+    {
+      "input": "đẶng tHỊ hỒng",
+      "expected": "Đặng Thị Hồng"
+    }
+  ]
+}

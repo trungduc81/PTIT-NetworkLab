@@ -1,0 +1,290 @@
+{
+  "code": "BANK4207",
+  "protocol": "CharacterService",
+  "task": "requestStringArray → submitCharacterStringArray. Sắp xếp theo độ dài tăng dần, giữ thứ tự khi bằng nhau.",
+  "tests": [
+    {
+      "input": [
+        "apple",
+        "banana",
+        "fig",
+        "pineapple"
+      ],
+      "expected": [
+        "fig",
+        "apple",
+        "banana",
+        "pineapple"
+      ]
+    },
+    {
+      "input": [
+        "a"
+      ],
+      "expected": [
+        "a"
+      ]
+    },
+    {
+      "input": [
+        "apple",
+        "apple"
+      ],
+      "expected": [
+        "apple",
+        "apple"
+      ]
+    },
+    {
+      "input": [
+        "z",
+        "b",
+        "a"
+      ],
+      "expected": [
+        "z",
+        "b",
+        "a"
+      ]
+    },
+    {
+      "input": [
+        "hi",
+        "by",
+        "me",
+        "us"
+      ],
+      "expected": [
+        "hi",
+        "by",
+        "me",
+        "us"
+      ]
+    },
+    {
+      "input": [
+        "java",
+        "SOAP",
+        "RMI",
+        "tcp",
+        "UDP"
+      ],
+      "expected": [
+        "RMI",
+        "tcp",
+        "UDP",
+        "java",
+        "SOAP"
+      ]
+    },
+    {
+      "input": [
+        "sky",
+        "dry",
+        "why",
+        "myth"
+      ],
+      "expected": [
+        "sky",
+        "dry",
+        "why",
+        "myth"
+      ]
+    },
+    {
+      "input": [
+        "bee",
+        "tree",
+        "free",
+        "bee"
+      ],
+      "expected": [
+        "bee",
+        "bee",
+        "tree",
+        "free"
+      ]
+    },
+    {
+      "input": [
+        "e",
+        "aa",
+        "iii",
+        "oooo",
+        "uuuuu"
+      ],
+      "expected": [
+        "e",
+        "aa",
+        "iii",
+        "oooo",
+        "uuuuu"
+      ]
+    },
+    {
+      "input": [
+        "eee",
+        "ii",
+        "a",
+        "b"
+      ],
+      "expected": [
+        "a",
+        "b",
+        "ii",
+        "eee"
+      ]
+    },
+    {
+      "input": [
+        "longest",
+        "tallest",
+        "b",
+        "a"
+      ],
+      "expected": [
+        "b",
+        "a",
+        "longest",
+        "tallest"
+      ]
+    },
+    {
+      "input": [
+        "pie",
+        "i",
+        "pie"
+      ],
+      "expected": [
+        "i",
+        "pie",
+        "pie"
+      ]
+    },
+    {
+      "input": [
+        "abc",
+        "bca",
+        "cab",
+        "bbb"
+      ],
+      "expected": [
+        "abc",
+        "bca",
+        "cab",
+        "bbb"
+      ]
+    },
+    {
+      "input": [
+        "book",
+        "array",
+        "bit",
+        "byte",
+        "stream"
+      ],
+      "expected": [
+        "bit",
+        "book",
+        "byte",
+        "array",
+        "stream"
+      ]
+    },
+    {
+      "input": [
+        "Alpha",
+        "Echo",
+        "ALPHA",
+        "echo"
+      ],
+      "expected": [
+        "Echo",
+        "echo",
+        "Alpha",
+        "ALPHA"
+      ]
+    },
+    {
+      "input": [
+        "green",
+        "red",
+        "blue",
+        "yellow",
+        "cyan"
+      ],
+      "expected": [
+        "red",
+        "blue",
+        "cyan",
+        "green",
+        "yellow"
+      ]
+    },
+    {
+      "input": [
+        "b",
+        "b",
+        "z",
+        "a",
+        "z"
+      ],
+      "expected": [
+        "b",
+        "b",
+        "z",
+        "a",
+        "z"
+      ]
+    },
+    {
+      "input": [
+        "apple",
+        "a",
+        "pineapple",
+        "a"
+      ],
+      "expected": [
+        "a",
+        "a",
+        "apple",
+        "pineapple"
+      ]
+    },
+    {
+      "input": [
+        "AEIOU",
+        "aeiou",
+        "Y",
+        "I",
+        "u"
+      ],
+      "expected": [
+        "Y",
+        "I",
+        "u",
+        "AEIOU",
+        "aeiou"
+      ]
+    },
+    {
+      "input": [
+        "queue",
+        "education",
+        "sky",
+        "sky",
+        "code"
+      ],
+      "expected": [
+        "sky",
+        "sky",
+        "code",
+        "queue",
+        "education"
+      ]
+    }
+  ],
+  "meta": {
+    "methods": "requestStringArray submitCharacterStringArray"
+  }
+}

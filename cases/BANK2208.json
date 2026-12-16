@@ -1,0 +1,87 @@
+{
+  "code": "BANK2208",
+  "protocol": "UDP808",
+  "task": "Lọc các từ chỉ gồm nguyên âm a,e,i,o,u, bỏ qua hoa thường khi xét. Gửi CSV giữ nguyên chữ và thứ tự. Theo mô tả, ‘This is an example’ cho kết quả rỗng, khác ví dụ trong đề.",
+  "tests": [
+    {
+      "input": "a cat oo",
+      "expected": "a,oo"
+    },
+    {
+      "input": "This is an example",
+      "expected": ""
+    },
+    {
+      "input": "ae io u",
+      "expected": "ae,io,u"
+    },
+    {
+      "input": "i am here",
+      "expected": "i"
+    },
+    {
+      "input": "x y z",
+      "expected": ""
+    },
+    {
+      "input": "ao eo oi",
+      "expected": "ao,eo,oi"
+    },
+    {
+      "input": "O U A",
+      "expected": "O,U,A"
+    },
+    {
+      "input": "data io",
+      "expected": "io"
+    },
+    {
+      "input": "one two three",
+      "expected": ""
+    },
+    {
+      "input": "ee e ee",
+      "expected": "ee,e,ee"
+    },
+    {
+      "input": "y ay ey",
+      "expected": ""
+    },
+    {
+      "input": "u u u",
+      "expected": "u,u,u"
+    },
+    {
+      "input": "apple orange aeiou",
+      "expected": "aeiou"
+    },
+    {
+      "input": "aEiOu AeI Ou",
+      "expected": "aEiOu,AeI,Ou"
+    },
+    {
+      "input": "a b e c i d o f u",
+      "expected": "a,e,i,o,u"
+    },
+    {
+      "input": "ai ao tu",
+      "expected": "ai,ao"
+    },
+    {
+      "input": "ea eae aea",
+      "expected": "ea,eae,aea"
+    },
+    {
+      "input": "aaa xyz ooo",
+      "expected": "aaa,ooo"
+    },
+    {
+      "input": "UI Io UK",
+      "expected": "UI,Io"
+    },
+    {
+      "input": "aeiou uaioe uoeia",
+      "expected": "aeiou,uaioe,uoeia"
+    }
+  ]
+}

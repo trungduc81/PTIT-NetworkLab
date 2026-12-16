@@ -1,0 +1,270 @@
+{
+  "code": "BANK3407",
+  "protocol": "RMIObjectService",
+  "task": "RMI.Ticket. Ghép ticketCode từ ký tự đầu và cuối eventName viết hoa, MMdd và hai chữ số lớn nhất rồi nhỏ nhất vắng mặt trong toàn bộ saleDate dạng dd/MM/yyyy.",
+  "tests": [
+    {
+      "input": {
+        "id": "1",
+        "eventName": "Arts Fair",
+        "saleDate": "29/02/2024"
+      },
+      "expected": {
+        "id": "1",
+        "eventName": "Arts Fair",
+        "saleDate": "29/02/2024",
+        "ticketCode": "AR022981"
+      }
+    },
+    {
+      "input": {
+        "id": "2",
+        "eventName": "Winter Games",
+        "saleDate": "01/01/2024"
+      },
+      "expected": {
+        "id": "2",
+        "eventName": "Winter Games",
+        "saleDate": "01/01/2024",
+        "ticketCode": "WS010193"
+      }
+    },
+    {
+      "input": {
+        "id": "3",
+        "eventName": "Tech Talk",
+        "saleDate": "31/12/2024"
+      },
+      "expected": {
+        "id": "3",
+        "eventName": "Tech Talk",
+        "saleDate": "31/12/2024",
+        "ticketCode": "TK123195"
+      }
+    },
+    {
+      "input": {
+        "id": "4",
+        "eventName": "Open Day",
+        "saleDate": "08/06/2025"
+      },
+      "expected": {
+        "id": "4",
+        "eventName": "Open Day",
+        "saleDate": "08/06/2025",
+        "ticketCode": "OY060891"
+      }
+    },
+    {
+      "input": {
+        "id": "5",
+        "eventName": "Annual Forum",
+        "saleDate": "19/09/2029"
+      },
+      "expected": {
+        "id": "5",
+        "eventName": "Annual Forum",
+        "saleDate": "19/09/2029",
+        "ticketCode": "AM091983"
+      }
+    },
+    {
+      "input": {
+        "id": "6",
+        "eventName": "morning walk",
+        "saleDate": "30/03/2026"
+      },
+      "expected": {
+        "id": "6",
+        "eventName": "morning walk",
+        "saleDate": "30/03/2026",
+        "ticketCode": "MK033091"
+      }
+    },
+    {
+      "input": {
+        "id": "7",
+        "eventName": "Spring Gala",
+        "saleDate": "11/04/2025"
+      },
+      "expected": {
+        "id": "7",
+        "eventName": "Spring Gala",
+        "saleDate": "11/04/2025",
+        "ticketCode": "SA041193"
+      }
+    },
+    {
+      "input": {
+        "id": "8",
+        "eventName": "Summer Fest",
+        "saleDate": "23/07/2028"
+      },
+      "expected": {
+        "id": "8",
+        "eventName": "Summer Fest",
+        "saleDate": "23/07/2028",
+        "ticketCode": "ST072391"
+      }
+    },
+    {
+      "input": {
+        "id": "9",
+        "eventName": "Coding Camp",
+        "saleDate": "31/01/2030"
+      },
+      "expected": {
+        "id": "9",
+        "eventName": "Coding Camp",
+        "saleDate": "31/01/2030",
+        "ticketCode": "CP013194"
+      }
+    },
+    {
+      "input": {
+        "id": "10",
+        "eventName": "Movie Night",
+        "saleDate": "21/05/2025"
+      },
+      "expected": {
+        "id": "10",
+        "eventName": "Movie Night",
+        "saleDate": "21/05/2025",
+        "ticketCode": "MT052193"
+      }
+    },
+    {
+      "input": {
+        "id": "11",
+        "eventName": "Food Festival",
+        "saleDate": "09/08/2027"
+      },
+      "expected": {
+        "id": "11",
+        "eventName": "Food Festival",
+        "saleDate": "09/08/2027",
+        "ticketCode": "FL080961"
+      }
+    },
+    {
+      "input": {
+        "id": "12",
+        "eventName": "Data Conference",
+        "saleDate": "11/10/2026"
+      },
+      "expected": {
+        "id": "12",
+        "eventName": "Data Conference",
+        "saleDate": "11/10/2026",
+        "ticketCode": "DE101193"
+      }
+    },
+    {
+      "input": {
+        "id": "13",
+        "eventName": "Science Week",
+        "saleDate": "11/11/2025"
+      },
+      "expected": {
+        "id": "13",
+        "eventName": "Science Week",
+        "saleDate": "11/11/2025",
+        "ticketCode": "SK111193"
+      }
+    },
+    {
+      "input": {
+        "id": "14",
+        "eventName": "Green Marathon",
+        "saleDate": "09/04/2024"
+      },
+      "expected": {
+        "id": "14",
+        "eventName": "Green Marathon",
+        "saleDate": "09/04/2024",
+        "ticketCode": "GN040981"
+      }
+    },
+    {
+      "input": {
+        "id": "15",
+        "eventName": "Career Day",
+        "saleDate": "25/12/2026"
+      },
+      "expected": {
+        "id": "15",
+        "eventName": "Career Day",
+        "saleDate": "25/12/2026",
+        "ticketCode": "CY122593"
+      }
+    },
+    {
+      "input": {
+        "id": "16",
+        "eventName": "Book Sale",
+        "saleDate": "07/07/2027"
+      },
+      "expected": {
+        "id": "16",
+        "eventName": "Book Sale",
+        "saleDate": "07/07/2027",
+        "ticketCode": "BE070791"
+      }
+    },
+    {
+      "input": {
+        "id": "17",
+        "eventName": "Sports Day",
+        "saleDate": "19/01/2026"
+      },
+      "expected": {
+        "id": "17",
+        "eventName": "Sports Day",
+        "saleDate": "19/01/2026",
+        "ticketCode": "SY011983"
+      }
+    },
+    {
+      "input": {
+        "id": "18",
+        "eventName": "Dance Show",
+        "saleDate": "18/08/2028"
+      },
+      "expected": {
+        "id": "18",
+        "eventName": "Dance Show",
+        "saleDate": "18/08/2028",
+        "ticketCode": "DW081893"
+      }
+    },
+    {
+      "input": {
+        "id": "19",
+        "eventName": "Robot Expo",
+        "saleDate": "13/12/2025"
+      },
+      "expected": {
+        "id": "19",
+        "eventName": "Robot Expo",
+        "saleDate": "13/12/2025",
+        "ticketCode": "RO121394"
+      }
+    },
+    {
+      "input": {
+        "id": "20",
+        "eventName": "piano recital",
+        "saleDate": "24/04/2024"
+      },
+      "expected": {
+        "id": "20",
+        "eventName": "piano recital",
+        "saleDate": "24/04/2024",
+        "ticketCode": "PL042491"
+      }
+    }
+  ],
+  "meta": {
+    "inputType": "RMI.Ticket"
+  }
+}

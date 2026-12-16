@@ -1,0 +1,150 @@
+{
+  "code": "BANK1306",
+  "protocol": "TCP808",
+  "task": "Nhận hai dòng. Xóa khỏi dòng đầu mọi ký tự có trong dòng sau, phân biệt hoa thường. Gửi một dòng giữ nguyên thứ tự còn lại.",
+  "tests": [
+    {
+      "input": [
+        "banana",
+        "an"
+      ],
+      "expected": "b"
+    },
+    {
+      "input": [
+        "ABab",
+        "aB"
+      ],
+      "expected": "Ab"
+    },
+    {
+      "input": [
+        "aaaa",
+        "a"
+      ],
+      "expected": ""
+    },
+    {
+      "input": [
+        "abc",
+        "xyz"
+      ],
+      "expected": "abc"
+    },
+    {
+      "input": [
+        "xy xy",
+        " "
+      ],
+      "expected": "xyxy"
+    },
+    {
+      "input": [
+        "hello!",
+        "!lo"
+      ],
+      "expected": "he"
+    },
+    {
+      "input": [
+        "abcABC",
+        "abc"
+      ],
+      "expected": "ABC"
+    },
+    {
+      "input": [
+        "0012233",
+        "023"
+      ],
+      "expected": "1"
+    },
+    {
+      "input": [
+        "5678",
+        "55888"
+      ],
+      "expected": "67"
+    },
+    {
+      "input": [
+        "aaaBBBccc",
+        "B"
+      ],
+      "expected": "aaaccc"
+    },
+    {
+      "input": [
+        "a-b-c",
+        "-"
+      ],
+      "expected": "abc"
+    },
+    {
+      "input": [
+        "PTIT",
+        "TP"
+      ],
+      "expected": "I"
+    },
+    {
+      "input": [
+        "red green",
+        "red"
+      ],
+      "expected": " gn"
+    },
+    {
+      "input": [
+        "abcabc",
+        "b"
+      ],
+      "expected": "acac"
+    },
+    {
+      "input": [
+        "Index 0",
+        "0e "
+      ],
+      "expected": "Indx"
+    },
+    {
+      "input": [
+        "q+q=2",
+        "q+"
+      ],
+      "expected": "=2"
+    },
+    {
+      "input": [
+        "123",
+        "321"
+      ],
+      "expected": ""
+    },
+    {
+      "input": [
+        "word",
+        "WORD"
+      ],
+      "expected": "word"
+    },
+    {
+      "input": [
+        "one TWO one",
+        "nWe"
+      ],
+      "expected": "o TO o"
+    },
+    {
+      "input": [
+        "A.B.C",
+        ".C"
+      ],
+      "expected": "AB"
+    }
+  ],
+  "meta": {
+    "inputLines": 2
+  }
+}

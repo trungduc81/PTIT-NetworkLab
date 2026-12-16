@@ -1,0 +1,91 @@
+{
+  "code": "BANK1207",
+  "protocol": "TCP807",
+  "task": "Nhận int không âm. Gửi UTF biểu diễn nhị phân.",
+  "tests": [
+    {
+      "input": 45,
+      "expected": "101101"
+    },
+    {
+      "input": 0,
+      "expected": "0"
+    },
+    {
+      "input": 1,
+      "expected": "1"
+    },
+    {
+      "input": 2,
+      "expected": "10"
+    },
+    {
+      "input": 7,
+      "expected": "111"
+    },
+    {
+      "input": 8,
+      "expected": "1000"
+    },
+    {
+      "input": 10,
+      "expected": "1010"
+    },
+    {
+      "input": 15,
+      "expected": "1111"
+    },
+    {
+      "input": 16,
+      "expected": "10000"
+    },
+    {
+      "input": 31,
+      "expected": "11111"
+    },
+    {
+      "input": 64,
+      "expected": "1000000"
+    },
+    {
+      "input": 127,
+      "expected": "1111111"
+    },
+    {
+      "input": 128,
+      "expected": "10000000"
+    },
+    {
+      "input": 256,
+      "expected": "100000000"
+    },
+    {
+      "input": 1023,
+      "expected": "1111111111"
+    },
+    {
+      "input": 4095,
+      "expected": "111111111111"
+    },
+    {
+      "input": 65535,
+      "expected": "1111111111111111"
+    },
+    {
+      "input": 65536,
+      "expected": "10000000000000000"
+    },
+    {
+      "input": 11259375,
+      "expected": "101010111100110111101111"
+    },
+    {
+      "input": 2147483647,
+      "expected": "1111111111111111111111111111111"
+    }
+  ],
+  "meta": {
+    "dataIn": "int",
+    "dataOut": "UTF"
+  }
+}

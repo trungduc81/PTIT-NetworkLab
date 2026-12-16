@@ -1,0 +1,310 @@
+{
+  "code": "BANK3405",
+  "protocol": "RMIObjectService",
+  "task": "RMI.Event. Ghép eventCode từ S nếu lượng khách dưới 500, M nếu 500–999, L nếu từ 1000, rồi chữ đầu mỗi từ của eventName viết hoa (theo ví dụ) và ddMM lấy từ ngày yyyy-MM-dd.",
+  "tests": [
+    {
+      "input": {
+        "id": "1",
+        "eventName": "Arts Fair",
+        "eventDate": "2024-02-29",
+        "expectedAttendance": 499
+      },
+      "expected": {
+        "id": "1",
+        "eventName": "Arts Fair",
+        "eventDate": "2024-02-29",
+        "expectedAttendance": 499,
+        "eventCode": "SAF2902"
+      }
+    },
+    {
+      "input": {
+        "id": "2",
+        "eventName": "Winter Games",
+        "eventDate": "2024-01-01",
+        "expectedAttendance": 500
+      },
+      "expected": {
+        "id": "2",
+        "eventName": "Winter Games",
+        "eventDate": "2024-01-01",
+        "expectedAttendance": 500,
+        "eventCode": "MWG0101"
+      }
+    },
+    {
+      "input": {
+        "id": "3",
+        "eventName": "Tech Talk",
+        "eventDate": "2024-12-31",
+        "expectedAttendance": 999
+      },
+      "expected": {
+        "id": "3",
+        "eventName": "Tech Talk",
+        "eventDate": "2024-12-31",
+        "expectedAttendance": 999,
+        "eventCode": "MTT3112"
+      }
+    },
+    {
+      "input": {
+        "id": "4",
+        "eventName": "Open Day",
+        "eventDate": "2025-06-08",
+        "expectedAttendance": 1000
+      },
+      "expected": {
+        "id": "4",
+        "eventName": "Open Day",
+        "eventDate": "2025-06-08",
+        "expectedAttendance": 1000,
+        "eventCode": "LOD0806"
+      }
+    },
+    {
+      "input": {
+        "id": "5",
+        "eventName": "Annual Forum",
+        "eventDate": "2029-09-19",
+        "expectedAttendance": 1001
+      },
+      "expected": {
+        "id": "5",
+        "eventName": "Annual Forum",
+        "eventDate": "2029-09-19",
+        "expectedAttendance": 1001,
+        "eventCode": "LAF1909"
+      }
+    },
+    {
+      "input": {
+        "id": "6",
+        "eventName": "morning walk",
+        "eventDate": "2026-03-30",
+        "expectedAttendance": 50
+      },
+      "expected": {
+        "id": "6",
+        "eventName": "morning walk",
+        "eventDate": "2026-03-30",
+        "expectedAttendance": 50,
+        "eventCode": "SMW3003"
+      }
+    },
+    {
+      "input": {
+        "id": "7",
+        "eventName": "Spring Gala",
+        "eventDate": "2025-04-11",
+        "expectedAttendance": 800
+      },
+      "expected": {
+        "id": "7",
+        "eventName": "Spring Gala",
+        "eventDate": "2025-04-11",
+        "expectedAttendance": 800,
+        "eventCode": "MSG1104"
+      }
+    },
+    {
+      "input": {
+        "id": "8",
+        "eventName": "Summer Fest",
+        "eventDate": "2028-07-23",
+        "expectedAttendance": 1200
+      },
+      "expected": {
+        "id": "8",
+        "eventName": "Summer Fest",
+        "eventDate": "2028-07-23",
+        "expectedAttendance": 1200,
+        "eventCode": "LSF2307"
+      }
+    },
+    {
+      "input": {
+        "id": "9",
+        "eventName": "Coding Camp",
+        "eventDate": "2030-01-31",
+        "expectedAttendance": 1
+      },
+      "expected": {
+        "id": "9",
+        "eventName": "Coding Camp",
+        "eventDate": "2030-01-31",
+        "expectedAttendance": 1,
+        "eventCode": "SCC3101"
+      }
+    },
+    {
+      "input": {
+        "id": "10",
+        "eventName": "Movie Night",
+        "eventDate": "2025-05-21",
+        "expectedAttendance": 10
+      },
+      "expected": {
+        "id": "10",
+        "eventName": "Movie Night",
+        "eventDate": "2025-05-21",
+        "expectedAttendance": 10,
+        "eventCode": "SMN2105"
+      }
+    },
+    {
+      "input": {
+        "id": "11",
+        "eventName": "Food Festival",
+        "eventDate": "2027-08-09",
+        "expectedAttendance": 580
+      },
+      "expected": {
+        "id": "11",
+        "eventName": "Food Festival",
+        "eventDate": "2027-08-09",
+        "expectedAttendance": 580,
+        "eventCode": "MFF0908"
+      }
+    },
+    {
+      "input": {
+        "id": "12",
+        "eventName": "Data Conference",
+        "eventDate": "2026-10-11",
+        "expectedAttendance": 700
+      },
+      "expected": {
+        "id": "12",
+        "eventName": "Data Conference",
+        "eventDate": "2026-10-11",
+        "expectedAttendance": 700,
+        "eventCode": "MDC1110"
+      }
+    },
+    {
+      "input": {
+        "id": "13",
+        "eventName": "Science Week",
+        "eventDate": "2025-11-11",
+        "expectedAttendance": 10000
+      },
+      "expected": {
+        "id": "13",
+        "eventName": "Science Week",
+        "eventDate": "2025-11-11",
+        "expectedAttendance": 10000,
+        "eventCode": "LSW1111"
+      }
+    },
+    {
+      "input": {
+        "id": "14",
+        "eventName": "Green Marathon",
+        "eventDate": "2024-04-09",
+        "expectedAttendance": 2000
+      },
+      "expected": {
+        "id": "14",
+        "eventName": "Green Marathon",
+        "eventDate": "2024-04-09",
+        "expectedAttendance": 2000,
+        "eventCode": "LGM0904"
+      }
+    },
+    {
+      "input": {
+        "id": "15",
+        "eventName": "Career Day",
+        "eventDate": "2026-12-25",
+        "expectedAttendance": 150
+      },
+      "expected": {
+        "id": "15",
+        "eventName": "Career Day",
+        "eventDate": "2026-12-25",
+        "expectedAttendance": 150,
+        "eventCode": "SCD2512"
+      }
+    },
+    {
+      "input": {
+        "id": "16",
+        "eventName": "Book Sale",
+        "eventDate": "2027-07-07",
+        "expectedAttendance": 501
+      },
+      "expected": {
+        "id": "16",
+        "eventName": "Book Sale",
+        "eventDate": "2027-07-07",
+        "expectedAttendance": 501,
+        "eventCode": "MBS0707"
+      }
+    },
+    {
+      "input": {
+        "id": "17",
+        "eventName": "Sports Day",
+        "eventDate": "2026-01-19",
+        "expectedAttendance": 900
+      },
+      "expected": {
+        "id": "17",
+        "eventName": "Sports Day",
+        "eventDate": "2026-01-19",
+        "expectedAttendance": 900,
+        "eventCode": "MSD1901"
+      }
+    },
+    {
+      "input": {
+        "id": "18",
+        "eventName": "Dance Show",
+        "eventDate": "2028-08-18",
+        "expectedAttendance": 350
+      },
+      "expected": {
+        "id": "18",
+        "eventName": "Dance Show",
+        "eventDate": "2028-08-18",
+        "expectedAttendance": 350,
+        "eventCode": "SDS1808"
+      }
+    },
+    {
+      "input": {
+        "id": "19",
+        "eventName": "Robot Expo",
+        "eventDate": "2025-12-13",
+        "expectedAttendance": 120
+      },
+      "expected": {
+        "id": "19",
+        "eventName": "Robot Expo",
+        "eventDate": "2025-12-13",
+        "expectedAttendance": 120,
+        "eventCode": "SRE1312"
+      }
+    },
+    {
+      "input": {
+        "id": "20",
+        "eventName": "piano recital",
+        "eventDate": "2024-04-24",
+        "expectedAttendance": 1250
+      },
+      "expected": {
+        "id": "20",
+        "eventName": "piano recital",
+        "eventDate": "2024-04-24",
+        "expectedAttendance": 1250,
+        "eventCode": "LPR2404"
+      }
+    }
+  ],
+  "meta": {
+    "inputType": "RMI.Event"
+  }
+}

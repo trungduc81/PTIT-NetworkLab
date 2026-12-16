@@ -8,7 +8,6 @@ import java.rmi.*;
 import java.rmi.registry.*;
 import java.rmi.server.*;
 import java.util.*;
-import java.util.concurrent.*;
 import java.util.zip.*;
 
 public class Lab {
@@ -17,8 +16,12 @@ public class Lab {
       new GsonBuilder().setDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX").disableHtmlEscaping().create();
   static String code, protocol, task;
   static int number;
+  static boolean sequential;
+  static JsonArray tests;
   static JsonElement input, expected;
-  static final Set<String> sessions = ConcurrentHashMap.newKeySet();
+  static JsonObject meta = new JsonObject();
+  static int port;
+  static final Set<String> sessions = new HashSet<>();
   static final Map<String, String> allowed =
       Map.ofEntries(
           Map.entry("Lbt3ekHk", "getData submitDataString"),
@@ -35,22 +38,24 @@ public class Lab {
           Map.entry("dFxfPTjT", "requestProductY submitProductY"));
 
   static void validate(String student, String question, String method) {
+    String methods = meta.has("methods") ? meta.get("methods").getAsString() : allowed.get(code);
     if (student == null
         || student.isBlank()
         || !code.equals(question)
-        || (allowed.containsKey(code)
-            && !Arrays.asList(allowed.get(code).split(" ")).contains(method))) {
+        || (methods != null && !Arrays.asList(methods.split(" ")).contains(method))) {
       report("Protocol Error", method + " / " + question);
       throw new IllegalArgumentException("Sai mã bài hoặc phương thức");
     }
   }
 
-  static void request(String student, String question, String method) {
+  static synchronized void request(String student, String question, String method) {
     validate(student, question, method);
+    // In sequential practice the student has one outstanding prompt at a time.
+    if (sequential) sessions.clear();
     sessions.add(student);
   }
 
-  static String submit(String student, String question, String method, Object value) {
+  static synchronized String submit(String student, String question, String method, Object value) {
     validate(student, question, method);
     if (!sessions.remove(student)) {
       report("Protocol Error", "Thiếu lượt lấy đề");
@@ -84,15 +89,52 @@ public class Lab {
     }
   }
 
-  static String grade(Object value) {
+  // Floating answers can be nested in arrays or serialized objects. All other fields
+  // (including the order of items in arrays) still have to match.
+  static boolean matches(JsonElement target, JsonElement actual, double epsilon) {
+    if (target.equals(actual)) return true;
+    if (epsilon <= 0) return false;
+    if (target.isJsonPrimitive() && actual.isJsonPrimitive()) {
+      return target.getAsJsonPrimitive().isNumber()
+          && actual.getAsJsonPrimitive().isNumber()
+          && Math.abs(target.getAsDouble() - actual.getAsDouble()) <= epsilon;
+    }
+    if (target.isJsonArray() && actual.isJsonArray()) {
+      var a = target.getAsJsonArray();
+      var b = actual.getAsJsonArray();
+      if (a.size() != b.size()) return false;
+      for (int i = 0; i < a.size(); i++) {
+        if (!matches(a.get(i), b.get(i), epsilon)) return false;
+      }
+      return true;
+    }
+    if (target.isJsonObject() && actual.isJsonObject()) {
+      var a = target.getAsJsonObject();
+      var b = actual.getAsJsonObject();
+      return a.keySet().equals(b.keySet())
+          && a.keySet().stream().allMatch(k -> matches(a.get(k), b.get(k), epsilon));
+    }
+    return false;
+  }
+
+  static synchronized String grade(Object value) {
     JsonElement actual = gson.toJsonTree(value);
     if (value instanceof ProductY p
         && Math.abs(p.getFinalPrice() - expected.getAsJsonObject().get("finalPrice").getAsDouble())
             < 1e-6) {
       actual.getAsJsonObject().add("finalPrice", expected.getAsJsonObject().get("finalPrice"));
     }
-    boolean ok = expected.equals(actual);
+    double epsilon = meta.has("epsilon") ? meta.get("epsilon").getAsDouble() : 0;
+    boolean ok = matches(expected, actual, epsilon);
     report(ok ? "Accepted" : "Wrong Answer", value);
+    if (sequential && ok) {
+      if (number == tests.size()) {
+        System.out.println("Đã vượt qua " + number + "/" + number + " ca. Bắt đầu lượt mới.");
+        select(1);
+      } else {
+        select(number + 1);
+      }
+    }
     return ok ? "AC" : "WA";
   }
 
@@ -101,26 +143,57 @@ public class Lab {
       throw new IOException("Cần studentCode;" + code);
   }
 
-  static Object objectValue() {
-    return switch (code) {
-      case "tvOzGEql" -> gson.fromJson(input, TCP.Laptop.class);
-      case "P7XKUXuh" -> gson.fromJson(input, TCP.Customer.class);
-      case "pIcOvU0k" -> gson.fromJson(input, UDP.Customer.class);
-      default -> gson.fromJson(input, UDP.Student.class);
+  static Class<?> objectType() {
+    if (!meta.has("objectType")) {
+      return switch (code) {
+        case "tvOzGEql" -> TCP.Laptop.class;
+        case "P7XKUXuh" -> TCP.Customer.class;
+        case "pIcOvU0k" -> UDP.Customer.class;
+        case "cMK9oPqs" -> UDP.Student.class;
+        default -> throw new IllegalArgumentException("Thiếu kiểu đối tượng");
+      };
+    }
+    return switch (meta.get("objectType").getAsString()) {
+      case "TCP.Student" -> TCP.Student.class;
+      case "TCP.Laptop" -> TCP.Laptop.class;
+      case "TCP.Product" -> TCP.Product.class;
+      case "TCP.Customer" -> TCP.Customer.class;
+      case "TCP.Address" -> TCP.Address.class;
+      case "TCP.EmployeePerformance" -> TCP.EmployeePerformance.class;
+      case "TCP.BankAccount" -> TCP.BankAccount.class;
+      case "UDP.Student" -> UDP.Student.class;
+      case "UDP.Employee" -> UDP.Employee.class;
+      case "UDP.Customer" -> UDP.Customer.class;
+      case "UDP.Product" -> UDP.Product.class;
+      case "UDP.Book" -> UDP.Book.class;
+      default -> throw new IllegalArgumentException("Sai kiểu đối tượng");
     };
+  }
+
+  static Object objectValue() {
+    return gson.fromJson(input, objectType());
   }
 
   static ObjectInputStream objects(InputStream stream) throws IOException {
     var in = new ObjectInputStream(stream);
+    Class<?> type = objectType();
+    String listClasses =
+        type == TCP.EmployeePerformance.class || type == TCP.BankAccount.class
+            ? "java.util.ArrayList;java.lang.Object;java.lang.Number;java.lang.Integer;java.lang.Double;"
+            : "";
     in.setObjectInputFilter(
         ObjectInputFilter.Config.createFilter(
-            "maxdepth=5;maxrefs=50;maxbytes=65536;TCP.Laptop;TCP.Customer;UDP.Student;UDP.Customer;!*"));
+            "maxdepth=6;maxrefs=256;maxarray=256;maxbytes=65536;"
+                + type.getName()
+                + ";"
+                + listClasses
+                + "!*"));
     return in;
   }
 
   static Object readObject(ObjectInputStream in) throws Exception {
     Object got = in.readObject();
-    if (!objectValue().getClass().isInstance(got)) throw new IOException("Sai class");
+    if (!objectType().isInstance(got)) throw new IOException("Sai class");
     return got;
   }
 
@@ -166,6 +239,9 @@ public class Lab {
           s.shutdownOutput();
           return new String(in.readNBytes(65536), UTF_8);
         }
+      case "TCP807":
+        check(in.readUTF());
+        return BankData.exchange(in, data);
       case "TCP2207":
         {
           check(in.readUTF());
@@ -181,7 +257,7 @@ public class Lab {
           data.flush();
           return in.readUTF();
         }
-      case "TCP2209":
+      case "TCP809", "TCP2209":
         {
           var objOut = new ObjectOutputStream(out);
           objOut.flush();
@@ -216,11 +292,20 @@ public class Lab {
           writer.flush();
           InputStream reader = gzip ? new GZIPInputStream(raw) : raw;
           check(readLine(reader));
-          writer.write((input.getAsString() + "\n").getBytes(UTF_8));
+          if (meta.has("inputLines")) {
+            for (var line : input.getAsJsonArray())
+              writer.write((line.getAsString() + "\n").getBytes(UTF_8));
+          } else {
+            writer.write((input.getAsString() + "\n").getBytes(UTF_8));
+          }
           if (gzip) ((GZIPOutputStream) writer).finish();
           writer.flush();
-          String line = readLine(reader);
-          return line;
+          if (meta.has("answerLines")) {
+            var lines = new String[meta.get("answerLines").getAsInt()];
+            for (int i = 0; i < lines.length; i++) lines[i] = readLine(reader);
+            return lines;
+          }
+          return readLine(reader);
         }
     }
   }
@@ -230,7 +315,7 @@ public class Lab {
       System.out.println("TCP " + HOST + ":" + port);
       while (true) {
         Socket s = server.accept();
-        Thread.startVirtualThread(
+        Runnable handle =
             () -> {
               try (s) {
                 s.setSoTimeout(5000);
@@ -240,7 +325,9 @@ public class Lab {
               } catch (Exception e) {
                 report("Protocol Error", e.toString());
               }
-            });
+            };
+        if (sequential) handle.run();
+        else Thread.startVirtualThread(handle);
       }
     }
   }
@@ -271,7 +358,7 @@ public class Lab {
         var peer = packet.getSocketAddress();
         byte[] bytes = Arrays.copyOf(packet.getData(), packet.getLength());
         String text = new String(bytes, UTF_8);
-        boolean object = port == 2209;
+        boolean object = protocol.equals("UDP809") || protocol.equals("UDP2209");
         try {
           if (text.startsWith(";")) {
             check(text.substring(1));
@@ -284,6 +371,7 @@ public class Lab {
               }
             } else buffer.write((";" + input.getAsString()).getBytes(UTF_8));
             socket.send(new DatagramPacket(buffer.toByteArray(), buffer.size(), peer));
+            if (sequential) turns.clear();
             turns.put(peer, new Turn(id, System.nanoTime()));
           } else {
             var turn = turns.get(peer);
@@ -331,41 +419,60 @@ public class Lab {
       }
       return;
     }
+    load(args);
+    if (protocol.startsWith("TCP")) tcp(port);
+    else if (protocol.startsWith("UDP")) udp(port);
+    else if (protocol.startsWith("RMI")) rmi();
+    else {
+      Object service = soapService();
+      String url = "http://" + HOST + ":2221/" + protocol;
+      jakarta.xml.ws.Endpoint.publish(url, service);
+      System.out.println(url + "?wsdl");
+    }
+  }
+
+  static Object soapService() {
+    return switch (protocol) {
+      case "DataService" -> new DataService();
+      case "CharacterService" -> new CharacterService();
+      case "ObjectService" -> new ObjectService();
+      default -> throw new IllegalArgumentException("Sai dịch vụ");
+    };
+  }
+
+  static void load(String[] args) throws IOException {
     code = args[0];
     if (!code.matches("[a-zA-Z0-9]{8}")) throw new IllegalArgumentException("Mã gồm 8 ký tự");
     var exercise =
         JsonParser.parseString(Files.readString(Path.of("cases", code + ".json")))
             .getAsJsonObject();
     protocol = exercise.get("protocol").getAsString();
+    meta = exercise.has("meta") ? exercise.getAsJsonObject("meta") : new JsonObject();
+    boolean socket = protocol.startsWith("TCP") || protocol.startsWith("UDP");
+    port = socket ? Integer.parseInt(protocol.substring(3)) : 0;
     if (args.length > 2) {
-      if (args.length != 3 || !Set.of("TCP806", "TCP2206").contains(protocol)
-          || !Set.of("806", "2206").contains(args[2])) {
-        throw new IllegalArgumentException("Chỉ TCP Byte Stream hỗ trợ chọn cổng 806 hoặc 2206");
-      }
-      protocol = "TCP" + args[2];
+      if (args.length != 3 || !socket || port > 2209)
+        throw new IllegalArgumentException("Chỉ TCP và UDP từ 806 đến 809 hỗ trợ đổi cổng");
+      int low = 800 + port % 100;
+      int high = low + 1400;
+      port = Integer.parseInt(args[2]);
+      if (port != low && port != high)
+        throw new IllegalArgumentException("Chọn cổng " + low + " hoặc " + high);
     }
     task = exercise.get("task").getAsString();
-    var tests = exercise.getAsJsonArray("tests");
-    number = args.length > 1 ? Integer.parseInt(args[1]) : 1;
+    tests = exercise.getAsJsonArray("tests");
+    sessions.clear();
+    sequential = args.length > 1 && args[1].equalsIgnoreCase("all");
+    select(args.length == 1 || sequential ? 1 : Integer.parseInt(args[1]));
+  }
+
+  static void select(int index) {
+    number = index;
     if (number < 1 || number > tests.size())
       throw new IllegalArgumentException("Chọn ca 1.." + tests.size());
     var test = tests.get(number - 1).getAsJsonObject();
     input = test.get("input");
     expected = test.get("expected");
     System.out.println(code + " #" + number + "/" + tests.size() + " " + task);
-    if (protocol.startsWith("TCP")) tcp(Integer.parseInt(protocol.substring(3)));
-    else if (protocol.startsWith("UDP")) udp(Integer.parseInt(protocol.substring(3)));
-    else if (protocol.startsWith("RMI")) rmi();
-    else {
-      Object service =
-          switch (protocol) {
-            case "DataService" -> new DataService();
-            case "CharacterService" -> new CharacterService();
-            default -> new ObjectService();
-          };
-      String url = "http://" + HOST + ":2221/" + protocol;
-      jakarta.xml.ws.Endpoint.publish(url, service);
-      System.out.println(url + "?wsdl");
-    }
   }
 }

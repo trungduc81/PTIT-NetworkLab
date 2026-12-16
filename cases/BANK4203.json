@@ -1,0 +1,170 @@
+{
+  "code": "BANK4203",
+  "protocol": "CharacterService",
+  "task": "requestString → submitCharacterStringArray. Tách từ theo khoảng trắng hoặc gạch dưới, bỏ từ rỗng, đưa về chữ thường. Gửi [PascalCase, camelCase, snake_case].",
+  "tests": [
+    {
+      "input": "hello world example",
+      "expected": [
+        "HelloWorldExample",
+        "helloWorldExample",
+        "hello_world_example"
+      ]
+    },
+    {
+      "input": "one",
+      "expected": [
+        "One",
+        "one",
+        "one"
+      ]
+    },
+    {
+      "input": "SINGLE",
+      "expected": [
+        "Single",
+        "single",
+        "single"
+      ]
+    },
+    {
+      "input": "a b c",
+      "expected": [
+        "ABC",
+        "aBC",
+        "a_b_c"
+      ]
+    },
+    {
+      "input": "one_two_three",
+      "expected": [
+        "OneTwoThree",
+        "oneTwoThree",
+        "one_two_three"
+      ]
+    },
+    {
+      "input": "ab_CD ef",
+      "expected": [
+        "AbCdEf",
+        "abCdEf",
+        "ab_cd_ef"
+      ]
+    },
+    {
+      "input": "dash__line",
+      "expected": [
+        "DashLine",
+        "dashLine",
+        "dash_line"
+      ]
+    },
+    {
+      "input": "  hello  world ",
+      "expected": [
+        "HelloWorld",
+        "helloWorld",
+        "hello_world"
+      ]
+    },
+    {
+      "input": "_web_service_",
+      "expected": [
+        "WebService",
+        "webService",
+        "web_service"
+      ]
+    },
+    {
+      "input": "API Request ID",
+      "expected": [
+        "ApiRequestId",
+        "apiRequestId",
+        "api_request_id"
+      ]
+    },
+    {
+      "input": "java  socket_client",
+      "expected": [
+        "JavaSocketClient",
+        "javaSocketClient",
+        "java_socket_client"
+      ]
+    },
+    {
+      "input": "big_HTTP_server",
+      "expected": [
+        "BigHttpServer",
+        "bigHttpServer",
+        "big_http_server"
+      ]
+    },
+    {
+      "input": "x_Y_z",
+      "expected": [
+        "XYZ",
+        "xYZ",
+        "x_y_z"
+      ]
+    },
+    {
+      "input": "hello__ SOAP _client",
+      "expected": [
+        "HelloSoapClient",
+        "helloSoapClient",
+        "hello_soap_client"
+      ]
+    },
+    {
+      "input": "id value",
+      "expected": [
+        "IdValue",
+        "idValue",
+        "id_value"
+      ]
+    },
+    {
+      "input": "binary_tree",
+      "expected": [
+        "BinaryTree",
+        "binaryTree",
+        "binary_tree"
+      ]
+    },
+    {
+      "input": "new order_item",
+      "expected": [
+        "NewOrderItem",
+        "newOrderItem",
+        "new_order_item"
+      ]
+    },
+    {
+      "input": "TeStCaSe MIXED",
+      "expected": [
+        "TestcaseMixed",
+        "testcaseMixed",
+        "testcase_mixed"
+      ]
+    },
+    {
+      "input": "foo_bar BAZ",
+      "expected": [
+        "FooBarBaz",
+        "fooBarBaz",
+        "foo_bar_baz"
+      ]
+    },
+    {
+      "input": "read_write_and_count_words",
+      "expected": [
+        "ReadWriteAndCountWords",
+        "readWriteAndCountWords",
+        "read_write_and_count_words"
+      ]
+    }
+  ],
+  "meta": {
+    "methods": "requestString submitCharacterStringArray"
+  }
+}

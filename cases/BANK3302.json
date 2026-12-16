@@ -1,0 +1,87 @@
+{
+  "code": "BANK3302",
+  "protocol": "RMICharacterService",
+  "task": "Nhận KHÓA;VĂNBẢN (chữ A–Z). Mã hóa Vigenère với khóa lặp, A ứng với 0.",
+  "tests": [
+    {
+      "input": "LEMON;ATTACKATDAWN",
+      "expected": "LXFOPVEFRNHR"
+    },
+    {
+      "input": "A;Z",
+      "expected": "Z"
+    },
+    {
+      "input": "Z;A",
+      "expected": "Z"
+    },
+    {
+      "input": "CODE;ZYX",
+      "expected": "BMA"
+    },
+    {
+      "input": "KEY;HELLOWORLD",
+      "expected": "RIJVSUYVJN"
+    },
+    {
+      "input": "RMI;ABCD",
+      "expected": "RNKU"
+    },
+    {
+      "input": "AB;AAAAAA",
+      "expected": "ABABAB"
+    },
+    {
+      "input": "ZY;XYZ",
+      "expected": "WWY"
+    },
+    {
+      "input": "T;TEST",
+      "expected": "MXLM"
+    },
+    {
+      "input": "Q;NETWORK",
+      "expected": "DUJMEHA"
+    },
+    {
+      "input": "XYZ;PPP",
+      "expected": "MNO"
+    },
+    {
+      "input": "RAIL;RAILROAD",
+      "expected": "IAQWIOIO"
+    },
+    {
+      "input": "JAVA;PROGRAMMING",
+      "expected": "YRJGAAHMRNB"
+    },
+    {
+      "input": "AZ;ZZZZ",
+      "expected": "ZYZY"
+    },
+    {
+      "input": "TOOLONG;X",
+      "expected": "Q"
+    },
+    {
+      "input": "B;ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "expected": "BCDEFGHIJKLMNOPQRSTUVWXYZA"
+    },
+    {
+      "input": "BY;AZAZA",
+      "expected": "BXBXB"
+    },
+    {
+      "input": "ABC;ABCABC",
+      "expected": "ACEACE"
+    },
+    {
+      "input": "MIC;SENDTHEMESSAGE",
+      "expected": "EMPPBJQUGEACSM"
+    },
+    {
+      "input": "LAB;SAMPLE",
+      "expected": "DANALF"
+    }
+  ]
+}

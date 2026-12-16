@@ -1,0 +1,463 @@
+{
+  "code": "BANK1406",
+  "protocol": "TCP809",
+  "task": "TCP.EmployeePerformance. Tính avgScore kiểu float từ monthlyScores. Gán rating lần lượt Excellent, Good, Average, Poor theo ngưỡng từ 90, từ 75, từ 60 hoặc dưới 60.",
+  "tests": [
+    {
+      "input": {
+        "id": 1,
+        "name": "Ngo Thu Ha",
+        "monthlyScores": [
+          82,
+          75,
+          89
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 1,
+        "name": "Ngo Thu Ha",
+        "monthlyScores": [
+          82,
+          75,
+          89
+        ],
+        "avgScore": 82.0,
+        "rating": "Good"
+      }
+    },
+    {
+      "input": {
+        "id": 2,
+        "name": "Le Yen",
+        "monthlyScores": [
+          0
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 2,
+        "name": "Le Yen",
+        "monthlyScores": [
+          0
+        ],
+        "avgScore": 0.0,
+        "rating": "Poor"
+      }
+    },
+    {
+      "input": {
+        "id": 3,
+        "name": "Bui Anh Duy",
+        "monthlyScores": [
+          100
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 3,
+        "name": "Bui Anh Duy",
+        "monthlyScores": [
+          100
+        ],
+        "avgScore": 100.0,
+        "rating": "Excellent"
+      }
+    },
+    {
+      "input": {
+        "id": 4,
+        "name": "Vu Minh Ngoc Nhi",
+        "monthlyScores": [
+          59
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 4,
+        "name": "Vu Minh Ngoc Nhi",
+        "monthlyScores": [
+          59
+        ],
+        "avgScore": 59.0,
+        "rating": "Poor"
+      }
+    },
+    {
+      "input": {
+        "id": 5,
+        "name": "Tran Van Phuc",
+        "monthlyScores": [
+          60
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 5,
+        "name": "Tran Van Phuc",
+        "monthlyScores": [
+          60
+        ],
+        "avgScore": 60.0,
+        "rating": "Average"
+      }
+    },
+    {
+      "input": {
+        "id": 6,
+        "name": "Dinh Bao An",
+        "monthlyScores": [
+          75
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 6,
+        "name": "Dinh Bao An",
+        "monthlyScores": [
+          75
+        ],
+        "avgScore": 75.0,
+        "rating": "Good"
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "name": "Vu Thu",
+        "monthlyScores": [
+          90
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 7,
+        "name": "Vu Thu",
+        "monthlyScores": [
+          90
+        ],
+        "avgScore": 90.0,
+        "rating": "Excellent"
+      }
+    },
+    {
+      "input": {
+        "id": 8,
+        "name": "Le Van Tai",
+        "monthlyScores": [
+          59,
+          60
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 8,
+        "name": "Le Van Tai",
+        "monthlyScores": [
+          59,
+          60
+        ],
+        "avgScore": 59.5,
+        "rating": "Poor"
+      }
+    },
+    {
+      "input": {
+        "id": 9,
+        "name": "Truong Ngoc Quynh Anh",
+        "monthlyScores": [
+          60,
+          61
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 9,
+        "name": "Truong Ngoc Quynh Anh",
+        "monthlyScores": [
+          60,
+          61
+        ],
+        "avgScore": 60.5,
+        "rating": "Average"
+      }
+    },
+    {
+      "input": {
+        "id": 10,
+        "name": "La Kha",
+        "monthlyScores": [
+          74,
+          75
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 10,
+        "name": "La Kha",
+        "monthlyScores": [
+          74,
+          75
+        ],
+        "avgScore": 74.5,
+        "rating": "Average"
+      }
+    },
+    {
+      "input": {
+        "id": 11,
+        "name": "Do Gia Linh",
+        "monthlyScores": [
+          75,
+          76
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 11,
+        "name": "Do Gia Linh",
+        "monthlyScores": [
+          75,
+          76
+        ],
+        "avgScore": 75.5,
+        "rating": "Good"
+      }
+    },
+    {
+      "input": {
+        "id": 12,
+        "name": "Nguyen Thanh Tung",
+        "monthlyScores": [
+          89,
+          90
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 12,
+        "name": "Nguyen Thanh Tung",
+        "monthlyScores": [
+          89,
+          90
+        ],
+        "avgScore": 89.5,
+        "rating": "Good"
+      }
+    },
+    {
+      "input": {
+        "id": 13,
+        "name": "Hoang Thi Mai Chi",
+        "monthlyScores": [
+          90,
+          91
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 13,
+        "name": "Hoang Thi Mai Chi",
+        "monthlyScores": [
+          90,
+          91
+        ],
+        "avgScore": 90.5,
+        "rating": "Excellent"
+      }
+    },
+    {
+      "input": {
+        "id": 14,
+        "name": "Pham Minh",
+        "monthlyScores": [
+          0,
+          100,
+          80
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 14,
+        "name": "Pham Minh",
+        "monthlyScores": [
+          0,
+          100,
+          80
+        ],
+        "avgScore": 60.0,
+        "rating": "Average"
+      }
+    },
+    {
+      "input": {
+        "id": 15,
+        "name": "Ha Cong Tu",
+        "monthlyScores": [
+          100,
+          60,
+          65
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 15,
+        "name": "Ha Cong Tu",
+        "monthlyScores": [
+          100,
+          60,
+          65
+        ],
+        "avgScore": 75.0,
+        "rating": "Good"
+      }
+    },
+    {
+      "input": {
+        "id": 16,
+        "name": "Ly Duc Anh",
+        "monthlyScores": [
+          89,
+          89,
+          92
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 16,
+        "name": "Ly Duc Anh",
+        "monthlyScores": [
+          89,
+          89,
+          92
+        ],
+        "avgScore": 90.0,
+        "rating": "Excellent"
+      }
+    },
+    {
+      "input": {
+        "id": 17,
+        "name": "Phan Hong Van",
+        "monthlyScores": [
+          48,
+          73,
+          80,
+          62,
+          90
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 17,
+        "name": "Phan Hong Van",
+        "monthlyScores": [
+          48,
+          73,
+          80,
+          62,
+          90
+        ],
+        "avgScore": 70.6,
+        "rating": "Average"
+      }
+    },
+    {
+      "input": {
+        "id": 18,
+        "name": "Mai Thao",
+        "monthlyScores": [
+          99,
+          100,
+          99
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 18,
+        "name": "Mai Thao",
+        "monthlyScores": [
+          99,
+          100,
+          99
+        ],
+        "avgScore": 99.33333333333333,
+        "rating": "Excellent"
+      }
+    },
+    {
+      "input": {
+        "id": 19,
+        "name": "Dao Son",
+        "monthlyScores": [
+          90,
+          80,
+          70,
+          60,
+          50,
+          40,
+          30,
+          20,
+          10,
+          0,
+          100,
+          100
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 19,
+        "name": "Dao Son",
+        "monthlyScores": [
+          90,
+          80,
+          70,
+          60,
+          50,
+          40,
+          30,
+          20,
+          10,
+          0,
+          100,
+          100
+        ],
+        "avgScore": 54.166666666666664,
+        "rating": "Poor"
+      }
+    },
+    {
+      "input": {
+        "id": 20,
+        "name": "Vuong Hoang Gia Khang",
+        "monthlyScores": [
+          51,
+          99,
+          73,
+          77,
+          86,
+          92
+        ],
+        "avgScore": 0.0
+      },
+      "expected": {
+        "id": 20,
+        "name": "Vuong Hoang Gia Khang",
+        "monthlyScores": [
+          51,
+          99,
+          73,
+          77,
+          86,
+          92
+        ],
+        "avgScore": 79.66666666666667,
+        "rating": "Good"
+      }
+    }
+  ],
+  "meta": {
+    "objectType": "TCP.EmployeePerformance",
+    "epsilon": 1e-05
+  }
+}

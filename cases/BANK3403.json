@@ -1,0 +1,350 @@
+{
+  "code": "BANK3403",
+  "protocol": "RMIObjectService",
+  "task": "RMI.BookX. Tạo code từ chữ đầu từng từ của author viết hoa (theo ví dụ), hai số cuối năm, độ dài genre và độ dài title kể cả khoảng trắng modulo 10.",
+  "tests": [
+    {
+      "input": {
+        "id": "1",
+        "author": "Anna Lane",
+        "title": "Clouds",
+        "yearPublished": 2000,
+        "genre": "Fiction"
+      },
+      "expected": {
+        "id": "1",
+        "author": "Anna Lane",
+        "title": "Clouds",
+        "yearPublished": 2000,
+        "genre": "Fiction",
+        "code": "AL0076"
+      }
+    },
+    {
+      "input": {
+        "id": "2",
+        "author": "Ben Rice",
+        "title": "Open Sky",
+        "yearPublished": 2001,
+        "genre": "Fantasy"
+      },
+      "expected": {
+        "id": "2",
+        "author": "Ben Rice",
+        "title": "Open Sky",
+        "yearPublished": 2001,
+        "genre": "Fantasy",
+        "code": "BR0178"
+      }
+    },
+    {
+      "input": {
+        "id": "3",
+        "author": "Cara Giles",
+        "title": "Start Again",
+        "yearPublished": 2012,
+        "genre": "History"
+      },
+      "expected": {
+        "id": "3",
+        "author": "Cara Giles",
+        "title": "Start Again",
+        "yearPublished": 2012,
+        "genre": "History",
+        "code": "CG1271"
+      }
+    },
+    {
+      "input": {
+        "id": "4",
+        "author": "David Hall",
+        "title": "Morning",
+        "yearPublished": 1987,
+        "genre": "Science"
+      },
+      "expected": {
+        "id": "4",
+        "author": "David Hall",
+        "title": "Morning",
+        "yearPublished": 1987,
+        "genre": "Science",
+        "code": "DH8777"
+      }
+    },
+    {
+      "input": {
+        "id": "5",
+        "author": "Ivy Jones",
+        "title": "Road to the Lake",
+        "yearPublished": 1999,
+        "genre": "Biography"
+      },
+      "expected": {
+        "id": "5",
+        "author": "Ivy Jones",
+        "title": "Road to the Lake",
+        "yearPublished": 1999,
+        "genre": "Biography",
+        "code": "IJ9996"
+      }
+    },
+    {
+      "input": {
+        "id": "6",
+        "author": "Anna Lane",
+        "title": "Desert Sun",
+        "yearPublished": 1890,
+        "genre": "Art"
+      },
+      "expected": {
+        "id": "6",
+        "author": "Anna Lane",
+        "title": "Desert Sun",
+        "yearPublished": 1890,
+        "genre": "Art",
+        "code": "AL9030"
+      }
+    },
+    {
+      "input": {
+        "id": "7",
+        "author": "Ben Rice",
+        "title": "River Walk",
+        "yearPublished": 1755,
+        "genre": "Literature"
+      },
+      "expected": {
+        "id": "7",
+        "author": "Ben Rice",
+        "title": "River Walk",
+        "yearPublished": 1755,
+        "genre": "Literature",
+        "code": "BR55100"
+      }
+    },
+    {
+      "input": {
+        "id": "8",
+        "author": "Cara Giles",
+        "title": "Ancient Maps",
+        "yearPublished": 2009,
+        "genre": "Fiction"
+      },
+      "expected": {
+        "id": "8",
+        "author": "Cara Giles",
+        "title": "Ancient Maps",
+        "yearPublished": 2009,
+        "genre": "Fiction",
+        "code": "CG0972"
+      }
+    },
+    {
+      "input": {
+        "id": "9",
+        "author": "David Hall",
+        "title": "Moon",
+        "yearPublished": 2010,
+        "genre": "Fantasy"
+      },
+      "expected": {
+        "id": "9",
+        "author": "David Hall",
+        "title": "Moon",
+        "yearPublished": 2010,
+        "genre": "Fantasy",
+        "code": "DH1074"
+      }
+    },
+    {
+      "input": {
+        "id": "10",
+        "author": "Ivy Jones",
+        "title": "City Streets",
+        "yearPublished": 2011,
+        "genre": "History"
+      },
+      "expected": {
+        "id": "10",
+        "author": "Ivy Jones",
+        "title": "City Streets",
+        "yearPublished": 2011,
+        "genre": "History",
+        "code": "IJ1172"
+      }
+    },
+    {
+      "input": {
+        "id": "11",
+        "author": "Anna Lane",
+        "title": "Under the Oak",
+        "yearPublished": 1975,
+        "genre": "Science"
+      },
+      "expected": {
+        "id": "11",
+        "author": "Anna Lane",
+        "title": "Under the Oak",
+        "yearPublished": 1975,
+        "genre": "Science",
+        "code": "AL7573"
+      }
+    },
+    {
+      "input": {
+        "id": "12",
+        "author": "Ben Rice",
+        "title": "Silent Hill",
+        "yearPublished": 1880,
+        "genre": "Biography"
+      },
+      "expected": {
+        "id": "12",
+        "author": "Ben Rice",
+        "title": "Silent Hill",
+        "yearPublished": 1880,
+        "genre": "Biography",
+        "code": "BR8091"
+      }
+    },
+    {
+      "input": {
+        "id": "13",
+        "author": "Cara Giles",
+        "title": "Summer Rain",
+        "yearPublished": 1954,
+        "genre": "Art"
+      },
+      "expected": {
+        "id": "13",
+        "author": "Cara Giles",
+        "title": "Summer Rain",
+        "yearPublished": 1954,
+        "genre": "Art",
+        "code": "CG5431"
+      }
+    },
+    {
+      "input": {
+        "id": "14",
+        "author": "David Hall",
+        "title": "The Old Orchard",
+        "yearPublished": 1966,
+        "genre": "Literature"
+      },
+      "expected": {
+        "id": "14",
+        "author": "David Hall",
+        "title": "The Old Orchard",
+        "yearPublished": 1966,
+        "genre": "Literature",
+        "code": "DH66105"
+      }
+    },
+    {
+      "input": {
+        "id": "15",
+        "author": "Ivy Jones",
+        "title": "Winter",
+        "yearPublished": 1955,
+        "genre": "Fiction"
+      },
+      "expected": {
+        "id": "15",
+        "author": "Ivy Jones",
+        "title": "Winter",
+        "yearPublished": 1955,
+        "genre": "Fiction",
+        "code": "IJ5576"
+      }
+    },
+    {
+      "input": {
+        "id": "16",
+        "author": "Anna Lane",
+        "title": "Night and Day",
+        "yearPublished": 1944,
+        "genre": "Fantasy"
+      },
+      "expected": {
+        "id": "16",
+        "author": "Anna Lane",
+        "title": "Night and Day",
+        "yearPublished": 1944,
+        "genre": "Fantasy",
+        "code": "AL4473"
+      }
+    },
+    {
+      "input": {
+        "id": "17",
+        "author": "Ben Rice",
+        "title": "Across the Bay",
+        "yearPublished": 2020,
+        "genre": "History"
+      },
+      "expected": {
+        "id": "17",
+        "author": "Ben Rice",
+        "title": "Across the Bay",
+        "yearPublished": 2020,
+        "genre": "History",
+        "code": "BR2074"
+      }
+    },
+    {
+      "input": {
+        "id": "18",
+        "author": "Cara Giles",
+        "title": "Lost Stars",
+        "yearPublished": 1991,
+        "genre": "Science"
+      },
+      "expected": {
+        "id": "18",
+        "author": "Cara Giles",
+        "title": "Lost Stars",
+        "yearPublished": 1991,
+        "genre": "Science",
+        "code": "CG9170"
+      }
+    },
+    {
+      "input": {
+        "id": "19",
+        "author": "David Hall",
+        "title": "Paper",
+        "yearPublished": 1995,
+        "genre": "Biography"
+      },
+      "expected": {
+        "id": "19",
+        "author": "David Hall",
+        "title": "Paper",
+        "yearPublished": 1995,
+        "genre": "Biography",
+        "code": "DH9595"
+      }
+    },
+    {
+      "input": {
+        "id": "20",
+        "author": "Ivy Jones",
+        "title": "Sky and Sea",
+        "yearPublished": 2024,
+        "genre": "Art"
+      },
+      "expected": {
+        "id": "20",
+        "author": "Ivy Jones",
+        "title": "Sky and Sea",
+        "yearPublished": 2024,
+        "genre": "Art",
+        "code": "IJ2431"
+      }
+    }
+  ],
+  "meta": {
+    "inputType": "RMI.BookX"
+  }
+}

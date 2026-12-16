@@ -1,26 +1,40 @@
 """Regenerate fixed local fixtures. Python 3.10+."""
 
-import base64, json, random, statistics, math, re
+import base64
+import json
+import math
+import random
+import re
+import statistics
+from collections import Counter
+from functools import cmp_to_key
 from pathlib import Path
 from urllib.parse import quote
-from functools import cmp_to_key
-from collections import Counter
 
+import bank
+
+records = {}
 rng = random.Random(2208)
 index = []
 
 
-def save(code, protocol, title, examples, solve):
+def save(code, protocol, title, examples, solve, **meta):
+    assert code not in records, code
     tests = [dict(input=value, expected=solve(value)) for value in examples]
     assert len(tests) >= 10 and len(set(str(t["input"]) for t in tests)) == len(
         tests
     ), code
     record = dict(code=code, protocol=protocol, task=title, tests=tests)
+    if meta:
+        record["meta"] = meta
+    records[code] = record
     Path(f"cases/{code}.json").write_text(
         json.dumps(record, indent=2, ensure_ascii=False), encoding="utf8"
     )
-    description = title.replace("|", "&#124;")
-    index.append(f"| {code} | {protocol} | {len(tests)} | {description} |")
+    description = bank.markdown(title)
+    index.append(
+        f"| [{code}](cases/{code}.json) | {protocol} | {len(tests)} | {description} |"
+    )
 
 
 def csv(values):
@@ -88,7 +102,8 @@ save(
     "MzVo8JlW",
     "TCP2206",
     "Dãy CSV. Trả số lớn thứ hai phân biệt và vị trí đầu tiên từ 0, dạng số,vị trí.",
-    nums + [
+    nums
+    + [
         "100,99",
         "-1,0,-3,-2",
         "12,4,19,12,5",
@@ -160,14 +175,39 @@ save(
     "2B3A6510",
     "TCP806",
     "Dãy Collatz, 1 ≤ n < 400. Chẵn chia 2, lẻ nhân 3 cộng 1, dừng ở 1. Gửi các số cách nhau một khoảng trắng rồi dấu chấm phẩy, một khoảng trắng và số phần tử kể cả n và 1.",
-    [str(n) for n in (7, 1, 2, 3, 4, 5, 6, 8, 9, 16, 19, 27, 31, 64, 97, 128, 256, 327, 398, 399)],
+    [
+        str(n)
+        for n in (
+            7,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            16,
+            19,
+            27,
+            31,
+            64,
+            97,
+            128,
+            256,
+            327,
+            398,
+            399,
+        )
+    ],
     collatz,
 )
 save(
     "wGOKKH43",
     "TCP2206",
     "Dãy CSV. Trả khoảng cách nhỏ nhất và cặp tăng dần lớn nhất đạt nó, dạng d,x,y. Hai phần tử trùng nhau có khoảng cách 0.",
-    nums + [
+    nums
+    + [
         "99,3",
         "4,4",
         "9,3,9,3,7",
@@ -664,7 +704,7 @@ save(
 byte_inputs = [rng.sample([i, i, i, i + 1, i + 1, i + 2], 6) for i in range(10)]
 for code, choose, title in [("37polvxC", min, "ít"), ("igPsveGX", max, "nhiều")]:
 
-    def frequency(a):
+    def frequency(a, choose=choose):
         counts = Counter(a)
         value = choose(counts, key=counts.get)
         return [value, counts[value]]
@@ -752,9 +792,10 @@ save(
     ],
     sla,
 )
+bank.generate(save, records)
 Path("BAI-TAP.md").write_text(
-    "# Danh mục bài luyện\n\n| Mã | Giao tiếp | Số ca | Yêu cầu |\n|---|---|---|---|\n"
+    "# Danh mục bài luyện\n\n[Tra theo trang và số câu](NGAN-HANG.md) · [Cách chạy server](README.md)\n\n| Mã | Giao tiếp | Số ca | Yêu cầu |\n|---|---|---|---|\n"
     + "\n".join(sorted(index)),
     encoding="utf8",
 )
-print(len(index))
+print(len(index), "bài,", sum(len(r["tests"]) for r in records.values()), "testcase")

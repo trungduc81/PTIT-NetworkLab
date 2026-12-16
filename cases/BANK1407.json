@@ -1,0 +1,462 @@
+{
+  "code": "BANK1407",
+  "protocol": "TCP809",
+  "task": "TCP.BankAccount. Gán balanceSummary dạng \"Total Transactions: 33.25\" bằng tổng có dấu của transactions theo Double.toString. Giữ nguyên balance.",
+  "tests": [
+    {
+      "input": {
+        "accountId": 1,
+        "accountHolder": "Ngo Thu Ha",
+        "balance": 5001.0,
+        "transactions": [
+          15.5,
+          22.25,
+          -4.5
+        ]
+      },
+      "expected": {
+        "accountId": 1,
+        "accountHolder": "Ngo Thu Ha",
+        "balance": 5001.0,
+        "transactions": [
+          15.5,
+          22.25,
+          -4.5
+        ],
+        "balanceSummary": "Total Transactions: 33.25"
+      }
+    },
+    {
+      "input": {
+        "accountId": 2,
+        "accountHolder": "Le Yen",
+        "balance": 5002.0,
+        "transactions": []
+      },
+      "expected": {
+        "accountId": 2,
+        "accountHolder": "Le Yen",
+        "balance": 5002.0,
+        "transactions": [],
+        "balanceSummary": "Total Transactions: 0.0"
+      }
+    },
+    {
+      "input": {
+        "accountId": 3,
+        "accountHolder": "Bui Anh Duy",
+        "balance": 5003.0,
+        "transactions": [
+          0.0
+        ]
+      },
+      "expected": {
+        "accountId": 3,
+        "accountHolder": "Bui Anh Duy",
+        "balance": 5003.0,
+        "transactions": [
+          0.0
+        ],
+        "balanceSummary": "Total Transactions: 0.0"
+      }
+    },
+    {
+      "input": {
+        "accountId": 4,
+        "accountHolder": "Vu Minh Ngoc Nhi",
+        "balance": 5004.0,
+        "transactions": [
+          4.5
+        ]
+      },
+      "expected": {
+        "accountId": 4,
+        "accountHolder": "Vu Minh Ngoc Nhi",
+        "balance": 5004.0,
+        "transactions": [
+          4.5
+        ],
+        "balanceSummary": "Total Transactions: 4.5"
+      }
+    },
+    {
+      "input": {
+        "accountId": 5,
+        "accountHolder": "Tran Van Phuc",
+        "balance": 5005.0,
+        "transactions": [
+          -12.25
+        ]
+      },
+      "expected": {
+        "accountId": 5,
+        "accountHolder": "Tran Van Phuc",
+        "balance": 5005.0,
+        "transactions": [
+          -12.25
+        ],
+        "balanceSummary": "Total Transactions: -12.25"
+      }
+    },
+    {
+      "input": {
+        "accountId": 6,
+        "accountHolder": "Dinh Bao An",
+        "balance": 5006.0,
+        "transactions": [
+          88.0,
+          -88.0
+        ]
+      },
+      "expected": {
+        "accountId": 6,
+        "accountHolder": "Dinh Bao An",
+        "balance": 5006.0,
+        "transactions": [
+          88.0,
+          -88.0
+        ],
+        "balanceSummary": "Total Transactions: 0.0"
+      }
+    },
+    {
+      "input": {
+        "accountId": 7,
+        "accountHolder": "Vu Thu",
+        "balance": 5007.0,
+        "transactions": [
+          3.5,
+          3.5
+        ]
+      },
+      "expected": {
+        "accountId": 7,
+        "accountHolder": "Vu Thu",
+        "balance": 5007.0,
+        "transactions": [
+          3.5,
+          3.5
+        ],
+        "balanceSummary": "Total Transactions: 7.0"
+      }
+    },
+    {
+      "input": {
+        "accountId": 8,
+        "accountHolder": "Le Van Tai",
+        "balance": 5008.0,
+        "transactions": [
+          20.0,
+          0.0,
+          9.75
+        ]
+      },
+      "expected": {
+        "accountId": 8,
+        "accountHolder": "Le Van Tai",
+        "balance": 5008.0,
+        "transactions": [
+          20.0,
+          0.0,
+          9.75
+        ],
+        "balanceSummary": "Total Transactions: 29.75"
+      }
+    },
+    {
+      "input": {
+        "accountId": 9,
+        "accountHolder": "Truong Ngoc Quynh Anh",
+        "balance": 5009.0,
+        "transactions": [
+          100.0,
+          -200.5
+        ]
+      },
+      "expected": {
+        "accountId": 9,
+        "accountHolder": "Truong Ngoc Quynh Anh",
+        "balance": 5009.0,
+        "transactions": [
+          100.0,
+          -200.5
+        ],
+        "balanceSummary": "Total Transactions: -100.5"
+      }
+    },
+    {
+      "input": {
+        "accountId": 10,
+        "accountHolder": "La Kha",
+        "balance": 5010.0,
+        "transactions": [
+          99.25,
+          0.75
+        ]
+      },
+      "expected": {
+        "accountId": 10,
+        "accountHolder": "La Kha",
+        "balance": 5010.0,
+        "transactions": [
+          99.25,
+          0.75
+        ],
+        "balanceSummary": "Total Transactions: 100.0"
+      }
+    },
+    {
+      "input": {
+        "accountId": 11,
+        "accountHolder": "Do Gia Linh",
+        "balance": 5011.0,
+        "transactions": [
+          -8.0,
+          -4.0,
+          -1.0
+        ]
+      },
+      "expected": {
+        "accountId": 11,
+        "accountHolder": "Do Gia Linh",
+        "balance": 5011.0,
+        "transactions": [
+          -8.0,
+          -4.0,
+          -1.0
+        ],
+        "balanceSummary": "Total Transactions: -13.0"
+      }
+    },
+    {
+      "input": {
+        "accountId": 12,
+        "accountHolder": "Nguyen Thanh Tung",
+        "balance": 5012.0,
+        "transactions": [
+          40000.25,
+          1000.5,
+          10.0
+        ]
+      },
+      "expected": {
+        "accountId": 12,
+        "accountHolder": "Nguyen Thanh Tung",
+        "balance": 5012.0,
+        "transactions": [
+          40000.25,
+          1000.5,
+          10.0
+        ],
+        "balanceSummary": "Total Transactions: 41010.75"
+      }
+    },
+    {
+      "input": {
+        "accountId": 13,
+        "accountHolder": "Hoang Thi Mai Chi",
+        "balance": 5013.0,
+        "transactions": [
+          0.25,
+          0.5,
+          0.75
+        ]
+      },
+      "expected": {
+        "accountId": 13,
+        "accountHolder": "Hoang Thi Mai Chi",
+        "balance": 5013.0,
+        "transactions": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "balanceSummary": "Total Transactions: 1.5"
+      }
+    },
+    {
+      "input": {
+        "accountId": 14,
+        "accountHolder": "Pham Minh",
+        "balance": 5014.0,
+        "transactions": [
+          90.0,
+          40.0,
+          -30.0
+        ]
+      },
+      "expected": {
+        "accountId": 14,
+        "accountHolder": "Pham Minh",
+        "balance": 5014.0,
+        "transactions": [
+          90.0,
+          40.0,
+          -30.0
+        ],
+        "balanceSummary": "Total Transactions: 100.0"
+      }
+    },
+    {
+      "input": {
+        "accountId": 15,
+        "accountHolder": "Ha Cong Tu",
+        "balance": 5015.0,
+        "transactions": [
+          500.0,
+          -100.0,
+          0.0,
+          -200.0
+        ]
+      },
+      "expected": {
+        "accountId": 15,
+        "accountHolder": "Ha Cong Tu",
+        "balance": 5015.0,
+        "transactions": [
+          500.0,
+          -100.0,
+          0.0,
+          -200.0
+        ],
+        "balanceSummary": "Total Transactions: 200.0"
+      }
+    },
+    {
+      "input": {
+        "accountId": 16,
+        "accountHolder": "Ly Duc Anh",
+        "balance": 5016.0,
+        "transactions": [
+          5.0,
+          10.0,
+          15.0,
+          20.0,
+          25.0
+        ]
+      },
+      "expected": {
+        "accountId": 16,
+        "accountHolder": "Ly Duc Anh",
+        "balance": 5016.0,
+        "transactions": [
+          5.0,
+          10.0,
+          15.0,
+          20.0,
+          25.0
+        ],
+        "balanceSummary": "Total Transactions: 75.0"
+      }
+    },
+    {
+      "input": {
+        "accountId": 17,
+        "accountHolder": "Phan Hong Van",
+        "balance": 5017.0,
+        "transactions": [
+          -1.75,
+          1.5
+        ]
+      },
+      "expected": {
+        "accountId": 17,
+        "accountHolder": "Phan Hong Van",
+        "balance": 5017.0,
+        "transactions": [
+          -1.75,
+          1.5
+        ],
+        "balanceSummary": "Total Transactions: -0.25"
+      }
+    },
+    {
+      "input": {
+        "accountId": 18,
+        "accountHolder": "Mai Thao",
+        "balance": 5018.0,
+        "transactions": [
+          4999.75,
+          -1000.25
+        ]
+      },
+      "expected": {
+        "accountId": 18,
+        "accountHolder": "Mai Thao",
+        "balance": 5018.0,
+        "transactions": [
+          4999.75,
+          -1000.25
+        ],
+        "balanceSummary": "Total Transactions: 3999.5"
+      }
+    },
+    {
+      "input": {
+        "accountId": 19,
+        "accountHolder": "Dao Son",
+        "balance": 5019.0,
+        "transactions": [
+          1000000.0,
+          1.0,
+          -1000000.0
+        ]
+      },
+      "expected": {
+        "accountId": 19,
+        "accountHolder": "Dao Son",
+        "balance": 5019.0,
+        "transactions": [
+          1000000.0,
+          1.0,
+          -1000000.0
+        ],
+        "balanceSummary": "Total Transactions: 1.0"
+      }
+    },
+    {
+      "input": {
+        "accountId": 20,
+        "accountHolder": "Vuong Hoang Gia Khang",
+        "balance": 5020.0,
+        "transactions": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0,
+          9.0,
+          10.0,
+          11.0
+        ]
+      },
+      "expected": {
+        "accountId": 20,
+        "accountHolder": "Vuong Hoang Gia Khang",
+        "balance": 5020.0,
+        "transactions": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0,
+          9.0,
+          10.0,
+          11.0
+        ],
+        "balanceSummary": "Total Transactions: 66.0"
+      }
+    }
+  ],
+  "meta": {
+    "objectType": "TCP.BankAccount"
+  }
+}

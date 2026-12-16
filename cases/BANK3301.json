@@ -1,0 +1,87 @@
+{
+  "code": "BANK3301",
+  "protocol": "RMICharacterService",
+  "task": "Giải Caesar trên A–Z, a–z. Dịch lùi (độ dài chuỗi % 7), giữ các ký tự khác.",
+  "tests": [
+    {
+      "input": "A",
+      "expected": "Z"
+    },
+    {
+      "input": "ab",
+      "expected": "yz"
+    },
+    {
+      "input": "AbC",
+      "expected": "XyZ"
+    },
+    {
+      "input": "Hello",
+      "expected": "Czggj"
+    },
+    {
+      "input": "ABCDEZ",
+      "expected": "UVWXYT"
+    },
+    {
+      "input": "abcDEFg",
+      "expected": "abcDEFg"
+    },
+    {
+      "input": "ABCDEFGH",
+      "expected": "ZABCDEFG"
+    },
+    {
+      "input": "Az By Cx!",
+      "expected": "Yx Zw Av!"
+    },
+    {
+      "input": "abc !",
+      "expected": "vwx !"
+    },
+    {
+      "input": "A1a",
+      "expected": "X1x"
+    },
+    {
+      "input": "XyZz",
+      "expected": "TuVv"
+    },
+    {
+      "input": "zzzAAA",
+      "expected": "tttUUU"
+    },
+    {
+      "input": "Sgd Pthbj",
+      "expected": "Qeb Nrfzh"
+    },
+    {
+      "input": "Link-2025",
+      "expected": "Jgli-2025"
+    },
+    {
+      "input": "Az-Z",
+      "expected": "Wv-V"
+    },
+    {
+      "input": "789",
+      "expected": "789"
+    },
+    {
+      "input": "UPPERCASE",
+      "expected": "SNNCPAYQC"
+    },
+    {
+      "input": "Mail@host.net",
+      "expected": "Gucf@bimn.hyn"
+    },
+    {
+      "input": "Counting spaces  ",
+      "expected": "Zlrkqfkd pmxzbp  "
+    },
+    {
+      "input": "Take me to the moon.",
+      "expected": "Nuey gy ni nby giih."
+    }
+  ]
+}

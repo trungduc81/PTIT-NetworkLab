@@ -1,0 +1,87 @@
+{
+  "code": "BANK2106",
+  "protocol": "UDP807",
+  "task": "Nhận strEncode;s. Theo ví dụ A → D khi s = 3, dịch tiến s bước vòng quanh A–Z và a–z, giữ ký tự khác. Gửi chuỗi kết quả.",
+  "tests": [
+    {
+      "input": "A;3",
+      "expected": "D"
+    },
+    {
+      "input": "Z;1",
+      "expected": "A"
+    },
+    {
+      "input": "azAZ;1",
+      "expected": "baBA"
+    },
+    {
+      "input": "XYZ;3",
+      "expected": "ABC"
+    },
+    {
+      "input": "abc;0",
+      "expected": "abc"
+    },
+    {
+      "input": "Shift;26",
+      "expected": "Shift"
+    },
+    {
+      "input": "ABCxyz;27",
+      "expected": "BCDyza"
+    },
+    {
+      "input": "Hello World;13",
+      "expected": "Uryyb Jbeyq"
+    },
+    {
+      "input": "Abc-123!;7",
+      "expected": "Hij-123!"
+    },
+    {
+      "input": "ROT13;13",
+      "expected": "EBG13"
+    },
+    {
+      "input": "zyx;25",
+      "expected": "yxw"
+    },
+    {
+      "input": "PTIT;5",
+      "expected": "UYNY"
+    },
+    {
+      "input": "AaBbCc;2",
+      "expected": "CcDdEe"
+    },
+    {
+      "input": "mno;14",
+      "expected": "abc"
+    },
+    {
+      "input": "UDP data;11",
+      "expected": "FOA olel"
+    },
+    {
+      "input": "1234;4",
+      "expected": "1234"
+    },
+    {
+      "input": "abc XYZ;52",
+      "expected": "abc XYZ"
+    },
+    {
+      "input": "lab;53",
+      "expected": "mbc"
+    },
+    {
+      "input": "alphabet;19",
+      "expected": "teiatuxm"
+    },
+    {
+      "input": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ;9",
+      "expected": "jklmnopqrstuvwxyzabcdefghiJKLMNOPQRSTUVWXYZABCDEFGHI"
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "code": "BANK4301",
+  "protocol": "ObjectService",
+  "task": "requestProductY → submitProductY. Tính finalPrice = price × (1 + taxRate/100) × (1 − discount/100).",
+  "tests": [
+    {
+      "input": {
+        "name": "P0",
+        "price": 100,
+        "taxRate": 10,
+        "discount": 5,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P0",
+        "price": 100,
+        "taxRate": 10,
+        "discount": 5,
+        "finalPrice": 104.5
+      }
+    },
+    {
+      "input": {
+        "name": "P1",
+        "price": 0,
+        "taxRate": 10,
+        "discount": 50,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P1",
+        "price": 0,
+        "taxRate": 10,
+        "discount": 50,
+        "finalPrice": 0.0
+      }
+    },
+    {
+      "input": {
+        "name": "P2",
+        "price": 99.5,
+        "taxRate": 0,
+        "discount": 0,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P2",
+        "price": 99.5,
+        "taxRate": 0,
+        "discount": 0,
+        "finalPrice": 99.5
+      }
+    },
+    {
+      "input": {
+        "name": "P3",
+        "price": 80,
+        "taxRate": 15,
+        "discount": 100,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P3",
+        "price": 80,
+        "taxRate": 15,
+        "discount": 100,
+        "finalPrice": 0.0
+      }
+    },
+    {
+      "input": {
+        "name": "P4",
+        "price": 15.75,
+        "taxRate": 7.5,
+        "discount": 2.5,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P4",
+        "price": 15.75,
+        "taxRate": 7.5,
+        "discount": 2.5,
+        "finalPrice": 16.50796875
+      }
+    },
+    {
+      "input": {
+        "name": "P5",
+        "price": 256.25,
+        "taxRate": 10,
+        "discount": 3,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P5",
+        "price": 256.25,
+        "taxRate": 10,
+        "discount": 3,
+        "finalPrice": 273.41875
+      }
+    },
+    {
+      "input": {
+        "name": "P6",
+        "price": 437.75,
+        "taxRate": 8,
+        "discount": 44,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P6",
+        "price": 437.75,
+        "taxRate": 8,
+        "discount": 44,
+        "finalPrice": 264.7512
+      }
+    },
+    {
+      "input": {
+        "name": "P7",
+        "price": 359.5,
+        "taxRate": 0,
+        "discount": 35,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P7",
+        "price": 359.5,
+        "taxRate": 0,
+        "discount": 35,
+        "finalPrice": 233.675
+      }
+    },
+    {
+      "input": {
+        "name": "P8",
+        "price": 276.0,
+        "taxRate": 10,
+        "discount": 50,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P8",
+        "price": 276.0,
+        "taxRate": 10,
+        "discount": 50,
+        "finalPrice": 151.8
+      }
+    },
+    {
+      "input": {
+        "name": "P9",
+        "price": 422.5,
+        "taxRate": 8,
+        "discount": 50,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P9",
+        "price": 422.5,
+        "taxRate": 8,
+        "discount": 50,
+        "finalPrice": 228.15
+      }
+    },
+    {
+      "input": {
+        "name": "P10",
+        "price": 316.5,
+        "taxRate": 8,
+        "discount": 11,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P10",
+        "price": 316.5,
+        "taxRate": 8,
+        "discount": 11,
+        "finalPrice": 304.2198
+      }
+    },
+    {
+      "input": {
+        "name": "P11",
+        "price": 495.25,
+        "taxRate": 0,
+        "discount": 3,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P11",
+        "price": 495.25,
+        "taxRate": 0,
+        "discount": 3,
+        "finalPrice": 480.3925
+      }
+    },
+    {
+      "input": {
+        "name": "P12",
+        "price": 86.5,
+        "taxRate": 12,
+        "discount": 26,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P12",
+        "price": 86.5,
+        "taxRate": 12,
+        "discount": 26,
+        "finalPrice": 71.6912
+      }
+    },
+    {
+      "input": {
+        "name": "P13",
+        "price": 415.75,
+        "taxRate": 12,
+        "discount": 45,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P13",
+        "price": 415.75,
+        "taxRate": 12,
+        "discount": 45,
+        "finalPrice": 256.102
+      }
+    },
+    {
+      "input": {
+        "name": "P14",
+        "price": 13.75,
+        "taxRate": 8,
+        "discount": 40,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P14",
+        "price": 13.75,
+        "taxRate": 8,
+        "discount": 40,
+        "finalPrice": 8.91
+      }
+    },
+    {
+      "input": {
+        "name": "P15",
+        "price": 44.25,
+        "taxRate": 5,
+        "discount": 50,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P15",
+        "price": 44.25,
+        "taxRate": 5,
+        "discount": 50,
+        "finalPrice": 23.23125
+      }
+    },
+    {
+      "input": {
+        "name": "P16",
+        "price": 179.0,
+        "taxRate": 5,
+        "discount": 31,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P16",
+        "price": 179.0,
+        "taxRate": 5,
+        "discount": 31,
+        "finalPrice": 129.6855
+      }
+    },
+    {
+      "input": {
+        "name": "P17",
+        "price": 175.5,
+        "taxRate": 12,
+        "discount": 37,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P17",
+        "price": 175.5,
+        "taxRate": 12,
+        "discount": 37,
+        "finalPrice": 123.8328
+      }
+    },
+    {
+      "input": {
+        "name": "P18",
+        "price": 187.25,
+        "taxRate": 5,
+        "discount": 22,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P18",
+        "price": 187.25,
+        "taxRate": 5,
+        "discount": 22,
+        "finalPrice": 153.35775
+      }
+    },
+    {
+      "input": {
+        "name": "P19",
+        "price": 301.0,
+        "taxRate": 0,
+        "discount": 35,
+        "finalPrice": 0
+      },
+      "expected": {
+        "name": "P19",
+        "price": 301.0,
+        "taxRate": 0,
+        "discount": 35,
+        "finalPrice": 195.65
+      }
+    }
+  ],
+  "meta": {
+    "methods": "requestProductY submitProductY",
+    "epsilon": 1e-06
+  }
+}

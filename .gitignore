@@ -10,3 +10,7 @@ __pycache__/
 .project
 .settings/
 .DS_Store
+.ruff_cache/
+*.pyc
+/client/
+/NganHang.pdf

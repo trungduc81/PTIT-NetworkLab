@@ -1,0 +1,291 @@
+{
+  "code": "BANK2302",
+  "protocol": "UDP809",
+  "task": "UDP.Employee. Viết hoa đầu mỗi từ của name. Đổi hireDate từ yyyy-MM-dd sang dd/MM/yyyy. Tăng salary theo phần trăm bằng tổng chữ số của năm vào làm vì lớp thiếu năm sinh.",
+  "tests": [
+    {
+      "input": {
+        "id": "E001",
+        "name": "ngo thu ha",
+        "salary": 1770.25,
+        "hireDate": "2023-07-15"
+      },
+      "expected": {
+        "id": "E001",
+        "name": "Ngo Thu Ha",
+        "salary": 1894.1675,
+        "hireDate": "15/07/2023"
+      }
+    },
+    {
+      "input": {
+        "id": "E002",
+        "name": "LE yen",
+        "salary": 2040.5,
+        "hireDate": "2000-02-29"
+      },
+      "expected": {
+        "id": "E002",
+        "name": "Le Yen",
+        "salary": 2081.31,
+        "hireDate": "29/02/2000"
+      }
+    },
+    {
+      "input": {
+        "id": "E003",
+        "name": "Bui AnH DuY",
+        "salary": 2310.75,
+        "hireDate": "1999-12-31"
+      },
+      "expected": {
+        "id": "E003",
+        "name": "Bui Anh Duy",
+        "salary": 2957.76,
+        "hireDate": "31/12/1999"
+      }
+    },
+    {
+      "input": {
+        "id": "E004",
+        "name": "vu minh ngoc nhi",
+        "salary": 2581.0,
+        "hireDate": "2024-01-01"
+      },
+      "expected": {
+        "id": "E004",
+        "name": "Vu Minh Ngoc Nhi",
+        "salary": 2787.48,
+        "hireDate": "01/01/2024"
+      }
+    },
+    {
+      "input": {
+        "id": "E005",
+        "name": "TrAn Van PHUC",
+        "salary": 2851.25,
+        "hireDate": "2009-09-09"
+      },
+      "expected": {
+        "id": "E005",
+        "name": "Tran Van Phuc",
+        "salary": 3164.8875,
+        "hireDate": "09/09/2009"
+      }
+    },
+    {
+      "input": {
+        "id": "E006",
+        "name": "dinh bao an",
+        "salary": 3121.5,
+        "hireDate": "1995-05-23"
+      },
+      "expected": {
+        "id": "E006",
+        "name": "Dinh Bao An",
+        "salary": 3870.66,
+        "hireDate": "23/05/1995"
+      }
+    },
+    {
+      "input": {
+        "id": "E007",
+        "name": "vu thu",
+        "salary": 3391.75,
+        "hireDate": "2007-02-28"
+      },
+      "expected": {
+        "id": "E007",
+        "name": "Vu Thu",
+        "salary": 3697.0075,
+        "hireDate": "28/02/2007"
+      }
+    },
+    {
+      "input": {
+        "id": "E008",
+        "name": "le VAN tai",
+        "salary": 3662.0,
+        "hireDate": "2006-06-08"
+      },
+      "expected": {
+        "id": "E008",
+        "name": "Le Van Tai",
+        "salary": 3954.96,
+        "hireDate": "08/06/2006"
+      }
+    },
+    {
+      "input": {
+        "id": "E009",
+        "name": "truong ngoc quynh anh",
+        "salary": 3932.25,
+        "hireDate": "2008-04-30"
+      },
+      "expected": {
+        "id": "E009",
+        "name": "Truong Ngoc Quynh Anh",
+        "salary": 4325.475,
+        "hireDate": "30/04/2008"
+      }
+    },
+    {
+      "input": {
+        "id": "E010",
+        "name": "LA KHA",
+        "salary": 4202.5,
+        "hireDate": "2010-10-10"
+      },
+      "expected": {
+        "id": "E010",
+        "name": "La Kha",
+        "salary": 4328.575,
+        "hireDate": "10/10/2010"
+      }
+    },
+    {
+      "input": {
+        "id": "E011",
+        "name": "do gia linh",
+        "salary": 4472.75,
+        "hireDate": "2011-03-02"
+      },
+      "expected": {
+        "id": "E011",
+        "name": "Do Gia Linh",
+        "salary": 4651.66,
+        "hireDate": "02/03/2011"
+      }
+    },
+    {
+      "input": {
+        "id": "E012",
+        "name": "nguyen thanh tung",
+        "salary": 4743.0,
+        "hireDate": "2012-02-29"
+      },
+      "expected": {
+        "id": "E012",
+        "name": "Nguyen Thanh Tung",
+        "salary": 4980.15,
+        "hireDate": "29/02/2012"
+      }
+    },
+    {
+      "input": {
+        "id": "E013",
+        "name": "hoang thi mai chi",
+        "salary": 5013.25,
+        "hireDate": "2013-07-04"
+      },
+      "expected": {
+        "id": "E013",
+        "name": "Hoang Thi Mai Chi",
+        "salary": 5314.045,
+        "hireDate": "04/07/2013"
+      }
+    },
+    {
+      "input": {
+        "id": "E014",
+        "name": "PHAM MINH",
+        "salary": 5283.5,
+        "hireDate": "2014-09-30"
+      },
+      "expected": {
+        "id": "E014",
+        "name": "Pham Minh",
+        "salary": 5653.345,
+        "hireDate": "30/09/2014"
+      }
+    },
+    {
+      "input": {
+        "id": "E015",
+        "name": "ha cong tu",
+        "salary": 5553.75,
+        "hireDate": "2015-11-17"
+      },
+      "expected": {
+        "id": "E015",
+        "name": "Ha Cong Tu",
+        "salary": 5998.05,
+        "hireDate": "17/11/2015"
+      }
+    },
+    {
+      "input": {
+        "id": "E016",
+        "name": "ly duc anh",
+        "salary": 5824.0,
+        "hireDate": "2016-08-05"
+      },
+      "expected": {
+        "id": "E016",
+        "name": "Ly Duc Anh",
+        "salary": 6348.16,
+        "hireDate": "05/08/2016"
+      }
+    },
+    {
+      "input": {
+        "id": "E017",
+        "name": "phan hong van",
+        "salary": 6094.25,
+        "hireDate": "2017-12-20"
+      },
+      "expected": {
+        "id": "E017",
+        "name": "Phan Hong Van",
+        "salary": 6703.675,
+        "hireDate": "20/12/2017"
+      }
+    },
+    {
+      "input": {
+        "id": "E018",
+        "name": "mai thao",
+        "salary": 6364.5,
+        "hireDate": "2018-03-31"
+      },
+      "expected": {
+        "id": "E018",
+        "name": "Mai Thao",
+        "salary": 7064.595,
+        "hireDate": "31/03/2018"
+      }
+    },
+    {
+      "input": {
+        "id": "E019",
+        "name": "DAO SON",
+        "salary": 6634.75,
+        "hireDate": "2019-11-01"
+      },
+      "expected": {
+        "id": "E019",
+        "name": "Dao Son",
+        "salary": 7430.92,
+        "hireDate": "01/11/2019"
+      }
+    },
+    {
+      "input": {
+        "id": "E020",
+        "name": "vuong hoang gia khang",
+        "salary": 6905.0,
+        "hireDate": "2020-02-29"
+      },
+      "expected": {
+        "id": "E020",
+        "name": "Vuong Hoang Gia Khang",
+        "salary": 7181.2,
+        "hireDate": "29/02/2020"
+      }
+    }
+  ],
+  "meta": {
+    "objectType": "UDP.Employee",
+    "epsilon": 1e-05
+  }
+}

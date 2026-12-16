@@ -1,0 +1,230 @@
+{
+  "code": "BANK2301",
+  "protocol": "UDP809",
+  "task": "UDP.Student. Chuẩn hóa từng từ của name. Tạo email gồm tên rồi chữ cái đầu của họ và đệm, viết thường, thêm @ptit.edu.vn. Gửi lại Student.",
+  "tests": [
+    {
+      "input": {
+        "id": "S001",
+        "name": "ngo thu ha"
+      },
+      "expected": {
+        "id": "S001",
+        "name": "Ngo Thu Ha",
+        "email": "hant@ptit.edu.vn"
+      }
+    },
+    {
+      "input": {
+        "id": "S002",
+        "name": "LE yen"
+      },
+      "expected": {
+        "id": "S002",
+        "name": "Le Yen",
+        "email": "yenl@ptit.edu.vn"
+      }
+    },
+    {
+      "input": {
+        "id": "S003",
+        "name": "Bui AnH DuY"
+      },
+      "expected": {
+        "id": "S003",
+        "name": "Bui Anh Duy",
+        "email": "duyba@ptit.edu.vn"
+      }
+    },
+    {
+      "input": {
+        "id": "S004",
+        "name": "vu minh ngoc nhi"
+      },
+      "expected": {
+        "id": "S004",
+        "name": "Vu Minh Ngoc Nhi",
+        "email": "nhivmn@ptit.edu.vn"
+      }
+    },
+    {
+      "input": {
+        "id": "S005",
+        "name": "TrAn Van PHUC"
+      },
+      "expected": {
+        "id": "S005",
+        "name": "Tran Van Phuc",
+        "email": "phuctv@ptit.edu.vn"
+      }
+    },
+    {
+      "input": {
+        "id": "S006",
+        "name": "dinh bao an"
+      },
+      "expected": {
+        "id": "S006",
+        "name": "Dinh Bao An",
+        "email": "andb@ptit.edu.vn"
+      }
+    },
+    {
+      "input": {
+        "id": "S007",
+        "name": "vu thu"
+      },
+      "expected": {
+        "id": "S007",
+        "name": "Vu Thu",
+        "email": "thuv@ptit.edu.vn"
+      }
+    },
+    {
+      "input": {
+        "id": "S008",
+        "name": "le VAN tai"
+      },
+      "expected": {
+        "id": "S008",
+        "name": "Le Van Tai",
+        "email": "tailv@ptit.edu.vn"
+      }
+    },
+    {
+      "input": {
+        "id": "S009",
+        "name": "truong ngoc quynh anh"
+      },
+      "expected": {
+        "id": "S009",
+        "name": "Truong Ngoc Quynh Anh",
+        "email": "anhtnq@ptit.edu.vn"
+      }
+    },
+    {
+      "input": {
+        "id": "S010",
+        "name": "LA KHA"
+      },
+      "expected": {
+        "id": "S010",
+        "name": "La Kha",
+        "email": "khal@ptit.edu.vn"
+      }
+    },
+    {
+      "input": {
+        "id": "S011",
+        "name": "do gia linh"
+      },
+      "expected": {
+        "id": "S011",
+        "name": "Do Gia Linh",
+        "email": "linhdg@ptit.edu.vn"
+      }
+    },
+    {
+      "input": {
+        "id": "S012",
+        "name": "nguyen thanh tung"
+      },
+      "expected": {
+        "id": "S012",
+        "name": "Nguyen Thanh Tung",
+        "email": "tungnt@ptit.edu.vn"
+      }
+    },
+    {
+      "input": {
+        "id": "S013",
+        "name": "hoang thi mai chi"
+      },
+      "expected": {
+        "id": "S013",
+        "name": "Hoang Thi Mai Chi",
+        "email": "chihtm@ptit.edu.vn"
+      }
+    },
+    {
+      "input": {
+        "id": "S014",
+        "name": "PHAM MINH"
+      },
+      "expected": {
+        "id": "S014",
+        "name": "Pham Minh",
+        "email": "minhp@ptit.edu.vn"
+      }
+    },
+    {
+      "input": {
+        "id": "S015",
+        "name": "ha cong tu"
+      },
+      "expected": {
+        "id": "S015",
+        "name": "Ha Cong Tu",
+        "email": "tuhc@ptit.edu.vn"
+      }
+    },
+    {
+      "input": {
+        "id": "S016",
+        "name": "ly duc anh"
+      },
+      "expected": {
+        "id": "S016",
+        "name": "Ly Duc Anh",
+        "email": "anhld@ptit.edu.vn"
+      }
+    },
+    {
+      "input": {
+        "id": "S017",
+        "name": "phan hong van"
+      },
+      "expected": {
+        "id": "S017",
+        "name": "Phan Hong Van",
+        "email": "vanph@ptit.edu.vn"
+      }
+    },
+    {
+      "input": {
+        "id": "S018",
+        "name": "mai thao"
+      },
+      "expected": {
+        "id": "S018",
+        "name": "Mai Thao",
+        "email": "thaom@ptit.edu.vn"
+      }
+    },
+    {
+      "input": {
+        "id": "S019",
+        "name": "DAO SON"
+      },
+      "expected": {
+        "id": "S019",
+        "name": "Dao Son",
+        "email": "sond@ptit.edu.vn"
+      }
+    },
+    {
+      "input": {
+        "id": "S020",
+        "name": "vuong hoang gia khang"
+      },
+      "expected": {
+        "id": "S020",
+        "name": "Vuong Hoang Gia Khang",
+        "email": "khangvhg@ptit.edu.vn"
+      }
+    }
+  ],
+  "meta": {
+    "objectType": "UDP.Student"
+  }
+}

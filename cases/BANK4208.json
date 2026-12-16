@@ -1,0 +1,257 @@
+{
+  "code": "BANK4208",
+  "protocol": "CharacterService",
+  "task": "requestStringArray → submitCharacterStringArray. Nhóm theo số nguyên âm aeiou tăng dần, đếm cả chữ hoa. Trong nhóm sắp theo String.compareTo, nối bằng phẩy và một khoảng trắng. Ví dụ gốc đếm sai nguyên âm.",
+  "tests": [
+    {
+      "input": [
+        "apple",
+        "banana",
+        "pear",
+        "grape",
+        "kiwi"
+      ],
+      "expected": [
+        "apple, grape, kiwi, pear",
+        "banana"
+      ]
+    },
+    {
+      "input": [
+        "a"
+      ],
+      "expected": [
+        "a"
+      ]
+    },
+    {
+      "input": [
+        "apple",
+        "apple"
+      ],
+      "expected": [
+        "apple, apple"
+      ]
+    },
+    {
+      "input": [
+        "z",
+        "b",
+        "a"
+      ],
+      "expected": [
+        "b, z",
+        "a"
+      ]
+    },
+    {
+      "input": [
+        "hi",
+        "by",
+        "me",
+        "us"
+      ],
+      "expected": [
+        "by",
+        "hi, me, us"
+      ]
+    },
+    {
+      "input": [
+        "java",
+        "SOAP",
+        "RMI",
+        "tcp",
+        "UDP"
+      ],
+      "expected": [
+        "tcp",
+        "RMI, UDP",
+        "SOAP, java"
+      ]
+    },
+    {
+      "input": [
+        "sky",
+        "dry",
+        "why",
+        "myth"
+      ],
+      "expected": [
+        "dry, myth, sky, why"
+      ]
+    },
+    {
+      "input": [
+        "bee",
+        "tree",
+        "free",
+        "bee"
+      ],
+      "expected": [
+        "bee, bee, free, tree"
+      ]
+    },
+    {
+      "input": [
+        "e",
+        "aa",
+        "iii",
+        "oooo",
+        "uuuuu"
+      ],
+      "expected": [
+        "e",
+        "aa",
+        "iii",
+        "oooo",
+        "uuuuu"
+      ]
+    },
+    {
+      "input": [
+        "eee",
+        "ii",
+        "a",
+        "b"
+      ],
+      "expected": [
+        "b",
+        "a",
+        "ii",
+        "eee"
+      ]
+    },
+    {
+      "input": [
+        "longest",
+        "tallest",
+        "b",
+        "a"
+      ],
+      "expected": [
+        "b",
+        "a",
+        "longest, tallest"
+      ]
+    },
+    {
+      "input": [
+        "pie",
+        "i",
+        "pie"
+      ],
+      "expected": [
+        "i",
+        "pie, pie"
+      ]
+    },
+    {
+      "input": [
+        "abc",
+        "bca",
+        "cab",
+        "bbb"
+      ],
+      "expected": [
+        "bbb",
+        "abc, bca, cab"
+      ]
+    },
+    {
+      "input": [
+        "book",
+        "array",
+        "bit",
+        "byte",
+        "stream"
+      ],
+      "expected": [
+        "bit, byte",
+        "array, book, stream"
+      ]
+    },
+    {
+      "input": [
+        "Alpha",
+        "Echo",
+        "ALPHA",
+        "echo"
+      ],
+      "expected": [
+        "ALPHA, Alpha, Echo, echo"
+      ]
+    },
+    {
+      "input": [
+        "green",
+        "red",
+        "blue",
+        "yellow",
+        "cyan"
+      ],
+      "expected": [
+        "cyan, red",
+        "blue, green, yellow"
+      ]
+    },
+    {
+      "input": [
+        "b",
+        "b",
+        "z",
+        "a",
+        "z"
+      ],
+      "expected": [
+        "b, b, z, z",
+        "a"
+      ]
+    },
+    {
+      "input": [
+        "apple",
+        "a",
+        "pineapple",
+        "a"
+      ],
+      "expected": [
+        "a, a",
+        "apple",
+        "pineapple"
+      ]
+    },
+    {
+      "input": [
+        "AEIOU",
+        "aeiou",
+        "Y",
+        "I",
+        "u"
+      ],
+      "expected": [
+        "Y",
+        "I, u",
+        "AEIOU, aeiou"
+      ]
+    },
+    {
+      "input": [
+        "queue",
+        "education",
+        "sky",
+        "sky",
+        "code"
+      ],
+      "expected": [
+        "sky, sky",
+        "code",
+        "queue",
+        "education"
+      ]
+    }
+  ],
+  "meta": {
+    "methods": "requestStringArray submitCharacterStringArray"
+  }
+}

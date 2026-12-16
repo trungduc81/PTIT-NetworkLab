@@ -1,0 +1,1234 @@
+{
+  "code": "BANK4307",
+  "protocol": "ObjectService",
+  "task": "requestListStudentY → submitListStudentY. Giữ người đạt điểm cao nhất từng môn, giữ cả đồng hạng theo thứ tự gốc.",
+  "tests": [
+    {
+      "input": [
+        {
+          "studentId": "S0-0",
+          "name": "An",
+          "subject": "Java",
+          "score": 8
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S0-0",
+          "name": "An",
+          "subject": "Java",
+          "score": 8
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "studentId": "S1-0",
+          "name": "An",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S1-1",
+          "name": "Mai",
+          "subject": "OS",
+          "score": 9
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S1-0",
+          "name": "An",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S1-1",
+          "name": "Mai",
+          "subject": "OS",
+          "score": 9
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "studentId": "S2-0",
+          "name": "An",
+          "subject": "OS",
+          "score": 8
+        },
+        {
+          "studentId": "S2-1",
+          "name": "Mai",
+          "subject": "Java",
+          "score": 9
+        },
+        {
+          "studentId": "S2-2",
+          "name": "Kiên",
+          "subject": "SQL",
+          "score": 5
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S2-0",
+          "name": "An",
+          "subject": "OS",
+          "score": 8
+        },
+        {
+          "studentId": "S2-1",
+          "name": "Mai",
+          "subject": "Java",
+          "score": 9
+        },
+        {
+          "studentId": "S2-2",
+          "name": "Kiên",
+          "subject": "SQL",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "studentId": "S3-0",
+          "name": "An",
+          "subject": "Java",
+          "score": 8
+        },
+        {
+          "studentId": "S3-1",
+          "name": "Mai",
+          "subject": "SQL",
+          "score": 9
+        },
+        {
+          "studentId": "S3-2",
+          "name": "Kiên",
+          "subject": "OS",
+          "score": 5
+        },
+        {
+          "studentId": "S3-3",
+          "name": "Linh",
+          "subject": "Java",
+          "score": 8
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S3-0",
+          "name": "An",
+          "subject": "Java",
+          "score": 8
+        },
+        {
+          "studentId": "S3-1",
+          "name": "Mai",
+          "subject": "SQL",
+          "score": 9
+        },
+        {
+          "studentId": "S3-2",
+          "name": "Kiên",
+          "subject": "OS",
+          "score": 5
+        },
+        {
+          "studentId": "S3-3",
+          "name": "Linh",
+          "subject": "Java",
+          "score": 8
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "studentId": "S4-0",
+          "name": "An",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S4-1",
+          "name": "Mai",
+          "subject": "OS",
+          "score": 9
+        },
+        {
+          "studentId": "S4-2",
+          "name": "Kiên",
+          "subject": "Java",
+          "score": 5
+        },
+        {
+          "studentId": "S4-3",
+          "name": "Linh",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S4-4",
+          "name": "Nam",
+          "subject": "OS",
+          "score": 5
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S4-0",
+          "name": "An",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S4-1",
+          "name": "Mai",
+          "subject": "OS",
+          "score": 9
+        },
+        {
+          "studentId": "S4-2",
+          "name": "Kiên",
+          "subject": "Java",
+          "score": 5
+        },
+        {
+          "studentId": "S4-3",
+          "name": "Linh",
+          "subject": "SQL",
+          "score": 8
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "studentId": "S5-0",
+          "name": "An",
+          "subject": "OS",
+          "score": 8
+        },
+        {
+          "studentId": "S5-1",
+          "name": "Mai",
+          "subject": "Java",
+          "score": 9
+        },
+        {
+          "studentId": "S5-2",
+          "name": "Kiên",
+          "subject": "SQL",
+          "score": 5
+        },
+        {
+          "studentId": "S5-3",
+          "name": "Linh",
+          "subject": "OS",
+          "score": 8
+        },
+        {
+          "studentId": "S5-4",
+          "name": "Nam",
+          "subject": "Java",
+          "score": 5
+        },
+        {
+          "studentId": "S5-5",
+          "name": "Vy",
+          "subject": "SQL",
+          "score": 10
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S5-0",
+          "name": "An",
+          "subject": "OS",
+          "score": 8
+        },
+        {
+          "studentId": "S5-1",
+          "name": "Mai",
+          "subject": "Java",
+          "score": 9
+        },
+        {
+          "studentId": "S5-3",
+          "name": "Linh",
+          "subject": "OS",
+          "score": 8
+        },
+        {
+          "studentId": "S5-5",
+          "name": "Vy",
+          "subject": "SQL",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "studentId": "S6-0",
+          "name": "An",
+          "subject": "Java",
+          "score": 8
+        },
+        {
+          "studentId": "S6-1",
+          "name": "Mai",
+          "subject": "SQL",
+          "score": 9
+        },
+        {
+          "studentId": "S6-2",
+          "name": "Kiên",
+          "subject": "OS",
+          "score": 5
+        },
+        {
+          "studentId": "S6-3",
+          "name": "Linh",
+          "subject": "Java",
+          "score": 8
+        },
+        {
+          "studentId": "S6-4",
+          "name": "Nam",
+          "subject": "SQL",
+          "score": 5
+        },
+        {
+          "studentId": "S6-5",
+          "name": "Vy",
+          "subject": "OS",
+          "score": 10
+        },
+        {
+          "studentId": "S6-6",
+          "name": "Đạt",
+          "subject": "Java",
+          "score": 7
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S6-0",
+          "name": "An",
+          "subject": "Java",
+          "score": 8
+        },
+        {
+          "studentId": "S6-1",
+          "name": "Mai",
+          "subject": "SQL",
+          "score": 9
+        },
+        {
+          "studentId": "S6-3",
+          "name": "Linh",
+          "subject": "Java",
+          "score": 8
+        },
+        {
+          "studentId": "S6-5",
+          "name": "Vy",
+          "subject": "OS",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "studentId": "S7-0",
+          "name": "An",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S7-1",
+          "name": "Mai",
+          "subject": "OS",
+          "score": 9
+        },
+        {
+          "studentId": "S7-2",
+          "name": "Kiên",
+          "subject": "Java",
+          "score": 5
+        },
+        {
+          "studentId": "S7-3",
+          "name": "Linh",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S7-4",
+          "name": "Nam",
+          "subject": "OS",
+          "score": 5
+        },
+        {
+          "studentId": "S7-5",
+          "name": "Vy",
+          "subject": "Java",
+          "score": 10
+        },
+        {
+          "studentId": "S7-6",
+          "name": "Đạt",
+          "subject": "SQL",
+          "score": 7
+        },
+        {
+          "studentId": "S7-7",
+          "name": "Huy",
+          "subject": "OS",
+          "score": 9
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S7-0",
+          "name": "An",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S7-1",
+          "name": "Mai",
+          "subject": "OS",
+          "score": 9
+        },
+        {
+          "studentId": "S7-3",
+          "name": "Linh",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S7-5",
+          "name": "Vy",
+          "subject": "Java",
+          "score": 10
+        },
+        {
+          "studentId": "S7-7",
+          "name": "Huy",
+          "subject": "OS",
+          "score": 9
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "studentId": "S8-0",
+          "name": "An",
+          "subject": "OS",
+          "score": 8
+        },
+        {
+          "studentId": "S8-1",
+          "name": "Mai",
+          "subject": "Java",
+          "score": 9
+        },
+        {
+          "studentId": "S8-2",
+          "name": "Kiên",
+          "subject": "SQL",
+          "score": 5
+        },
+        {
+          "studentId": "S8-3",
+          "name": "Linh",
+          "subject": "OS",
+          "score": 8
+        },
+        {
+          "studentId": "S8-4",
+          "name": "Nam",
+          "subject": "Java",
+          "score": 5
+        },
+        {
+          "studentId": "S8-5",
+          "name": "Vy",
+          "subject": "SQL",
+          "score": 10
+        },
+        {
+          "studentId": "S8-6",
+          "name": "Đạt",
+          "subject": "OS",
+          "score": 7
+        },
+        {
+          "studentId": "S8-7",
+          "name": "Huy",
+          "subject": "Java",
+          "score": 9
+        },
+        {
+          "studentId": "S8-8",
+          "name": "Yến",
+          "subject": "SQL",
+          "score": 9.5
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S8-0",
+          "name": "An",
+          "subject": "OS",
+          "score": 8
+        },
+        {
+          "studentId": "S8-1",
+          "name": "Mai",
+          "subject": "Java",
+          "score": 9
+        },
+        {
+          "studentId": "S8-3",
+          "name": "Linh",
+          "subject": "OS",
+          "score": 8
+        },
+        {
+          "studentId": "S8-5",
+          "name": "Vy",
+          "subject": "SQL",
+          "score": 10
+        },
+        {
+          "studentId": "S8-7",
+          "name": "Huy",
+          "subject": "Java",
+          "score": 9
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "studentId": "S9-0",
+          "name": "An",
+          "subject": "Java",
+          "score": 8
+        },
+        {
+          "studentId": "S9-1",
+          "name": "Mai",
+          "subject": "SQL",
+          "score": 9
+        },
+        {
+          "studentId": "S9-2",
+          "name": "Kiên",
+          "subject": "OS",
+          "score": 5
+        },
+        {
+          "studentId": "S9-3",
+          "name": "Linh",
+          "subject": "Java",
+          "score": 8
+        },
+        {
+          "studentId": "S9-4",
+          "name": "Nam",
+          "subject": "SQL",
+          "score": 5
+        },
+        {
+          "studentId": "S9-5",
+          "name": "Vy",
+          "subject": "OS",
+          "score": 10
+        },
+        {
+          "studentId": "S9-6",
+          "name": "Đạt",
+          "subject": "Java",
+          "score": 7
+        },
+        {
+          "studentId": "S9-7",
+          "name": "Huy",
+          "subject": "SQL",
+          "score": 9
+        },
+        {
+          "studentId": "S9-8",
+          "name": "Yến",
+          "subject": "OS",
+          "score": 9.5
+        },
+        {
+          "studentId": "S9-9",
+          "name": "Bình",
+          "subject": "Java",
+          "score": 6
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S9-0",
+          "name": "An",
+          "subject": "Java",
+          "score": 8
+        },
+        {
+          "studentId": "S9-1",
+          "name": "Mai",
+          "subject": "SQL",
+          "score": 9
+        },
+        {
+          "studentId": "S9-3",
+          "name": "Linh",
+          "subject": "Java",
+          "score": 8
+        },
+        {
+          "studentId": "S9-5",
+          "name": "Vy",
+          "subject": "OS",
+          "score": 10
+        },
+        {
+          "studentId": "S9-7",
+          "name": "Huy",
+          "subject": "SQL",
+          "score": 9
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "studentId": "S10-0",
+          "name": "An",
+          "subject": "SQL",
+          "score": 8
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S10-0",
+          "name": "An",
+          "subject": "SQL",
+          "score": 8
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "studentId": "S11-0",
+          "name": "An",
+          "subject": "OS",
+          "score": 8
+        },
+        {
+          "studentId": "S11-1",
+          "name": "Mai",
+          "subject": "Java",
+          "score": 9
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S11-0",
+          "name": "An",
+          "subject": "OS",
+          "score": 8
+        },
+        {
+          "studentId": "S11-1",
+          "name": "Mai",
+          "subject": "Java",
+          "score": 9
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "studentId": "S12-0",
+          "name": "An",
+          "subject": "Java",
+          "score": 8
+        },
+        {
+          "studentId": "S12-1",
+          "name": "Mai",
+          "subject": "SQL",
+          "score": 9
+        },
+        {
+          "studentId": "S12-2",
+          "name": "Kiên",
+          "subject": "OS",
+          "score": 5
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S12-0",
+          "name": "An",
+          "subject": "Java",
+          "score": 8
+        },
+        {
+          "studentId": "S12-1",
+          "name": "Mai",
+          "subject": "SQL",
+          "score": 9
+        },
+        {
+          "studentId": "S12-2",
+          "name": "Kiên",
+          "subject": "OS",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "studentId": "S13-3",
+          "name": "Linh",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S13-0",
+          "name": "An",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S13-2",
+          "name": "Kiên",
+          "subject": "Java",
+          "score": 5
+        },
+        {
+          "studentId": "S13-1",
+          "name": "Mai",
+          "subject": "OS",
+          "score": 9
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S13-3",
+          "name": "Linh",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S13-0",
+          "name": "An",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S13-2",
+          "name": "Kiên",
+          "subject": "Java",
+          "score": 5
+        },
+        {
+          "studentId": "S13-1",
+          "name": "Mai",
+          "subject": "OS",
+          "score": 9
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "studentId": "S14-3",
+          "name": "Linh",
+          "subject": "OS",
+          "score": 8
+        },
+        {
+          "studentId": "S14-2",
+          "name": "Kiên",
+          "subject": "SQL",
+          "score": 5
+        },
+        {
+          "studentId": "S14-4",
+          "name": "Nam",
+          "subject": "Java",
+          "score": 5
+        },
+        {
+          "studentId": "S14-0",
+          "name": "An",
+          "subject": "OS",
+          "score": 8
+        },
+        {
+          "studentId": "S14-1",
+          "name": "Mai",
+          "subject": "Java",
+          "score": 9
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S14-3",
+          "name": "Linh",
+          "subject": "OS",
+          "score": 8
+        },
+        {
+          "studentId": "S14-2",
+          "name": "Kiên",
+          "subject": "SQL",
+          "score": 5
+        },
+        {
+          "studentId": "S14-0",
+          "name": "An",
+          "subject": "OS",
+          "score": 8
+        },
+        {
+          "studentId": "S14-1",
+          "name": "Mai",
+          "subject": "Java",
+          "score": 9
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "studentId": "S15-0",
+          "name": "An",
+          "subject": "Java",
+          "score": 8
+        },
+        {
+          "studentId": "S15-1",
+          "name": "Mai",
+          "subject": "SQL",
+          "score": 9
+        },
+        {
+          "studentId": "S15-5",
+          "name": "Vy",
+          "subject": "OS",
+          "score": 10
+        },
+        {
+          "studentId": "S15-4",
+          "name": "Nam",
+          "subject": "SQL",
+          "score": 5
+        },
+        {
+          "studentId": "S15-2",
+          "name": "Kiên",
+          "subject": "OS",
+          "score": 5
+        },
+        {
+          "studentId": "S15-3",
+          "name": "Linh",
+          "subject": "Java",
+          "score": 8
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S15-0",
+          "name": "An",
+          "subject": "Java",
+          "score": 8
+        },
+        {
+          "studentId": "S15-1",
+          "name": "Mai",
+          "subject": "SQL",
+          "score": 9
+        },
+        {
+          "studentId": "S15-5",
+          "name": "Vy",
+          "subject": "OS",
+          "score": 10
+        },
+        {
+          "studentId": "S15-3",
+          "name": "Linh",
+          "subject": "Java",
+          "score": 8
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "studentId": "S16-5",
+          "name": "Vy",
+          "subject": "Java",
+          "score": 10
+        },
+        {
+          "studentId": "S16-3",
+          "name": "Linh",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S16-0",
+          "name": "An",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S16-1",
+          "name": "Mai",
+          "subject": "OS",
+          "score": 9
+        },
+        {
+          "studentId": "S16-2",
+          "name": "Kiên",
+          "subject": "Java",
+          "score": 5
+        },
+        {
+          "studentId": "S16-6",
+          "name": "Đạt",
+          "subject": "SQL",
+          "score": 7
+        },
+        {
+          "studentId": "S16-4",
+          "name": "Nam",
+          "subject": "OS",
+          "score": 5
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S16-5",
+          "name": "Vy",
+          "subject": "Java",
+          "score": 10
+        },
+        {
+          "studentId": "S16-3",
+          "name": "Linh",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S16-0",
+          "name": "An",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S16-1",
+          "name": "Mai",
+          "subject": "OS",
+          "score": 9
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "studentId": "S17-0",
+          "name": "An",
+          "subject": "OS",
+          "score": 8
+        },
+        {
+          "studentId": "S17-5",
+          "name": "Vy",
+          "subject": "SQL",
+          "score": 10
+        },
+        {
+          "studentId": "S17-7",
+          "name": "Huy",
+          "subject": "Java",
+          "score": 9
+        },
+        {
+          "studentId": "S17-4",
+          "name": "Nam",
+          "subject": "Java",
+          "score": 5
+        },
+        {
+          "studentId": "S17-1",
+          "name": "Mai",
+          "subject": "Java",
+          "score": 9
+        },
+        {
+          "studentId": "S17-6",
+          "name": "Đạt",
+          "subject": "OS",
+          "score": 7
+        },
+        {
+          "studentId": "S17-2",
+          "name": "Kiên",
+          "subject": "SQL",
+          "score": 5
+        },
+        {
+          "studentId": "S17-3",
+          "name": "Linh",
+          "subject": "OS",
+          "score": 8
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S17-0",
+          "name": "An",
+          "subject": "OS",
+          "score": 8
+        },
+        {
+          "studentId": "S17-5",
+          "name": "Vy",
+          "subject": "SQL",
+          "score": 10
+        },
+        {
+          "studentId": "S17-7",
+          "name": "Huy",
+          "subject": "Java",
+          "score": 9
+        },
+        {
+          "studentId": "S17-1",
+          "name": "Mai",
+          "subject": "Java",
+          "score": 9
+        },
+        {
+          "studentId": "S17-3",
+          "name": "Linh",
+          "subject": "OS",
+          "score": 8
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "studentId": "S18-8",
+          "name": "Yến",
+          "subject": "OS",
+          "score": 9.5
+        },
+        {
+          "studentId": "S18-1",
+          "name": "Mai",
+          "subject": "SQL",
+          "score": 9
+        },
+        {
+          "studentId": "S18-6",
+          "name": "Đạt",
+          "subject": "Java",
+          "score": 7
+        },
+        {
+          "studentId": "S18-5",
+          "name": "Vy",
+          "subject": "OS",
+          "score": 10
+        },
+        {
+          "studentId": "S18-2",
+          "name": "Kiên",
+          "subject": "OS",
+          "score": 5
+        },
+        {
+          "studentId": "S18-4",
+          "name": "Nam",
+          "subject": "SQL",
+          "score": 5
+        },
+        {
+          "studentId": "S18-3",
+          "name": "Linh",
+          "subject": "Java",
+          "score": 8
+        },
+        {
+          "studentId": "S18-7",
+          "name": "Huy",
+          "subject": "SQL",
+          "score": 9
+        },
+        {
+          "studentId": "S18-0",
+          "name": "An",
+          "subject": "Java",
+          "score": 8
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S18-1",
+          "name": "Mai",
+          "subject": "SQL",
+          "score": 9
+        },
+        {
+          "studentId": "S18-5",
+          "name": "Vy",
+          "subject": "OS",
+          "score": 10
+        },
+        {
+          "studentId": "S18-3",
+          "name": "Linh",
+          "subject": "Java",
+          "score": 8
+        },
+        {
+          "studentId": "S18-7",
+          "name": "Huy",
+          "subject": "SQL",
+          "score": 9
+        },
+        {
+          "studentId": "S18-0",
+          "name": "An",
+          "subject": "Java",
+          "score": 8
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "studentId": "S19-1",
+          "name": "Mai",
+          "subject": "OS",
+          "score": 9
+        },
+        {
+          "studentId": "S19-8",
+          "name": "Yến",
+          "subject": "Java",
+          "score": 9.5
+        },
+        {
+          "studentId": "S19-2",
+          "name": "Kiên",
+          "subject": "Java",
+          "score": 5
+        },
+        {
+          "studentId": "S19-3",
+          "name": "Linh",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S19-6",
+          "name": "Đạt",
+          "subject": "SQL",
+          "score": 7
+        },
+        {
+          "studentId": "S19-5",
+          "name": "Vy",
+          "subject": "Java",
+          "score": 10
+        },
+        {
+          "studentId": "S19-4",
+          "name": "Nam",
+          "subject": "OS",
+          "score": 5
+        },
+        {
+          "studentId": "S19-0",
+          "name": "An",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S19-7",
+          "name": "Huy",
+          "subject": "OS",
+          "score": 9
+        },
+        {
+          "studentId": "S19-9",
+          "name": "Bình",
+          "subject": "SQL",
+          "score": 6
+        }
+      ],
+      "expected": [
+        {
+          "studentId": "S19-1",
+          "name": "Mai",
+          "subject": "OS",
+          "score": 9
+        },
+        {
+          "studentId": "S19-3",
+          "name": "Linh",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S19-5",
+          "name": "Vy",
+          "subject": "Java",
+          "score": 10
+        },
+        {
+          "studentId": "S19-0",
+          "name": "An",
+          "subject": "SQL",
+          "score": 8
+        },
+        {
+          "studentId": "S19-7",
+          "name": "Huy",
+          "subject": "OS",
+          "score": 9
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "methods": "requestListStudentY submitListStudentY"
+  }
+}

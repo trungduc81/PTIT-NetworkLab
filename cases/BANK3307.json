@@ -1,0 +1,87 @@
+{
+  "code": "BANK3307",
+  "protocol": "RMICharacterService",
+  "task": "Đổi chuỗi số nguyên thập phân từ 1 đến 3999 sang số La Mã chuẩn, viết hoa.",
+  "tests": [
+    {
+      "input": "1",
+      "expected": "I"
+    },
+    {
+      "input": "3",
+      "expected": "III"
+    },
+    {
+      "input": "4",
+      "expected": "IV"
+    },
+    {
+      "input": "5",
+      "expected": "V"
+    },
+    {
+      "input": "8",
+      "expected": "VIII"
+    },
+    {
+      "input": "9",
+      "expected": "IX"
+    },
+    {
+      "input": "14",
+      "expected": "XIV"
+    },
+    {
+      "input": "19",
+      "expected": "XIX"
+    },
+    {
+      "input": "40",
+      "expected": "XL"
+    },
+    {
+      "input": "44",
+      "expected": "XLIV"
+    },
+    {
+      "input": "58",
+      "expected": "LVIII"
+    },
+    {
+      "input": "90",
+      "expected": "XC"
+    },
+    {
+      "input": "99",
+      "expected": "XCIX"
+    },
+    {
+      "input": "400",
+      "expected": "CD"
+    },
+    {
+      "input": "444",
+      "expected": "CDXLIV"
+    },
+    {
+      "input": "900",
+      "expected": "CM"
+    },
+    {
+      "input": "1994",
+      "expected": "MCMXCIV"
+    },
+    {
+      "input": "2024",
+      "expected": "MMXXIV"
+    },
+    {
+      "input": "3888",
+      "expected": "MMMDCCCLXXXVIII"
+    },
+    {
+      "input": "3999",
+      "expected": "MMMCMXCIX"
+    }
+  ]
+}

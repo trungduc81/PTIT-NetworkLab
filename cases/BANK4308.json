@@ -1,0 +1,1066 @@
+{
+  "code": "BANK4308",
+  "protocol": "ObjectService",
+  "task": "requestListProject → submitListProject. Giữ dự án hoàn thành từ 80% với dueDate từ 31/03/2026 đến 15/04/2026, tính cả hai mốc.",
+  "tests": [
+    {
+      "input": [
+        {
+          "projectId": "P0-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 80,
+          "dueDate": "2026-03-31T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P0-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 80,
+          "dueDate": "2026-03-31T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "projectId": "P1-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P1-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-15T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P1-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "projectId": "P2-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 100,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P2-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-15T00:00:00Z"
+        },
+        {
+          "projectId": "P2-2",
+          "projectName": "Lab 2",
+          "completionPercentage": 60,
+          "dueDate": "2026-04-16T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P2-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 100,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P2-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "projectId": "P3-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 85,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P3-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 60,
+          "dueDate": "2026-04-15T00:00:00Z"
+        },
+        {
+          "projectId": "P3-2",
+          "projectName": "Lab 2",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-16T00:00:00Z"
+        },
+        {
+          "projectId": "P3-3",
+          "projectName": "Lab 3",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-03-30T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P3-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 85,
+          "dueDate": "2026-03-31T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "projectId": "P4-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 60,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P4-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-15T00:00:00Z"
+        },
+        {
+          "projectId": "P4-2",
+          "projectName": "Lab 2",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-04-16T00:00:00Z"
+        },
+        {
+          "projectId": "P4-3",
+          "projectName": "Lab 3",
+          "completionPercentage": 100,
+          "dueDate": "2026-03-30T00:00:00Z"
+        },
+        {
+          "projectId": "P4-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-01T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P4-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-15T00:00:00Z"
+        },
+        {
+          "projectId": "P4-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-01T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "projectId": "P5-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 80,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P5-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-04-15T00:00:00Z"
+        },
+        {
+          "projectId": "P5-2",
+          "projectName": "Lab 2",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-16T00:00:00Z"
+        },
+        {
+          "projectId": "P5-3",
+          "projectName": "Lab 3",
+          "completionPercentage": 85,
+          "dueDate": "2026-03-30T00:00:00Z"
+        },
+        {
+          "projectId": "P5-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 60,
+          "dueDate": "2026-04-01T00:00:00Z"
+        },
+        {
+          "projectId": "P5-5",
+          "projectName": "Lab 5",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-07T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P5-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 80,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P5-5",
+          "projectName": "Lab 5",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-07T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "projectId": "P6-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P6-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-15T00:00:00Z"
+        },
+        {
+          "projectId": "P6-2",
+          "projectName": "Lab 2",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-16T00:00:00Z"
+        },
+        {
+          "projectId": "P6-3",
+          "projectName": "Lab 3",
+          "completionPercentage": 60,
+          "dueDate": "2026-03-30T00:00:00Z"
+        },
+        {
+          "projectId": "P6-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-01T00:00:00Z"
+        },
+        {
+          "projectId": "P6-5",
+          "projectName": "Lab 5",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-04-07T00:00:00Z"
+        },
+        {
+          "projectId": "P6-6",
+          "projectName": "Lab 6",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-14T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P6-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-15T00:00:00Z"
+        },
+        {
+          "projectId": "P6-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-01T00:00:00Z"
+        },
+        {
+          "projectId": "P6-6",
+          "projectName": "Lab 6",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-14T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "projectId": "P7-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 100,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P7-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-15T00:00:00Z"
+        },
+        {
+          "projectId": "P7-2",
+          "projectName": "Lab 2",
+          "completionPercentage": 60,
+          "dueDate": "2026-04-16T00:00:00Z"
+        },
+        {
+          "projectId": "P7-3",
+          "projectName": "Lab 3",
+          "completionPercentage": 80,
+          "dueDate": "2026-03-30T00:00:00Z"
+        },
+        {
+          "projectId": "P7-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-04-01T00:00:00Z"
+        },
+        {
+          "projectId": "P7-5",
+          "projectName": "Lab 5",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-07T00:00:00Z"
+        },
+        {
+          "projectId": "P7-6",
+          "projectName": "Lab 6",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-14T00:00:00Z"
+        },
+        {
+          "projectId": "P7-7",
+          "projectName": "Lab 7",
+          "completionPercentage": 60,
+          "dueDate": "2026-03-26T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P7-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 100,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P7-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-15T00:00:00Z"
+        },
+        {
+          "projectId": "P7-5",
+          "projectName": "Lab 5",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-07T00:00:00Z"
+        },
+        {
+          "projectId": "P7-6",
+          "projectName": "Lab 6",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-14T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "projectId": "P8-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 85,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P8-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 60,
+          "dueDate": "2026-04-15T00:00:00Z"
+        },
+        {
+          "projectId": "P8-2",
+          "projectName": "Lab 2",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-16T00:00:00Z"
+        },
+        {
+          "projectId": "P8-3",
+          "projectName": "Lab 3",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-03-30T00:00:00Z"
+        },
+        {
+          "projectId": "P8-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-01T00:00:00Z"
+        },
+        {
+          "projectId": "P8-5",
+          "projectName": "Lab 5",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-07T00:00:00Z"
+        },
+        {
+          "projectId": "P8-6",
+          "projectName": "Lab 6",
+          "completionPercentage": 60,
+          "dueDate": "2026-04-14T00:00:00Z"
+        },
+        {
+          "projectId": "P8-7",
+          "projectName": "Lab 7",
+          "completionPercentage": 80,
+          "dueDate": "2026-03-26T00:00:00Z"
+        },
+        {
+          "projectId": "P8-8",
+          "projectName": "Lab 8",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-04-30T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P8-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 85,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P8-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-01T00:00:00Z"
+        },
+        {
+          "projectId": "P8-5",
+          "projectName": "Lab 5",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-07T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "projectId": "P9-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 60,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P9-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-15T00:00:00Z"
+        },
+        {
+          "projectId": "P9-2",
+          "projectName": "Lab 2",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-04-16T00:00:00Z"
+        },
+        {
+          "projectId": "P9-3",
+          "projectName": "Lab 3",
+          "completionPercentage": 100,
+          "dueDate": "2026-03-30T00:00:00Z"
+        },
+        {
+          "projectId": "P9-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-01T00:00:00Z"
+        },
+        {
+          "projectId": "P9-5",
+          "projectName": "Lab 5",
+          "completionPercentage": 60,
+          "dueDate": "2026-04-07T00:00:00Z"
+        },
+        {
+          "projectId": "P9-6",
+          "projectName": "Lab 6",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-14T00:00:00Z"
+        },
+        {
+          "projectId": "P9-7",
+          "projectName": "Lab 7",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-03-26T00:00:00Z"
+        },
+        {
+          "projectId": "P9-8",
+          "projectName": "Lab 8",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-30T00:00:00Z"
+        },
+        {
+          "projectId": "P9-9",
+          "projectName": "Lab 9",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-03T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P9-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-15T00:00:00Z"
+        },
+        {
+          "projectId": "P9-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-01T00:00:00Z"
+        },
+        {
+          "projectId": "P9-6",
+          "projectName": "Lab 6",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-14T00:00:00Z"
+        },
+        {
+          "projectId": "P9-9",
+          "projectName": "Lab 9",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-03T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "projectId": "P10-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 80,
+          "dueDate": "2026-03-31T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P10-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 80,
+          "dueDate": "2026-03-31T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "projectId": "P11-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-15T00:00:00Z"
+        },
+        {
+          "projectId": "P11-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-03-31T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P11-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "projectId": "P12-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 100,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P12-2",
+          "projectName": "Lab 2",
+          "completionPercentage": 60,
+          "dueDate": "2026-04-16T00:00:00Z"
+        },
+        {
+          "projectId": "P12-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-15T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P12-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 100,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P12-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "projectId": "P13-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 60,
+          "dueDate": "2026-04-15T00:00:00Z"
+        },
+        {
+          "projectId": "P13-2",
+          "projectName": "Lab 2",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-16T00:00:00Z"
+        },
+        {
+          "projectId": "P13-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 85,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P13-3",
+          "projectName": "Lab 3",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-03-30T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P13-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 85,
+          "dueDate": "2026-03-31T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "projectId": "P14-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-01T00:00:00Z"
+        },
+        {
+          "projectId": "P14-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 60,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P14-2",
+          "projectName": "Lab 2",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-04-16T00:00:00Z"
+        },
+        {
+          "projectId": "P14-3",
+          "projectName": "Lab 3",
+          "completionPercentage": 100,
+          "dueDate": "2026-03-30T00:00:00Z"
+        },
+        {
+          "projectId": "P14-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-15T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P14-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-01T00:00:00Z"
+        },
+        {
+          "projectId": "P14-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "projectId": "P15-5",
+          "projectName": "Lab 5",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-07T00:00:00Z"
+        },
+        {
+          "projectId": "P15-3",
+          "projectName": "Lab 3",
+          "completionPercentage": 85,
+          "dueDate": "2026-03-30T00:00:00Z"
+        },
+        {
+          "projectId": "P15-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 80,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P15-2",
+          "projectName": "Lab 2",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-16T00:00:00Z"
+        },
+        {
+          "projectId": "P15-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 60,
+          "dueDate": "2026-04-01T00:00:00Z"
+        },
+        {
+          "projectId": "P15-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-04-15T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P15-5",
+          "projectName": "Lab 5",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-07T00:00:00Z"
+        },
+        {
+          "projectId": "P15-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 80,
+          "dueDate": "2026-03-31T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "projectId": "P16-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-01T00:00:00Z"
+        },
+        {
+          "projectId": "P16-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P16-2",
+          "projectName": "Lab 2",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-16T00:00:00Z"
+        },
+        {
+          "projectId": "P16-5",
+          "projectName": "Lab 5",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-04-07T00:00:00Z"
+        },
+        {
+          "projectId": "P16-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-15T00:00:00Z"
+        },
+        {
+          "projectId": "P16-6",
+          "projectName": "Lab 6",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-14T00:00:00Z"
+        },
+        {
+          "projectId": "P16-3",
+          "projectName": "Lab 3",
+          "completionPercentage": 60,
+          "dueDate": "2026-03-30T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P16-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-01T00:00:00Z"
+        },
+        {
+          "projectId": "P16-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-15T00:00:00Z"
+        },
+        {
+          "projectId": "P16-6",
+          "projectName": "Lab 6",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-14T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "projectId": "P17-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 100,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P17-5",
+          "projectName": "Lab 5",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-07T00:00:00Z"
+        },
+        {
+          "projectId": "P17-7",
+          "projectName": "Lab 7",
+          "completionPercentage": 60,
+          "dueDate": "2026-03-26T00:00:00Z"
+        },
+        {
+          "projectId": "P17-3",
+          "projectName": "Lab 3",
+          "completionPercentage": 80,
+          "dueDate": "2026-03-30T00:00:00Z"
+        },
+        {
+          "projectId": "P17-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-04-01T00:00:00Z"
+        },
+        {
+          "projectId": "P17-6",
+          "projectName": "Lab 6",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-14T00:00:00Z"
+        },
+        {
+          "projectId": "P17-2",
+          "projectName": "Lab 2",
+          "completionPercentage": 60,
+          "dueDate": "2026-04-16T00:00:00Z"
+        },
+        {
+          "projectId": "P17-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-15T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P17-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 100,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P17-5",
+          "projectName": "Lab 5",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-07T00:00:00Z"
+        },
+        {
+          "projectId": "P17-6",
+          "projectName": "Lab 6",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-14T00:00:00Z"
+        },
+        {
+          "projectId": "P17-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "projectId": "P18-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-01T00:00:00Z"
+        },
+        {
+          "projectId": "P18-7",
+          "projectName": "Lab 7",
+          "completionPercentage": 80,
+          "dueDate": "2026-03-26T00:00:00Z"
+        },
+        {
+          "projectId": "P18-8",
+          "projectName": "Lab 8",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-04-30T00:00:00Z"
+        },
+        {
+          "projectId": "P18-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 60,
+          "dueDate": "2026-04-15T00:00:00Z"
+        },
+        {
+          "projectId": "P18-3",
+          "projectName": "Lab 3",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-03-30T00:00:00Z"
+        },
+        {
+          "projectId": "P18-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 85,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P18-5",
+          "projectName": "Lab 5",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-07T00:00:00Z"
+        },
+        {
+          "projectId": "P18-6",
+          "projectName": "Lab 6",
+          "completionPercentage": 60,
+          "dueDate": "2026-04-14T00:00:00Z"
+        },
+        {
+          "projectId": "P18-2",
+          "projectName": "Lab 2",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-16T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P18-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-01T00:00:00Z"
+        },
+        {
+          "projectId": "P18-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 85,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P18-5",
+          "projectName": "Lab 5",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-07T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "projectId": "P19-2",
+          "projectName": "Lab 2",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-04-16T00:00:00Z"
+        },
+        {
+          "projectId": "P19-3",
+          "projectName": "Lab 3",
+          "completionPercentage": 100,
+          "dueDate": "2026-03-30T00:00:00Z"
+        },
+        {
+          "projectId": "P19-0",
+          "projectName": "Lab 0",
+          "completionPercentage": 60,
+          "dueDate": "2026-03-31T00:00:00Z"
+        },
+        {
+          "projectId": "P19-6",
+          "projectName": "Lab 6",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-14T00:00:00Z"
+        },
+        {
+          "projectId": "P19-7",
+          "projectName": "Lab 7",
+          "completionPercentage": 79.99,
+          "dueDate": "2026-03-26T00:00:00Z"
+        },
+        {
+          "projectId": "P19-8",
+          "projectName": "Lab 8",
+          "completionPercentage": 100,
+          "dueDate": "2026-04-30T00:00:00Z"
+        },
+        {
+          "projectId": "P19-5",
+          "projectName": "Lab 5",
+          "completionPercentage": 60,
+          "dueDate": "2026-04-07T00:00:00Z"
+        },
+        {
+          "projectId": "P19-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-01T00:00:00Z"
+        },
+        {
+          "projectId": "P19-9",
+          "projectName": "Lab 9",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-03T00:00:00Z"
+        },
+        {
+          "projectId": "P19-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-15T00:00:00Z"
+        }
+      ],
+      "expected": [
+        {
+          "projectId": "P19-6",
+          "projectName": "Lab 6",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-14T00:00:00Z"
+        },
+        {
+          "projectId": "P19-4",
+          "projectName": "Lab 4",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-01T00:00:00Z"
+        },
+        {
+          "projectId": "P19-9",
+          "projectName": "Lab 9",
+          "completionPercentage": 85,
+          "dueDate": "2026-04-03T00:00:00Z"
+        },
+        {
+          "projectId": "P19-1",
+          "projectName": "Lab 1",
+          "completionPercentage": 80,
+          "dueDate": "2026-04-15T00:00:00Z"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "methods": "requestListProject submitListProject"
+  }
+}

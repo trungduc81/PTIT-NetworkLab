@@ -1,0 +1,250 @@
+{
+  "code": "BANK4302",
+  "protocol": "ObjectService",
+  "task": "requestEmployee → submitEmployee. Tính workingDays từ startDate đến endDate, tính cả hai đầu và bỏ thứ Bảy, Chủ nhật.",
+  "tests": [
+    {
+      "input": {
+        "startDate": "2023-09-01T00:00:00Z",
+        "endDate": "2023-09-07T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2023-09-01T00:00:00Z",
+        "endDate": "2023-09-07T00:00:00Z",
+        "workingDays": 5
+      }
+    },
+    {
+      "input": {
+        "startDate": "2024-02-29T00:00:00Z",
+        "endDate": "2024-02-29T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2024-02-29T00:00:00Z",
+        "endDate": "2024-02-29T00:00:00Z",
+        "workingDays": 1
+      }
+    },
+    {
+      "input": {
+        "startDate": "2024-06-01T00:00:00Z",
+        "endDate": "2024-06-02T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2024-06-01T00:00:00Z",
+        "endDate": "2024-06-02T00:00:00Z",
+        "workingDays": 0
+      }
+    },
+    {
+      "input": {
+        "startDate": "2024-06-02T00:00:00Z",
+        "endDate": "2024-06-02T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2024-06-02T00:00:00Z",
+        "endDate": "2024-06-02T00:00:00Z",
+        "workingDays": 0
+      }
+    },
+    {
+      "input": {
+        "startDate": "2024-12-30T00:00:00Z",
+        "endDate": "2025-01-04T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2024-12-30T00:00:00Z",
+        "endDate": "2025-01-04T00:00:00Z",
+        "workingDays": 5
+      }
+    },
+    {
+      "input": {
+        "startDate": "2024-02-27T00:00:00Z",
+        "endDate": "2024-03-02T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2024-02-27T00:00:00Z",
+        "endDate": "2024-03-02T00:00:00Z",
+        "workingDays": 4
+      }
+    },
+    {
+      "input": {
+        "startDate": "2025-01-01T00:00:00Z",
+        "endDate": "2025-01-01T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2025-01-01T00:00:00Z",
+        "endDate": "2025-01-01T00:00:00Z",
+        "workingDays": 1
+      }
+    },
+    {
+      "input": {
+        "startDate": "2025-01-02T00:00:00Z",
+        "endDate": "2025-01-03T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2025-01-02T00:00:00Z",
+        "endDate": "2025-01-03T00:00:00Z",
+        "workingDays": 2
+      }
+    },
+    {
+      "input": {
+        "startDate": "2025-01-03T00:00:00Z",
+        "endDate": "2025-01-05T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2025-01-03T00:00:00Z",
+        "endDate": "2025-01-05T00:00:00Z",
+        "workingDays": 1
+      }
+    },
+    {
+      "input": {
+        "startDate": "2025-01-04T00:00:00Z",
+        "endDate": "2025-01-07T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2025-01-04T00:00:00Z",
+        "endDate": "2025-01-07T00:00:00Z",
+        "workingDays": 2
+      }
+    },
+    {
+      "input": {
+        "startDate": "2025-01-05T00:00:00Z",
+        "endDate": "2025-01-09T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2025-01-05T00:00:00Z",
+        "endDate": "2025-01-09T00:00:00Z",
+        "workingDays": 4
+      }
+    },
+    {
+      "input": {
+        "startDate": "2025-01-06T00:00:00Z",
+        "endDate": "2025-01-11T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2025-01-06T00:00:00Z",
+        "endDate": "2025-01-11T00:00:00Z",
+        "workingDays": 5
+      }
+    },
+    {
+      "input": {
+        "startDate": "2025-01-07T00:00:00Z",
+        "endDate": "2025-01-13T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2025-01-07T00:00:00Z",
+        "endDate": "2025-01-13T00:00:00Z",
+        "workingDays": 5
+      }
+    },
+    {
+      "input": {
+        "startDate": "2025-01-08T00:00:00Z",
+        "endDate": "2025-01-15T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2025-01-08T00:00:00Z",
+        "endDate": "2025-01-15T00:00:00Z",
+        "workingDays": 6
+      }
+    },
+    {
+      "input": {
+        "startDate": "2025-01-09T00:00:00Z",
+        "endDate": "2025-01-17T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2025-01-09T00:00:00Z",
+        "endDate": "2025-01-17T00:00:00Z",
+        "workingDays": 7
+      }
+    },
+    {
+      "input": {
+        "startDate": "2025-01-10T00:00:00Z",
+        "endDate": "2025-01-19T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2025-01-10T00:00:00Z",
+        "endDate": "2025-01-19T00:00:00Z",
+        "workingDays": 6
+      }
+    },
+    {
+      "input": {
+        "startDate": "2025-01-11T00:00:00Z",
+        "endDate": "2025-01-25T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2025-01-11T00:00:00Z",
+        "endDate": "2025-01-25T00:00:00Z",
+        "workingDays": 10
+      }
+    },
+    {
+      "input": {
+        "startDate": "2025-01-12T00:00:00Z",
+        "endDate": "2025-02-10T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2025-01-12T00:00:00Z",
+        "endDate": "2025-02-10T00:00:00Z",
+        "workingDays": 21
+      }
+    },
+    {
+      "input": {
+        "startDate": "2025-01-13T00:00:00Z",
+        "endDate": "2025-03-14T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2025-01-13T00:00:00Z",
+        "endDate": "2025-03-14T00:00:00Z",
+        "workingDays": 45
+      }
+    },
+    {
+      "input": {
+        "startDate": "2025-01-14T00:00:00Z",
+        "endDate": "2026-01-14T00:00:00Z",
+        "workingDays": 0
+      },
+      "expected": {
+        "startDate": "2025-01-14T00:00:00Z",
+        "endDate": "2026-01-14T00:00:00Z",
+        "workingDays": 262
+      }
+    }
+  ],
+  "meta": {
+    "methods": "requestEmployee submitEmployee"
+  }
+}

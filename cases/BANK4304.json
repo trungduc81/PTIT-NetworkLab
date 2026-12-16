@@ -1,0 +1,827 @@
+{
+  "code": "BANK4304",
+  "protocol": "ObjectService",
+  "task": "requestListStudent → submitStudentGroups. Gửi 4 nhóm tên A, B, C, D theo thứ tự đó, giữ thứ tự gốc trong mỗi nhóm, kể cả nhóm rỗng. Ngưỡng dưới lần lượt là 8, 6.5, 5, 0.",
+  "tests": [
+    {
+      "input": [
+        {
+          "name": "An",
+          "score": 8
+        }
+      ],
+      "expected": [
+        [
+          "An"
+        ],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "input": [
+        {
+          "name": "Mai",
+          "score": 8
+        },
+        {
+          "name": "Kiên",
+          "score": 6.5
+        }
+      ],
+      "expected": [
+        [
+          "Mai"
+        ],
+        [
+          "Kiên"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "input": [
+        {
+          "name": "Kiên",
+          "score": 8
+        },
+        {
+          "name": "Linh",
+          "score": 6.5
+        },
+        {
+          "name": "Nam",
+          "score": 5
+        }
+      ],
+      "expected": [
+        [
+          "Kiên"
+        ],
+        [
+          "Linh"
+        ],
+        [
+          "Nam"
+        ],
+        []
+      ]
+    },
+    {
+      "input": [
+        {
+          "name": "Linh",
+          "score": 8
+        },
+        {
+          "name": "Nam",
+          "score": 6.5
+        },
+        {
+          "name": "Vy",
+          "score": 5
+        },
+        {
+          "name": "Đạt",
+          "score": 4.99
+        }
+      ],
+      "expected": [
+        [
+          "Linh"
+        ],
+        [
+          "Nam"
+        ],
+        [
+          "Vy"
+        ],
+        [
+          "Đạt"
+        ]
+      ]
+    },
+    {
+      "input": [
+        {
+          "name": "Nam",
+          "score": 8
+        },
+        {
+          "name": "Vy",
+          "score": 6.5
+        },
+        {
+          "name": "Đạt",
+          "score": 5
+        },
+        {
+          "name": "Huy",
+          "score": 4.99
+        },
+        {
+          "name": "Yến",
+          "score": 0
+        }
+      ],
+      "expected": [
+        [
+          "Nam"
+        ],
+        [
+          "Vy"
+        ],
+        [
+          "Đạt"
+        ],
+        [
+          "Huy",
+          "Yến"
+        ]
+      ]
+    },
+    {
+      "input": [
+        {
+          "name": "Vy",
+          "score": 8
+        },
+        {
+          "name": "Đạt",
+          "score": 6.5
+        },
+        {
+          "name": "Huy",
+          "score": 5
+        },
+        {
+          "name": "Yến",
+          "score": 4.99
+        },
+        {
+          "name": "Bình",
+          "score": 0
+        },
+        {
+          "name": "An",
+          "score": 10
+        }
+      ],
+      "expected": [
+        [
+          "Vy",
+          "An"
+        ],
+        [
+          "Đạt"
+        ],
+        [
+          "Huy"
+        ],
+        [
+          "Yến",
+          "Bình"
+        ]
+      ]
+    },
+    {
+      "input": [
+        {
+          "name": "Đạt",
+          "score": 8
+        },
+        {
+          "name": "Huy",
+          "score": 6.5
+        },
+        {
+          "name": "Yến",
+          "score": 5
+        },
+        {
+          "name": "Bình",
+          "score": 4.99
+        },
+        {
+          "name": "An",
+          "score": 0
+        },
+        {
+          "name": "Mai",
+          "score": 10
+        },
+        {
+          "name": "Kiên",
+          "score": 7.99
+        }
+      ],
+      "expected": [
+        [
+          "Đạt",
+          "Mai"
+        ],
+        [
+          "Huy",
+          "Kiên"
+        ],
+        [
+          "Yến"
+        ],
+        [
+          "Bình",
+          "An"
+        ]
+      ]
+    },
+    {
+      "input": [
+        {
+          "name": "Huy",
+          "score": 8
+        },
+        {
+          "name": "Yến",
+          "score": 6.5
+        },
+        {
+          "name": "Bình",
+          "score": 5
+        },
+        {
+          "name": "An",
+          "score": 4.99
+        },
+        {
+          "name": "Mai",
+          "score": 0
+        },
+        {
+          "name": "Kiên",
+          "score": 10
+        },
+        {
+          "name": "Linh",
+          "score": 7.99
+        },
+        {
+          "name": "Nam",
+          "score": 6.49
+        }
+      ],
+      "expected": [
+        [
+          "Huy",
+          "Kiên"
+        ],
+        [
+          "Yến",
+          "Linh"
+        ],
+        [
+          "Bình",
+          "Nam"
+        ],
+        [
+          "An",
+          "Mai"
+        ]
+      ]
+    },
+    {
+      "input": [
+        {
+          "name": "Yến",
+          "score": 8
+        },
+        {
+          "name": "Bình",
+          "score": 6.5
+        },
+        {
+          "name": "An",
+          "score": 5
+        },
+        {
+          "name": "Mai",
+          "score": 4.99
+        },
+        {
+          "name": "Kiên",
+          "score": 0
+        },
+        {
+          "name": "Linh",
+          "score": 10
+        },
+        {
+          "name": "Nam",
+          "score": 7.99
+        },
+        {
+          "name": "Vy",
+          "score": 6.49
+        },
+        {
+          "name": "Đạt",
+          "score": 9.5
+        }
+      ],
+      "expected": [
+        [
+          "Yến",
+          "Linh",
+          "Đạt"
+        ],
+        [
+          "Bình",
+          "Nam"
+        ],
+        [
+          "An",
+          "Vy"
+        ],
+        [
+          "Mai",
+          "Kiên"
+        ]
+      ]
+    },
+    {
+      "input": [
+        {
+          "name": "Bình",
+          "score": 8
+        },
+        {
+          "name": "An",
+          "score": 6.5
+        },
+        {
+          "name": "Mai",
+          "score": 5
+        },
+        {
+          "name": "Kiên",
+          "score": 4.99
+        },
+        {
+          "name": "Linh",
+          "score": 0
+        },
+        {
+          "name": "Nam",
+          "score": 10
+        },
+        {
+          "name": "Vy",
+          "score": 7.99
+        },
+        {
+          "name": "Đạt",
+          "score": 6.49
+        },
+        {
+          "name": "Huy",
+          "score": 9.5
+        },
+        {
+          "name": "Yến",
+          "score": 2
+        }
+      ],
+      "expected": [
+        [
+          "Bình",
+          "Nam",
+          "Huy"
+        ],
+        [
+          "An",
+          "Vy"
+        ],
+        [
+          "Mai",
+          "Đạt"
+        ],
+        [
+          "Kiên",
+          "Linh",
+          "Yến"
+        ]
+      ]
+    },
+    {
+      "input": [
+        {
+          "name": "An",
+          "score": 6.5
+        }
+      ],
+      "expected": [
+        [],
+        [
+          "An"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "input": [
+        {
+          "name": "Mai",
+          "score": 6.5
+        },
+        {
+          "name": "Kiên",
+          "score": 5
+        }
+      ],
+      "expected": [
+        [],
+        [
+          "Mai"
+        ],
+        [
+          "Kiên"
+        ],
+        []
+      ]
+    },
+    {
+      "input": [
+        {
+          "name": "Nam",
+          "score": 4.99
+        },
+        {
+          "name": "Linh",
+          "score": 5
+        },
+        {
+          "name": "Kiên",
+          "score": 6.5
+        }
+      ],
+      "expected": [
+        [],
+        [
+          "Kiên"
+        ],
+        [
+          "Linh"
+        ],
+        [
+          "Nam"
+        ]
+      ]
+    },
+    {
+      "input": [
+        {
+          "name": "Linh",
+          "score": 6.5
+        },
+        {
+          "name": "Nam",
+          "score": 5
+        },
+        {
+          "name": "Đạt",
+          "score": 0
+        },
+        {
+          "name": "Vy",
+          "score": 4.99
+        }
+      ],
+      "expected": [
+        [],
+        [
+          "Linh"
+        ],
+        [
+          "Nam"
+        ],
+        [
+          "Đạt",
+          "Vy"
+        ]
+      ]
+    },
+    {
+      "input": [
+        {
+          "name": "Nam",
+          "score": 6.5
+        },
+        {
+          "name": "Huy",
+          "score": 0
+        },
+        {
+          "name": "Đạt",
+          "score": 4.99
+        },
+        {
+          "name": "Yến",
+          "score": 10
+        },
+        {
+          "name": "Vy",
+          "score": 5
+        }
+      ],
+      "expected": [
+        [
+          "Yến"
+        ],
+        [
+          "Nam"
+        ],
+        [
+          "Vy"
+        ],
+        [
+          "Huy",
+          "Đạt"
+        ]
+      ]
+    },
+    {
+      "input": [
+        {
+          "name": "Huy",
+          "score": 4.99
+        },
+        {
+          "name": "Vy",
+          "score": 6.5
+        },
+        {
+          "name": "An",
+          "score": 7.99
+        },
+        {
+          "name": "Bình",
+          "score": 10
+        },
+        {
+          "name": "Yến",
+          "score": 0
+        },
+        {
+          "name": "Đạt",
+          "score": 5
+        }
+      ],
+      "expected": [
+        [
+          "Bình"
+        ],
+        [
+          "Vy",
+          "An"
+        ],
+        [
+          "Đạt"
+        ],
+        [
+          "Huy",
+          "Yến"
+        ]
+      ]
+    },
+    {
+      "input": [
+        {
+          "name": "Yến",
+          "score": 4.99
+        },
+        {
+          "name": "An",
+          "score": 10
+        },
+        {
+          "name": "Huy",
+          "score": 5
+        },
+        {
+          "name": "Kiên",
+          "score": 6.49
+        },
+        {
+          "name": "Bình",
+          "score": 0
+        },
+        {
+          "name": "Mai",
+          "score": 7.99
+        },
+        {
+          "name": "Đạt",
+          "score": 6.5
+        }
+      ],
+      "expected": [
+        [
+          "An"
+        ],
+        [
+          "Mai",
+          "Đạt"
+        ],
+        [
+          "Huy",
+          "Kiên"
+        ],
+        [
+          "Yến",
+          "Bình"
+        ]
+      ]
+    },
+    {
+      "input": [
+        {
+          "name": "Nam",
+          "score": 9.5
+        },
+        {
+          "name": "Huy",
+          "score": 6.5
+        },
+        {
+          "name": "Yến",
+          "score": 5
+        },
+        {
+          "name": "An",
+          "score": 0
+        },
+        {
+          "name": "Bình",
+          "score": 4.99
+        },
+        {
+          "name": "Linh",
+          "score": 6.49
+        },
+        {
+          "name": "Kiên",
+          "score": 7.99
+        },
+        {
+          "name": "Mai",
+          "score": 10
+        }
+      ],
+      "expected": [
+        [
+          "Nam",
+          "Mai"
+        ],
+        [
+          "Huy",
+          "Kiên"
+        ],
+        [
+          "Yến",
+          "Linh"
+        ],
+        [
+          "An",
+          "Bình"
+        ]
+      ]
+    },
+    {
+      "input": [
+        {
+          "name": "An",
+          "score": 4.99
+        },
+        {
+          "name": "Yến",
+          "score": 6.5
+        },
+        {
+          "name": "Kiên",
+          "score": 10
+        },
+        {
+          "name": "Mai",
+          "score": 0
+        },
+        {
+          "name": "Bình",
+          "score": 5
+        },
+        {
+          "name": "Linh",
+          "score": 7.99
+        },
+        {
+          "name": "Nam",
+          "score": 6.49
+        },
+        {
+          "name": "Vy",
+          "score": 9.5
+        },
+        {
+          "name": "Đạt",
+          "score": 2
+        }
+      ],
+      "expected": [
+        [
+          "Kiên",
+          "Vy"
+        ],
+        [
+          "Yến",
+          "Linh"
+        ],
+        [
+          "Bình",
+          "Nam"
+        ],
+        [
+          "An",
+          "Mai",
+          "Đạt"
+        ]
+      ]
+    },
+    {
+      "input": [
+        {
+          "name": "Yến",
+          "score": 8
+        },
+        {
+          "name": "Huy",
+          "score": 2
+        },
+        {
+          "name": "Kiên",
+          "score": 0
+        },
+        {
+          "name": "Đạt",
+          "score": 9.5
+        },
+        {
+          "name": "Mai",
+          "score": 4.99
+        },
+        {
+          "name": "Linh",
+          "score": 10
+        },
+        {
+          "name": "An",
+          "score": 5
+        },
+        {
+          "name": "Nam",
+          "score": 7.99
+        },
+        {
+          "name": "Bình",
+          "score": 6.5
+        },
+        {
+          "name": "Vy",
+          "score": 6.49
+        }
+      ],
+      "expected": [
+        [
+          "Yến",
+          "Đạt",
+          "Linh"
+        ],
+        [
+          "Nam",
+          "Bình"
+        ],
+        [
+          "An",
+          "Vy"
+        ],
+        [
+          "Huy",
+          "Kiên",
+          "Mai"
+        ]
+      ]
+    }
+  ],
+  "meta": {
+    "methods": "requestListStudent submitStudentGroups"
+  }
+}

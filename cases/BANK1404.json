@@ -1,0 +1,310 @@
+{
+  "code": "BANK1404",
+  "protocol": "TCP809",
+  "task": "TCP.Customer. Đổi name thành TEN, Ho Dem và dayOfBirth từ MM-dd-yyyy sang dd/MM/yyyy. userName là các chữ cái đầu của họ, đệm rồi tên, viết thường.",
+  "tests": [
+    {
+      "input": {
+        "id": 1,
+        "code": "C001",
+        "name": "ngo thu ha",
+        "dayOfBirth": "07-15-2023"
+      },
+      "expected": {
+        "id": 1,
+        "code": "C001",
+        "name": "HA, Ngo Thu",
+        "dayOfBirth": "15/07/2023",
+        "userName": "ntha"
+      }
+    },
+    {
+      "input": {
+        "id": 2,
+        "code": "C002",
+        "name": "LE yen",
+        "dayOfBirth": "02-29-2000"
+      },
+      "expected": {
+        "id": 2,
+        "code": "C002",
+        "name": "YEN, Le",
+        "dayOfBirth": "29/02/2000",
+        "userName": "lyen"
+      }
+    },
+    {
+      "input": {
+        "id": 3,
+        "code": "C003",
+        "name": "Bui AnH DuY",
+        "dayOfBirth": "12-31-1999"
+      },
+      "expected": {
+        "id": 3,
+        "code": "C003",
+        "name": "DUY, Bui Anh",
+        "dayOfBirth": "31/12/1999",
+        "userName": "baduy"
+      }
+    },
+    {
+      "input": {
+        "id": 4,
+        "code": "C004",
+        "name": "vu minh ngoc nhi",
+        "dayOfBirth": "01-01-2024"
+      },
+      "expected": {
+        "id": 4,
+        "code": "C004",
+        "name": "NHI, Vu Minh Ngoc",
+        "dayOfBirth": "01/01/2024",
+        "userName": "vmnnhi"
+      }
+    },
+    {
+      "input": {
+        "id": 5,
+        "code": "C005",
+        "name": "TrAn Van PHUC",
+        "dayOfBirth": "09-09-2009"
+      },
+      "expected": {
+        "id": 5,
+        "code": "C005",
+        "name": "PHUC, Tran Van",
+        "dayOfBirth": "09/09/2009",
+        "userName": "tvphuc"
+      }
+    },
+    {
+      "input": {
+        "id": 6,
+        "code": "C006",
+        "name": "dinh bao an",
+        "dayOfBirth": "05-23-1995"
+      },
+      "expected": {
+        "id": 6,
+        "code": "C006",
+        "name": "AN, Dinh Bao",
+        "dayOfBirth": "23/05/1995",
+        "userName": "dban"
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "code": "C007",
+        "name": "vu thu",
+        "dayOfBirth": "02-28-2007"
+      },
+      "expected": {
+        "id": 7,
+        "code": "C007",
+        "name": "THU, Vu",
+        "dayOfBirth": "28/02/2007",
+        "userName": "vthu"
+      }
+    },
+    {
+      "input": {
+        "id": 8,
+        "code": "C008",
+        "name": "le VAN tai",
+        "dayOfBirth": "06-08-2006"
+      },
+      "expected": {
+        "id": 8,
+        "code": "C008",
+        "name": "TAI, Le Van",
+        "dayOfBirth": "08/06/2006",
+        "userName": "lvtai"
+      }
+    },
+    {
+      "input": {
+        "id": 9,
+        "code": "C009",
+        "name": "truong ngoc quynh anh",
+        "dayOfBirth": "04-30-2008"
+      },
+      "expected": {
+        "id": 9,
+        "code": "C009",
+        "name": "ANH, Truong Ngoc Quynh",
+        "dayOfBirth": "30/04/2008",
+        "userName": "tnqanh"
+      }
+    },
+    {
+      "input": {
+        "id": 10,
+        "code": "C010",
+        "name": "LA KHA",
+        "dayOfBirth": "10-10-2010"
+      },
+      "expected": {
+        "id": 10,
+        "code": "C010",
+        "name": "KHA, La",
+        "dayOfBirth": "10/10/2010",
+        "userName": "lkha"
+      }
+    },
+    {
+      "input": {
+        "id": 11,
+        "code": "C011",
+        "name": "do gia linh",
+        "dayOfBirth": "03-02-2011"
+      },
+      "expected": {
+        "id": 11,
+        "code": "C011",
+        "name": "LINH, Do Gia",
+        "dayOfBirth": "02/03/2011",
+        "userName": "dglinh"
+      }
+    },
+    {
+      "input": {
+        "id": 12,
+        "code": "C012",
+        "name": "nguyen thanh tung",
+        "dayOfBirth": "02-29-2012"
+      },
+      "expected": {
+        "id": 12,
+        "code": "C012",
+        "name": "TUNG, Nguyen Thanh",
+        "dayOfBirth": "29/02/2012",
+        "userName": "nttung"
+      }
+    },
+    {
+      "input": {
+        "id": 13,
+        "code": "C013",
+        "name": "hoang thi mai chi",
+        "dayOfBirth": "07-04-2013"
+      },
+      "expected": {
+        "id": 13,
+        "code": "C013",
+        "name": "CHI, Hoang Thi Mai",
+        "dayOfBirth": "04/07/2013",
+        "userName": "htmchi"
+      }
+    },
+    {
+      "input": {
+        "id": 14,
+        "code": "C014",
+        "name": "PHAM MINH",
+        "dayOfBirth": "09-30-2014"
+      },
+      "expected": {
+        "id": 14,
+        "code": "C014",
+        "name": "MINH, Pham",
+        "dayOfBirth": "30/09/2014",
+        "userName": "pminh"
+      }
+    },
+    {
+      "input": {
+        "id": 15,
+        "code": "C015",
+        "name": "ha cong tu",
+        "dayOfBirth": "11-17-2015"
+      },
+      "expected": {
+        "id": 15,
+        "code": "C015",
+        "name": "TU, Ha Cong",
+        "dayOfBirth": "17/11/2015",
+        "userName": "hctu"
+      }
+    },
+    {
+      "input": {
+        "id": 16,
+        "code": "C016",
+        "name": "ly duc anh",
+        "dayOfBirth": "08-05-2016"
+      },
+      "expected": {
+        "id": 16,
+        "code": "C016",
+        "name": "ANH, Ly Duc",
+        "dayOfBirth": "05/08/2016",
+        "userName": "ldanh"
+      }
+    },
+    {
+      "input": {
+        "id": 17,
+        "code": "C017",
+        "name": "phan hong van",
+        "dayOfBirth": "12-20-2017"
+      },
+      "expected": {
+        "id": 17,
+        "code": "C017",
+        "name": "VAN, Phan Hong",
+        "dayOfBirth": "20/12/2017",
+        "userName": "phvan"
+      }
+    },
+    {
+      "input": {
+        "id": 18,
+        "code": "C018",
+        "name": "mai thao",
+        "dayOfBirth": "03-31-2018"
+      },
+      "expected": {
+        "id": 18,
+        "code": "C018",
+        "name": "THAO, Mai",
+        "dayOfBirth": "31/03/2018",
+        "userName": "mthao"
+      }
+    },
+    {
+      "input": {
+        "id": 19,
+        "code": "C019",
+        "name": "DAO SON",
+        "dayOfBirth": "11-01-2019"
+      },
+      "expected": {
+        "id": 19,
+        "code": "C019",
+        "name": "SON, Dao",
+        "dayOfBirth": "01/11/2019",
+        "userName": "dson"
+      }
+    },
+    {
+      "input": {
+        "id": 20,
+        "code": "C020",
+        "name": "vuong hoang gia khang",
+        "dayOfBirth": "02-29-2020"
+      },
+      "expected": {
+        "id": 20,
+        "code": "C020",
+        "name": "KHANG, Vuong Hoang Gia",
+        "dayOfBirth": "29/02/2020",
+        "userName": "vhgkhang"
+      }
+    }
+  ],
+  "meta": {
+    "objectType": "TCP.Customer"
+  }
+}

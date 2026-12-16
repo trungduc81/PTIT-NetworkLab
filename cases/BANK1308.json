@@ -1,0 +1,87 @@
+{
+  "code": "BANK1308",
+  "protocol": "TCP808",
+  "task": "Chia từ theo độ dài dưới 4, từ 4 đến 7, trên 7. Giữ thứ tự trong nhóm. Gửi dạng [a, is],[word],[practice], nhóm rỗng là [].",
+  "tests": [
+    {
+      "input": "abc abcd abcdefg abcdefgh",
+      "expected": "[abc],[abcd, abcdefg],[abcdefgh]"
+    },
+    {
+      "input": "a an the",
+      "expected": "[a, an, the],[],[]"
+    },
+    {
+      "input": "java book network",
+      "expected": "[],[java, book, network],[]"
+    },
+    {
+      "input": "application protocol",
+      "expected": "[],[],[application, protocol]"
+    },
+    {
+      "input": "x",
+      "expected": "[x],[],[]"
+    },
+    {
+      "input": "code code code",
+      "expected": "[],[code, code, code],[]"
+    },
+    {
+      "input": "big sockets internet LAN transfer",
+      "expected": "[big, LAN],[sockets],[internet, transfer]"
+    },
+    {
+      "input": "network",
+      "expected": "[],[network],[]"
+    },
+    {
+      "input": "socket PTIT so",
+      "expected": "[so],[socket, PTIT],[]"
+    },
+    {
+      "input": "go java connection lab",
+      "expected": "[go, lab],[java],[connection]"
+    },
+    {
+      "input": "packet apple Queue ACE JavaScript",
+      "expected": "[ACE],[packet, apple, Queue],[JavaScript]"
+    },
+    {
+      "input": "java by client java PTIT output",
+      "expected": "[by],[java, client, java, PTIT, output],[]"
+    },
+    {
+      "input": "XYZ up so Loop XYZ buffer banana",
+      "expected": "[XYZ, up, so, XYZ],[Loop, buffer, banana],[]"
+    },
+    {
+      "input": "server output packet JavaScript server String Bee buffer",
+      "expected": "[Bee],[server, output, packet, server, String, buffer],[JavaScript]"
+    },
+    {
+      "input": "JavaScript matrix TCP java XYZ String Cat XYZ matrix",
+      "expected": "[TCP, XYZ, Cat, XYZ],[matrix, java, String, matrix],[JavaScript]"
+    },
+    {
+      "input": "banana is Bee Loop so programming alpha up XYZ connection",
+      "expected": "[is, Bee, so, up, XYZ],[banana, Loop, alpha],[programming, connection]"
+    },
+    {
+      "input": "Bee java socket Queue is TCP lab buffer lab Loop by",
+      "expected": "[Bee, is, TCP, lab, lab, by],[java, socket, Queue, buffer, Loop],[]"
+    },
+    {
+      "input": "packet Queue up is NETWORK NETWORK output banana socket NETWORK Java apple",
+      "expected": "[up, is],[packet, Queue, NETWORK, NETWORK, output, banana, socket, NETWORK, Java, apple],[]"
+    },
+    {
+      "input": "JavaScript apple Bee lab Bee output is XYZ so Bee lab client by",
+      "expected": "[Bee, lab, Bee, is, XYZ, so, Bee, lab, by],[apple, output, client],[JavaScript]"
+    },
+    {
+      "input": "XYZ matrix JavaScript up Queue packet lab XYZ so Bee lab client Queue JavaScript",
+      "expected": "[XYZ, up, lab, XYZ, so, Bee, lab],[matrix, Queue, packet, client, Queue],[JavaScript, JavaScript]"
+    }
+  ]
+}

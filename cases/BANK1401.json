@@ -1,0 +1,271 @@
+{
+  "code": "BANK1401",
+  "protocol": "TCP809",
+  "task": "TCP.Student. Đặt gpaLetter theo ngưỡng gpa lớn hơn 3.7f, 3.0f, 2.0f, 1.0f, 0 tương ứng A, B, C, D, F. Chọn ngưỡng cao nhất thỏa mãn.",
+  "tests": [
+    {
+      "input": {
+        "id": 1,
+        "code": "SV001",
+        "gpa": 3.45
+      },
+      "expected": {
+        "id": 1,
+        "code": "SV001",
+        "gpa": 3.45,
+        "gpaLetter": "B"
+      }
+    },
+    {
+      "input": {
+        "id": 2,
+        "code": "SV002",
+        "gpa": 0.01
+      },
+      "expected": {
+        "id": 2,
+        "code": "SV002",
+        "gpa": 0.01,
+        "gpaLetter": "F"
+      }
+    },
+    {
+      "input": {
+        "id": 3,
+        "code": "SV003",
+        "gpa": 0.5
+      },
+      "expected": {
+        "id": 3,
+        "code": "SV003",
+        "gpa": 0.5,
+        "gpaLetter": "F"
+      }
+    },
+    {
+      "input": {
+        "id": 4,
+        "code": "SV004",
+        "gpa": 0.99
+      },
+      "expected": {
+        "id": 4,
+        "code": "SV004",
+        "gpa": 0.99,
+        "gpaLetter": "F"
+      }
+    },
+    {
+      "input": {
+        "id": 5,
+        "code": "SV005",
+        "gpa": 1.0
+      },
+      "expected": {
+        "id": 5,
+        "code": "SV005",
+        "gpa": 1.0,
+        "gpaLetter": "F"
+      }
+    },
+    {
+      "input": {
+        "id": 6,
+        "code": "SV006",
+        "gpa": 1.01
+      },
+      "expected": {
+        "id": 6,
+        "code": "SV006",
+        "gpa": 1.01,
+        "gpaLetter": "D"
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "code": "SV007",
+        "gpa": 1.75
+      },
+      "expected": {
+        "id": 7,
+        "code": "SV007",
+        "gpa": 1.75,
+        "gpaLetter": "D"
+      }
+    },
+    {
+      "input": {
+        "id": 8,
+        "code": "SV008",
+        "gpa": 1.99
+      },
+      "expected": {
+        "id": 8,
+        "code": "SV008",
+        "gpa": 1.99,
+        "gpaLetter": "D"
+      }
+    },
+    {
+      "input": {
+        "id": 9,
+        "code": "SV009",
+        "gpa": 2.0
+      },
+      "expected": {
+        "id": 9,
+        "code": "SV009",
+        "gpa": 2.0,
+        "gpaLetter": "D"
+      }
+    },
+    {
+      "input": {
+        "id": 10,
+        "code": "SV010",
+        "gpa": 2.01
+      },
+      "expected": {
+        "id": 10,
+        "code": "SV010",
+        "gpa": 2.01,
+        "gpaLetter": "C"
+      }
+    },
+    {
+      "input": {
+        "id": 11,
+        "code": "SV011",
+        "gpa": 2.5
+      },
+      "expected": {
+        "id": 11,
+        "code": "SV011",
+        "gpa": 2.5,
+        "gpaLetter": "C"
+      }
+    },
+    {
+      "input": {
+        "id": 12,
+        "code": "SV012",
+        "gpa": 2.99
+      },
+      "expected": {
+        "id": 12,
+        "code": "SV012",
+        "gpa": 2.99,
+        "gpaLetter": "C"
+      }
+    },
+    {
+      "input": {
+        "id": 13,
+        "code": "SV013",
+        "gpa": 3.0
+      },
+      "expected": {
+        "id": 13,
+        "code": "SV013",
+        "gpa": 3.0,
+        "gpaLetter": "C"
+      }
+    },
+    {
+      "input": {
+        "id": 14,
+        "code": "SV014",
+        "gpa": 3.01
+      },
+      "expected": {
+        "id": 14,
+        "code": "SV014",
+        "gpa": 3.01,
+        "gpaLetter": "B"
+      }
+    },
+    {
+      "input": {
+        "id": 15,
+        "code": "SV015",
+        "gpa": 3.69
+      },
+      "expected": {
+        "id": 15,
+        "code": "SV015",
+        "gpa": 3.69,
+        "gpaLetter": "B"
+      }
+    },
+    {
+      "input": {
+        "id": 16,
+        "code": "SV016",
+        "gpa": 3.7
+      },
+      "expected": {
+        "id": 16,
+        "code": "SV016",
+        "gpa": 3.7,
+        "gpaLetter": "B"
+      }
+    },
+    {
+      "input": {
+        "id": 17,
+        "code": "SV017",
+        "gpa": 3.71
+      },
+      "expected": {
+        "id": 17,
+        "code": "SV017",
+        "gpa": 3.71,
+        "gpaLetter": "A"
+      }
+    },
+    {
+      "input": {
+        "id": 18,
+        "code": "SV018",
+        "gpa": 3.82
+      },
+      "expected": {
+        "id": 18,
+        "code": "SV018",
+        "gpa": 3.82,
+        "gpaLetter": "A"
+      }
+    },
+    {
+      "input": {
+        "id": 19,
+        "code": "SV019",
+        "gpa": 3.99
+      },
+      "expected": {
+        "id": 19,
+        "code": "SV019",
+        "gpa": 3.99,
+        "gpaLetter": "A"
+      }
+    },
+    {
+      "input": {
+        "id": 20,
+        "code": "SV020",
+        "gpa": 4.0
+      },
+      "expected": {
+        "id": 20,
+        "code": "SV020",
+        "gpa": 4.0,
+        "gpaLetter": "A"
+      }
+    }
+  ],
+  "meta": {
+    "objectType": "TCP.Student",
+    "epsilon": 1e-05
+  }
+}

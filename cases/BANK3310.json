@@ -1,0 +1,87 @@
+{
+  "code": "BANK3310",
+  "protocol": "RMICharacterService",
+  "task": "Đếm mọi ký tự, phân biệt hoa thường. Ghép ký tự với tổng số lần xuất hiện theo thứ tự gặp lần đầu, ví dụ ABA thành A2B1.",
+  "tests": [
+    {
+      "input": "a",
+      "expected": "a1"
+    },
+    {
+      "input": "ab",
+      "expected": "a1b1"
+    },
+    {
+      "input": "ba",
+      "expected": "b1a1"
+    },
+    {
+      "input": "AAA",
+      "expected": "A3"
+    },
+    {
+      "input": "aaAA",
+      "expected": "a2A2"
+    },
+    {
+      "input": "ABACA",
+      "expected": "A3B1C1"
+    },
+    {
+      "input": "XYZZYX",
+      "expected": "X2Y2Z2"
+    },
+    {
+      "input": "x y x",
+      "expected": "x2 2y1"
+    },
+    {
+      "input": "ABab",
+      "expected": "A1B1a1b1"
+    },
+    {
+      "input": "123211",
+      "expected": "132231"
+    },
+    {
+      "input": "a! a!",
+      "expected": "a2!2 1"
+    },
+    {
+      "input": "Tôi đi học",
+      "expected": "T1ô1i2 2đ1h1ọ1c1"
+    },
+    {
+      "input": "RMI test",
+      "expected": "R1M1I1 1t2e1s1"
+    },
+    {
+      "input": "Xin Chào",
+      "expected": "X1i1n1 1C1h1à1o1"
+    },
+    {
+      "input": "DDDDDDDDDDDDEEEEEEEEEE",
+      "expected": "D12E10"
+    },
+    {
+      "input": "ABCAABCDE",
+      "expected": "A3B2C2D1E1"
+    },
+    {
+      "input": "   ",
+      "expected": " 3"
+    },
+    {
+      "input": "abc123ABC",
+      "expected": "a1b1c1112131A1B1C1"
+    },
+    {
+      "input": "ZzZzZz__",
+      "expected": "Z3z3_2"
+    },
+    {
+      "input": "Mississippi",
+      "expected": "M1i4s4p2"
+    }
+  ]
+}

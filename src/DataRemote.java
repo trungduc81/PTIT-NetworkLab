@@ -1,8 +1,9 @@
 public class DataRemote implements RMI.DataService {
   public Object requestData(String studentCode, String qCode) throws java.rmi.RemoteException {
     Lab.request(studentCode, qCode, "requestData");
-    return (Object)
-        Lab.gson.fromJson(Lab.input, Lab.code.equals("IfI5AxFX") ? int[].class : String.class);
+    if (Lab.input.isJsonArray()) return Lab.gson.fromJson(Lab.input, int[].class);
+    if (Lab.input.getAsJsonPrimitive().isNumber()) return Lab.input.getAsInt();
+    return Lab.input.getAsString();
   }
 
   public void submitData(String studentCode, String qCode, Object data)

@@ -1,12 +1,33 @@
+import java.io.Serializable;
+import java.rmi.RemoteException;
+
 public class ObjectRemote implements RMI.ObjectService {
-  public java.io.Serializable requestObject(String studentCode, String qCode)
-      throws java.rmi.RemoteException {
-    Lab.request(studentCode, qCode, "requestObject");
-    return (java.io.Serializable) Lab.gson.fromJson(Lab.input, RMI.TicketSla.class);
+  private static Class<? extends Serializable> objectType() {
+    if (!Lab.meta.has("inputType")) return RMI.TicketSla.class;
+    return switch (Lab.meta.get("inputType").getAsString()) {
+      case "RMI.Employee" -> RMI.Employee.class;
+      case "RMI.Book" -> RMI.Book.class;
+      case "RMI.BookX" -> RMI.BookX.class;
+      case "RMI.Student" -> RMI.Student.class;
+      case "RMI.Event" -> RMI.Event.class;
+      case "RMI.Order" -> RMI.Order.class;
+      case "RMI.Ticket" -> RMI.Ticket.class;
+      default -> throw new IllegalArgumentException("Kiểu RMI Object không được hỗ trợ");
+    };
   }
 
-  public void submitObject(String studentCode, String qCode, java.io.Serializable data)
-      throws java.rmi.RemoteException {
+  public Serializable requestObject(String studentCode, String qCode) throws RemoteException {
+    Lab.request(studentCode, qCode, "requestObject");
+    return Lab.gson.fromJson(Lab.input, objectType());
+  }
+
+  public void submitObject(String studentCode, String qCode, Serializable data)
+      throws RemoteException {
+    if (!objectType().isInstance(data)) {
+      String message = "Cần gửi đối tượng " + objectType().getName();
+      Lab.report("Protocol Error", message);
+      throw new RemoteException(message);
+    }
     Lab.submit(studentCode, qCode, "submitObject", data);
   }
 }
