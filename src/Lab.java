@@ -95,9 +95,9 @@ public class Lab {
     validate(student, question, method);
     judge.LiveSubmissionListener live = liveListener;
     if (live != null) {
+      live.onRequest(student, method);
       sessions.clear();
       sessions.add(student);
-      live.onRequest(student, method);
       return;
     }
     // In sequential practice the student has one outstanding prompt at a time.

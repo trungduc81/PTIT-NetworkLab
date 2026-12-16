@@ -16,16 +16,17 @@ Auto Judge giúp bạn **giữ nguyên 100% mã nguồn Java Client giống khi 
 
 ---
 
-## 1.5. Giao diện trực quan (Chấm 1 lượt 20 ca · Giống DB-PTIT)
+## 1.5. Giao diện trực quan (Không cần chọn file · Bấm Run 1 lần trong IDE → Tự chấm đủ 20 ca)
 
-Nếu bạn không muốn gõ lệnh CMD mà muốn **chạy 1 phát đủ 20 ca** và xem ngay **Số test đúng / Số test sai** giống DB-PTIT:
+Nếu bạn không muốn gõ lệnh CMD và **không muốn chọn file trên server**:
 
 1. **Nhấp đúp `judge-ui.cmd`** trong thư mục `PTIT-NetworkLab` (Linux/macOS chạy `sh judge-ui.sh`). Trình duyệt tự mở tại `http://127.0.0.1:8765` (chạy offline, không hiện cửa sổ CMD đen).
-2. **Chọn bài tập ở cột bên trái** (lọc `TCP`, `UDP`, `RMI`, `SOAP` hoặc gõ mã bài) và chọn file `Client.java` (chỉ cần chọn **1 lần**, tự nhớ).
-3. Chọn 1 trong 3 cách chạy mượt nhất với NetBeans / IntelliJ:
-   - **Cách nhanh nhất (⚡ Tự chấm khi bấm `Ctrl+S`):** Bật công tắc **"Tự chấm 20 ca khi bấm Ctrl+S trong IDE"** → mỗi lần bạn sửa code và nhấn `Ctrl+S` trong NetBeans/IntelliJ, hệ thống tự chạy 1 lượt đủ **20 testcase** (~4 giây) và cập nhật ngay **Tổng số test / Số test đúng / Số test sai / Điểm**, lưới 20 ca xanh-đỏ, chi tiết lỗi và cả `System.out` của Client.
-   - **Bấm Run trong NetBeans / IntelliJ (Run Configuration gọi `judge.cmd`):** Terminal của IDE in bảng kết quả 20 ca **đồng thời** tự đẩy realtime lên giao diện web đang mở!
-   - **Debug từng ca bằng breakpoint trong IDE:** Bấm **"Debug IDE từng ca"** để mở server lắng nghe trực tiếp nút Run của NetBeans/IntelliJ.
+2. **Tìm và bấm chọn bài tập** ở cột bên trái (lọc `TCP`, `UDP`, `RMI`, `SOAP`) → Server **tự động bật lắng nghe** ngay trên cổng của bài đó.
+3. **Mở NetBeans hoặc IntelliJ và bấm Run file Client của bạn ĐÚNG 1 LẦN** (không cần vòng lặp `for 20`, không cần chỉnh sửa code):
+   - Testcase `#1` chạy trực tiếp bởi IDE của bạn (cửa sổ Output của NetBeans/IntelliJ vẫn in kết quả bình thường).
+   - Server tự động nhận diện tiến trình JVM vừa kết nối (`netstat` + JDK Attach API) và **tự chạy tiếp ca `#2..#20`** trong ~4 giây!
+   - Giao diện web hiển thị ngay **Tổng số test / Số test đúng / Số test sai / Điểm**, lưới 20 ô xanh-đỏ `#01..#20`, và chi tiết từng ca sai (`Input`, `Expected`, `Submitted`, phân tích khác biệt, lỗi, `stdout`/`stderr`).
+   - Muốn sửa code rồi chấm lại? Chỉ việc sửa trong IDE rồi bấm **Run 1 lần nữa**! Khi dùng xong, bấm **Tắt ứng dụng**.
 
 ---
 

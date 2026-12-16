@@ -57,8 +57,20 @@ public final class ClientRunner {
       command.add(runtimeClasspath);
     }
     command.add(mainClass);
+    return runCommand(command, null, context, timeoutMs, startupGraceMs);
+  }
 
+  public RunResult runCommand(
+      List<String> command,
+      Path workingDir,
+      TestContext context,
+      int timeoutMs,
+      int startupGraceMs)
+      throws IOException {
     ProcessBuilder pb = new ProcessBuilder(command);
+    if (workingDir != null && Files.isDirectory(workingDir)) {
+      pb.directory(workingDir.toFile());
+    }
     pb.redirectErrorStream(false);
 
     long startNanos = System.nanoTime();

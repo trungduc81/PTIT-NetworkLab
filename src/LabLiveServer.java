@@ -18,75 +18,90 @@ import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketAddress;
+import java.net.SocketException;
 import java.net.SocketTimeoutException;
+import java.nio.file.Path;
 import java.rmi.Remote;
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
 import java.rmi.server.RMIServerSocketFactory;
 import java.rmi.server.UnicastRemoteObject;
-import java.time.Instant;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.TimeZone;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.atomic.AtomicReference;
+import judge.ClientProcessInspector;
+import judge.ClientRunner;
+import judge.JudgeController;
 import judge.LivePracticeServer;
 import judge.LivePracticeServerFactory;
 import judge.LiveSubmissionListener;
 import judge.ResultComparator;
+import judge.ServerOutcome;
+import judge.TestContext;
+import judge.TestResult;
 import judge.TestcaseManager;
 import judge.Verdict;
 
 /**
- * Default-package continuous live practice server (DB-PTIT style). Keeps the real network server
- * running so the student simply hits Run in NetBeans/IntelliJ and sees instant results on the UI.
+ * Default-package DB-PTIT live server with automatic 20-case replay.
+ * The student simply clicks Run ONCE in NetBeans/IntelliJ -> test #1 executes live in the IDE
+ * (printing to IDE terminal), while this server captures the client JVM's classpath/MainClass via
+ * netstat + JDK Attach API and automatically runs tests #2..#N to report full Passed/Failed counts.
  */
 public final class LabLiveServer implements LivePracticeServerFactory {
-  private static volatile ZoneId displayZone = ZoneId.systemDefault();
-
-  public static void setDisplayZone(ZoneId zone) {
-    if (zone != null) displayZone = zone;
-  }
-
   public LabLiveServer() {}
 
   @Override
   public LivePracticeServer create(
       TestcaseManager.ExerciseSpec exercise,
       Integer portOverride,
-      boolean autoAdvance,
       LivePracticeServer.EventSink sink) {
-    return new ManagedLiveServer(exercise, portOverride, autoAdvance, sink);
+    return new AutoReplayLiveServer(exercise, portOverride, sink);
   }
 
-  private static final class ManagedLiveServer implements LivePracticeServer, LiveSubmissionListener {
+  private static final class AutoReplayLiveServer
+      implements LivePracticeServer, LiveSubmissionListener {
     private static final int IO_TIMEOUT_MS = 5000;
-    private static final int MAX_SUBMISSIONS = 200;
-    private static final AtomicLong SUB_ID_GEN = new AtomicLong(1);
 
     private final TestcaseManager.ExerciseSpec exercise;
     private final int port;
     private final EventSink sink;
-    private final AtomicBoolean running = new AtomicBoolean(false);
-    private volatile boolean autoAdvance;
-    private volatile int currentTestIndex = 1;
+    private final ClientRunner runner = new ClientRunner();
 
-    private final Map<Integer, Verdict> statuses = new ConcurrentHashMap<>();
-    private final List<LiveSubmission> submissionLog = new CopyOnWriteArrayList<>();
-    private final Map<String, Long> requestStartNanos = new ConcurrentHashMap<>();
-    private final ThreadLocal<Long> activeCallStartNanos = new ThreadLocal<>();
+    private final AtomicBoolean serverRunning = new AtomicBoolean(false);
+    private final AtomicBoolean replaying = new AtomicBoolean(false);
+    private final AtomicReference<TestContext> replayContext = new AtomicReference<>();
+    private final AtomicReference<Thread> replayThread = new AtomicReference<>();
+    private final AtomicLong ideClientSeenConnections = new AtomicLong(0);
+
+    // Current run state
+    private volatile String runStatus = "WAITING";
+    private volatile String clientLabel = "";
+    private volatile String studentCode = "";
+    private volatile String infoNotice = "";
+    private volatile long runStartNanos = 0L;
+    private volatile long totalRuntimeMs = 0L;
+    private volatile int currentTestIndex = 1;
+    private final List<TestResult> results = new CopyOnWriteArrayList<>();
+
+    // Per-connection capture state for RMI/SOAP/UDP
+    private final AtomicReference<ClientProcessInspector.CapturedClient> pendingCaptured =
+        new AtomicReference<>();
+    private final AtomicReference<Long> pendingStartNanos = new AtomicReference<>();
+    private volatile int lastRmiClientPort = -1;
+    private volatile int lastRmiServerPort = -1;
 
     private ServerSocket tcpServer;
     private DatagramSocket udpSocket;
@@ -95,18 +110,11 @@ public final class LabLiveServer implements LivePracticeServerFactory {
     private Remote rmiRemote;
     private Endpoint soapEndpoint;
 
-    ManagedLiveServer(
-        TestcaseManager.ExerciseSpec exercise,
-        Integer portOverride,
-        boolean autoAdvance,
-        EventSink sink) {
+    AutoReplayLiveServer(
+        TestcaseManager.ExerciseSpec exercise, Integer portOverride, EventSink sink) {
       this.exercise = exercise;
       this.port = portOverride != null ? portOverride : exercise.defaultPort();
-      this.autoAdvance = autoAdvance;
-      this.sink = sink != null ? sink : new EventSink() {
-        @Override public void onSubmission(LiveSubmission s) {}
-        @Override public void onStateChanged() {}
-      };
+      this.sink = sink != null ? sink : snap -> {};
     }
 
     @Override
@@ -129,7 +137,7 @@ public final class LabLiveServer implements LivePracticeServerFactory {
           arr.add(o);
         }
         Lab.tests = arr;
-        applyCurrentTestLocked(1);
+        setActiveTestLocked(1);
         Lab.liveListener = this;
       }
 
@@ -142,11 +150,11 @@ public final class LabLiveServer implements LivePracticeServerFactory {
       } else {
         startSoap();
       }
+      emitUpdate();
     }
 
-    private void applyCurrentTestLocked(int index) {
-      int total = exercise.tests().size();
-      int clamped = Math.max(1, Math.min(total, index));
+    private void setActiveTestLocked(int idx) {
+      int clamped = Math.max(1, Math.min(exercise.tests().size(), idx));
       this.currentTestIndex = clamped;
       TestcaseManager.TestcaseSpec spec = exercise.tests().get(clamped - 1);
       Lab.number = clamped;
@@ -155,37 +163,55 @@ public final class LabLiveServer implements LivePracticeServerFactory {
       Lab.sessions.clear();
     }
 
-    @Override
-    public void selectTest(int testIndex) {
+    private void beginFreshRun(ClientProcessInspector.CapturedClient captured) {
+      results.clear();
+      this.runStatus = "RUNNING";
+      this.runStartNanos = System.nanoTime();
+      this.totalRuntimeMs = 0L;
+      this.infoNotice = "";
+      this.studentCode = "";
+      this.clientLabel = captured != null ? captured.displayLabel() : "IDE Client";
+      this.ideClientSeenConnections.set(1);
       synchronized (Lab.class) {
-        applyCurrentTestLocked(testIndex);
+        setActiveTestLocked(1);
       }
-      sink.onStateChanged();
+      emitUpdate();
     }
 
     @Override
-    public void setAutoAdvance(boolean autoAdvance) {
-      this.autoAdvance = autoAdvance;
-      sink.onStateChanged();
-    }
-
-    @Override
-    public boolean isAutoAdvance() {
-      return autoAdvance;
-    }
-
-    @Override
-    public void resetProgress() {
-      statuses.clear();
+    public void resetResults() {
+      stopActiveReplay();
+      results.clear();
+      this.runStatus = "WAITING";
+      this.clientLabel = "";
+      this.studentCode = "";
+      this.infoNotice = "";
+      this.totalRuntimeMs = 0L;
       synchronized (Lab.class) {
-        applyCurrentTestLocked(1);
+        Lab.judgeContext = null;
+        setActiveTestLocked(1);
       }
-      sink.onStateChanged();
+      emitUpdate();
     }
 
     @Override
-    public int currentTestIndex() {
-      return currentTestIndex;
+    public void stopActiveReplay() {
+      Thread t = replayThread.getAndSet(null);
+      if (t != null) {
+        ClientRunner.destroyAllActiveProcesses();
+        t.interrupt();
+      }
+      TestContext ctx = replayContext.getAndSet(null);
+      if (ctx != null) ctx.close();
+      replaying.set(false);
+      synchronized (Lab.class) {
+        Lab.judgeContext = null;
+        setActiveTestLocked(1);
+      }
+      if ("RUNNING".equals(runStatus)) {
+        runStatus = "STOPPED";
+        emitUpdate();
+      }
     }
 
     @Override
@@ -196,7 +222,8 @@ public final class LabLiveServer implements LivePracticeServerFactory {
     @Override
     public String endpointDescription() {
       if (exercise.isRmi()) return Lab.HOST + ":" + port + " / " + exercise.protocol();
-      if (exercise.isSoap()) return "http://" + Lab.HOST + ":" + port + "/" + exercise.protocol() + "?wsdl";
+      if (exercise.isSoap())
+        return "http://" + Lab.HOST + ":" + port + "/" + exercise.protocol() + "?wsdl";
       return Lab.HOST + ":" + port;
     }
 
@@ -206,126 +233,279 @@ public final class LabLiveServer implements LivePracticeServerFactory {
     }
 
     @Override
-    public Map<Integer, Verdict> testStatuses() {
-      Map<Integer, Verdict> ordered = new LinkedHashMap<>();
-      for (int i = 1; i <= exercise.tests().size(); i++) {
-        Verdict v = statuses.get(i);
-        if (v != null) ordered.put(i, v);
+    public RunSnapshot snapshot() {
+      List<TestResult> copy = new ArrayList<>(results);
+      int total = exercise.tests().size();
+      int passed = 0;
+      int failed = 0;
+      for (TestResult r : copy) {
+        if (r.verdict() == Verdict.AC) passed++;
+        else failed++;
       }
-      return ordered;
+      double score = total > 0 ? Math.round((passed * 10000.0) / total) / 100.0 : 0.0;
+      String finalVerdict;
+      if ("WAITING".equals(runStatus)) {
+        finalVerdict = "WAITING";
+      } else if ("RUNNING".equals(runStatus)) {
+        finalVerdict = "RUNNING";
+      } else if ("STOPPED".equals(runStatus)) {
+        finalVerdict = "STOPPED";
+      } else {
+        finalVerdict = (passed == total && total > 0) ? "ACCEPTED" : "FAILED";
+      }
+      long elapsed =
+          "RUNNING".equals(runStatus) && runStartNanos > 0
+              ? (System.nanoTime() - runStartNanos) / 1_000_000L
+              : totalRuntimeMs;
+      return new RunSnapshot(
+          runStatus,
+          exercise.code(),
+          exercise.task(),
+          exercise.protocol(),
+          exercise.protocolDisplayName(),
+          endpointDescription(),
+          port,
+          exercise.defaultPort(),
+          clientLabel,
+          studentCode,
+          total,
+          copy.size(),
+          passed,
+          failed,
+          score,
+          finalVerdict,
+          elapsed,
+          infoNotice,
+          copy);
     }
 
-    @Override
-    public List<LiveSubmission> submissions() {
-      return Collections.unmodifiableList(new ArrayList<>(submissionLog));
+    private void emitUpdate() {
+      sink.onUpdate(snapshot());
     }
 
-    @Override
-    public void clearSubmissions() {
-      submissionLog.clear();
-      sink.onStateChanged();
-    }
-
-    // --- LiveSubmissionListener callbacks (called by Lab.java / ObjectRemote.java) ---
+    // --- LiveSubmissionListener (used ONLY during IDE live test #1 or manual loop) ---
 
     @Override
-    public void onRequest(String studentCode, String method) {
-      if (studentCode != null) {
-        requestStartNanos.put(studentCode, System.nanoTime());
+    public void onRequest(String student, String method) {
+      if (replaying.get()) return;
+      if (student != null && !student.isBlank()) this.studentCode = student;
+
+      // Capture RMI / SOAP client JVM while it is actively waiting for request...() to return
+      if (currentTestIndex == 1
+          && (results.isEmpty() || "DONE".equals(runStatus) || "STOPPED".equals(runStatus))) {
+        ClientProcessInspector.CapturedClient cap = null;
+        if (exercise.isRmi() && lastRmiClientPort > 0 && lastRmiServerPort > 0) {
+          cap = ClientProcessInspector.captureForTcp(lastRmiClientPort, lastRmiServerPort);
+        }
+        if (cap == null) {
+          cap = ClientProcessInspector.captureForServerPort(port);
+        }
+        pendingCaptured.set(cap);
+        pendingStartNanos.set(System.nanoTime());
+        beginFreshRun(cap);
+      } else {
+        ideClientSeenConnections.incrementAndGet();
+        pendingStartNanos.set(System.nanoTime());
       }
     }
 
     @Override
     public void onGraded(
-        String studentCode,
+        String student,
         int testId,
         boolean accepted,
         JsonElement input,
         JsonElement expected,
         JsonElement submitted,
         String submittedType) {
-      long durationMs = computeDurationMs(studentCode);
-      Verdict verdict = accepted ? Verdict.AC : Verdict.WA;
+      if (replaying.get()) return;
+      if (student != null && !student.isBlank()) this.studentCode = student;
+      long durMs = consumePendingDurationMs();
+      Verdict v = accepted ? Verdict.AC : Verdict.WA;
       String diff = null;
-      String errMsg = null;
+      String err = null;
       if (!accepted) {
         String objType = submittedType != null ? submittedType : exercise.expectedObjectType();
         diff = ResultComparator.describeDifference(expected, submitted, exercise.epsilon(), objType);
-        errMsg = "Kết quả gửi lên không khớp đáp án mong đợi.";
+        err = "Kết quả gửi lên không khớp đáp án mong đợi.";
       }
-
-      statuses.put(testId, verdict);
-      if (accepted && autoAdvance) {
-        synchronized (Lab.class) {
-          int next = (currentTestIndex >= exercise.tests().size()) ? 1 : currentTestIndex + 1;
-          applyCurrentTestLocked(next);
-        }
-      }
-
-      recordAndEmit(
-          testId, studentCode, verdict, durationMs, input, expected, submitted, diff, errMsg);
+      recordLiveTestResult(
+          new TestResult(testId, v, durMs, input, expected, submitted, diff, err, "", "", 0));
     }
 
     @Override
     public void onProtocolError(
-        String studentCode, int testId, String message, JsonElement input, JsonElement expected) {
-      long durationMs = computeDurationMs(studentCode);
-      statuses.put(testId, Verdict.PE);
-      recordAndEmit(testId, studentCode, Verdict.PE, durationMs, input, expected, null, null, message);
+        String student, int testId, String message, JsonElement input, JsonElement expected) {
+      if (replaying.get()) return;
+      if (student != null && !student.isBlank()) this.studentCode = student;
+      long durMs = consumePendingDurationMs();
+      recordLiveTestResult(
+          new TestResult(testId, Verdict.PE, durMs, input, expected, null, null, message, "", "", 0));
     }
 
     @Override
     public void onTimeout(
-        String studentCode, int testId, String message, JsonElement input, JsonElement expected) {
-      statuses.put(testId, Verdict.TLE);
-      recordAndEmit(testId, studentCode, Verdict.TLE, IO_TIMEOUT_MS, input, expected, null, null, message);
+        String student, int testId, String message, JsonElement input, JsonElement expected) {
+      if (replaying.get()) return;
+      if (student != null && !student.isBlank()) this.studentCode = student;
+      recordLiveTestResult(
+          new TestResult(
+              testId, Verdict.TLE, IO_TIMEOUT_MS, input, expected, null, null, message, "", "", 0));
     }
 
-    private long computeDurationMs(String studentCode) {
-      Long start = activeCallStartNanos.get();
-      if (start == null && studentCode != null) {
-        start = requestStartNanos.remove(studentCode);
-      }
-      if (start == null) return 0L;
-      return Math.max(0L, (System.nanoTime() - start) / 1_000_000L);
+    private long consumePendingDurationMs() {
+      Long t0 = pendingStartNanos.getAndSet(null);
+      return t0 == null ? 0L : Math.max(0L, (System.nanoTime() - t0) / 1_000_000L);
     }
 
-    private void recordAndEmit(
-        int testId,
-        String studentCode,
-        Verdict verdict,
-        long durationMs,
-        JsonElement input,
-        JsonElement expected,
-        JsonElement submitted,
-        String diffDetails,
-        String errorMessage) {
-      String ts =
-          DateTimeFormatter.ofPattern("HH:mm:ss")
-              .withZone(displayZone)
-              .format(Instant.now());
-      LiveSubmission sub =
-          new LiveSubmission(
-              SUB_ID_GEN.getAndIncrement(),
-              ts,
-              exercise.code(),
-              exercise.task(),
-              testId,
-              exercise.tests().size(),
-              studentCode != null && !studentCode.isBlank() ? studentCode : "—",
-              verdict,
-              durationMs,
-              input,
-              expected,
-              submitted,
-              diffDetails,
-              errorMessage);
-      submissionLog.add(0, sub);
-      while (submissionLog.size() > MAX_SUBMISSIONS) {
-        submissionLog.remove(submissionLog.size() - 1);
+    private void recordLiveTestResult(TestResult tr) {
+      results.add(tr);
+      int total = exercise.tests().size();
+
+      if (tr.testId() == 1 && total > 1) {
+        ClientProcessInspector.CapturedClient cap = pendingCaptured.getAndSet(null);
+        if (cap != null) {
+          emitUpdate();
+          scheduleAutoReplay(cap);
+          return;
+        }
+        // Fallback when client is not an attachable local JVM: advance so repeated Run works
+        this.infoNotice =
+            "Không tự động bắt được tiến trình JVM của IDE cho ca 2.."
+                + total
+                + " — bấm Run tiếp hoặc kiểm tra quyền JDK Attach.";
+        synchronized (Lab.class) {
+          setActiveTestLocked(2);
+        }
+        emitUpdate();
+        return;
       }
-      sink.onSubmission(sub);
-      sink.onStateChanged();
+
+      if (tr.testId() >= total) {
+        finishRun();
+      } else {
+        synchronized (Lab.class) {
+          setActiveTestLocked(tr.testId() + 1);
+        }
+        emitUpdate();
+      }
+    }
+
+    private void finishRun() {
+      this.totalRuntimeMs =
+          runStartNanos > 0 ? (System.nanoTime() - runStartNanos) / 1_000_000L : 0L;
+      this.runStatus = "DONE";
+      synchronized (Lab.class) {
+        Lab.judgeContext = null;
+        setActiveTestLocked(1);
+      }
+      emitUpdate();
+    }
+
+    /**
+     * Waits briefly for the IDE process from test #1 to finish exiting (so we don't collide if
+     * the student wrote their own 20-iteration loop), then replays tests #2..#N automatically!
+     */
+    private void scheduleAutoReplay(ClientProcessInspector.CapturedClient captured) {
+      long seenAtStart = ideClientSeenConnections.get();
+      Thread worker =
+          Thread.ofVirtual()
+              .name("live-autoreplay-" + exercise.code())
+              .start(
+                  () -> {
+                    try {
+                      Optional<ProcessHandle> ph = ProcessHandle.of(captured.pid());
+                      if (ph.isPresent() && ph.get().isAlive()) {
+                        try {
+                          ph.get().onExit().get(1200, TimeUnit.MILLISECONDS);
+                        } catch (TimeoutException te) {
+                          // If IDE client already opened another connection, student wrote a loop!
+                          if (ideClientSeenConnections.get() > seenAtStart) {
+                            return;
+                          }
+                        }
+                      }
+                      if (ideClientSeenConnections.get() > seenAtStart) {
+                        return;
+                      }
+                      if (!serverRunning.get() || Thread.currentThread().isInterrupted()) return;
+
+                      replaying.set(true);
+                      int total = exercise.tests().size();
+                      int startupGrace =
+                          exercise.isSoap() ? 6000 : (exercise.isRmi() ? 2500 : 0);
+                      Path workDir =
+                          captured.workingDir() != null && !captured.workingDir().isBlank()
+                              ? Path.of(captured.workingDir())
+                              : null;
+                      List<String> cmd = captured.buildCommand();
+
+                      for (int idx = 2; idx <= total; idx++) {
+                        if (!serverRunning.get() || Thread.currentThread().isInterrupted()) {
+                          break;
+                        }
+                        TestcaseManager.TestcaseSpec spec = exercise.tests().get(idx - 1);
+                        TestContext ctx =
+                            new TestContext(
+                                spec.index(),
+                                spec.input(),
+                                spec.expected(),
+                                exercise.epsilon(),
+                                exercise.expectedObjectType());
+
+                        synchronized (Lab.class) {
+                          setActiveTestLocked(idx);
+                          Lab.judgeContext = ctx;
+                          replayContext.set(ctx);
+                        }
+
+                        try {
+                          ClientRunner.RunResult run =
+                              runner.runCommand(cmd, workDir, ctx, IO_TIMEOUT_MS, startupGrace);
+                          ServerOutcome outcome = awaitOutcomeBriefly(ctx, run.timedOut());
+                          TestResult tr =
+                              JudgeController.evaluateVerdict(
+                                  exercise, spec, ctx, run, outcome, IO_TIMEOUT_MS);
+                          results.add(tr);
+                          emitUpdate();
+                        } finally {
+                          synchronized (Lab.class) {
+                            replayContext.compareAndSet(ctx, null);
+                            if (Lab.judgeContext == ctx) Lab.judgeContext = null;
+                          }
+                          ctx.close();
+                        }
+                      }
+
+                      if (!Thread.currentThread().isInterrupted() && serverRunning.get()) {
+                        finishRun();
+                      }
+                    } catch (InterruptedException e) {
+                      Thread.currentThread().interrupt();
+                    } catch (Exception e) {
+                      infoNotice = "Lỗi khi chạy tự động ca 2..N: " + e.getMessage();
+                      finishRun();
+                    } finally {
+                      replaying.set(false);
+                      replayContext.set(null);
+                      synchronized (Lab.class) {
+                        Lab.judgeContext = null;
+                        setActiveTestLocked(1);
+                      }
+                      replayThread.compareAndSet(Thread.currentThread(), null);
+                    }
+                  });
+      replayThread.set(worker);
+    }
+
+    private static ServerOutcome awaitOutcomeBriefly(TestContext ctx, boolean timedOut) {
+      if (ctx.outcomeFuture().isDone()) return ctx.outcomeFuture().getNow(null);
+      if (timedOut || !ctx.isConnected()) return null;
+      try {
+        return ctx.outcomeFuture().get(250, TimeUnit.MILLISECONDS);
+      } catch (Exception e) {
+        return ctx.outcomeFuture().getNow(null);
+      }
     }
 
     // --- Protocol servers ---
@@ -335,7 +515,7 @@ public final class LabLiveServer implements LivePracticeServerFactory {
       ss.setReuseAddress(true);
       ss.bind(new InetSocketAddress(InetAddress.getByName(Lab.HOST), port), 20);
       this.tcpServer = ss;
-      this.running.set(true);
+      this.serverRunning.set(true);
 
       CountDownLatch ready = new CountDownLatch(1);
       this.ioThread =
@@ -344,31 +524,50 @@ public final class LabLiveServer implements LivePracticeServerFactory {
               .start(
                   () -> {
                     ready.countDown();
-                    while (running.get() && !ss.isClosed()) {
+                    while (serverRunning.get() && !ss.isClosed()) {
                       Socket s;
                       try {
                         s = ss.accept();
                       } catch (IOException e) {
-                        if (!running.get() || ss.isClosed()) break;
+                        if (!serverRunning.get() || ss.isClosed()) break;
                         continue;
                       }
-                      // Handle sequentially when autoAdvance is enabled so loops in IDE advance cleanly
-                      Runnable handler = () -> handleTcpConnection(s);
-                      if (autoAdvance) {
-                        handler.run();
+
+                      TestContext rCtx = replayContext.get();
+                      if (rCtx != null) {
+                        if (!rCtx.tryClaimTcpConnection()) {
+                          closeQuietly(s);
+                          continue;
+                        }
+                        Thread.ofVirtual()
+                            .name("replay-tcp-" + rCtx.testIndex())
+                            .start(() -> handleReplayTcp(s, rCtx));
+                      } else if (replaying.get()) {
+                        // Replay is transitioning between tests; drop stray sockets cleanly
+                        closeQuietly(s);
                       } else {
-                        Thread.ofVirtual().name("live-tcp-conn").start(handler);
+                        handleIdeTcp(s);
                       }
                     }
                   });
       awaitLatch(ready);
     }
 
-    private void handleTcpConnection(Socket s) {
+    private void handleIdeTcp(Socket s) {
+      boolean isFirstOfNewRun = currentTestIndex == 1 || "DONE".equals(runStatus) || "STOPPED".equals(runStatus);
+      ClientProcessInspector.CapturedClient cap = null;
+      if (isFirstOfNewRun) {
+        cap = ClientProcessInspector.captureForTcp(s.getPort(), port);
+        pendingCaptured.set(cap);
+        beginFreshRun(cap);
+      } else {
+        ideClientSeenConnections.incrementAndGet();
+      }
+
       int activeTest = currentTestIndex;
       JsonElement activeInput = Lab.input;
       JsonElement activeExpected = Lab.expected;
-      activeCallStartNanos.set(System.nanoTime());
+      pendingStartNanos.set(System.nanoTime());
       Lab.currentStudent.remove();
       try (s) {
         s.setSoTimeout(IO_TIMEOUT_MS);
@@ -394,7 +593,7 @@ public final class LabLiveServer implements LivePracticeServerFactory {
             activeInput,
             activeExpected);
       } catch (Exception e) {
-        if (running.get()) {
+        if (serverRunning.get()) {
           onProtocolError(
               Lab.currentStudent.get(),
               activeTest,
@@ -403,19 +602,66 @@ public final class LabLiveServer implements LivePracticeServerFactory {
               activeExpected);
         }
       } finally {
-        activeCallStartNanos.remove();
         Lab.currentStudent.remove();
       }
     }
 
+    private void handleReplayTcp(Socket s, TestContext ctx) {
+      ctx.registerResource(s);
+      try (s) {
+        s.setSoTimeout(IO_TIMEOUT_MS);
+        Object answer = Lab.exchange(s);
+        if (!ctx.isClosed()) {
+          Lab.grade(answer);
+        }
+      } catch (SocketTimeoutException e) {
+        ctx.completeOutcome(
+            ServerOutcome.timeout(
+                "Quá thời gian chờ dữ liệu (" + IO_TIMEOUT_MS + " ms)", true, ctx.isRequested()));
+      } catch (Lab.ProtocolViolationException
+          | InvalidClassException
+          | StreamCorruptedException
+          | ClassNotFoundException e) {
+        ctx.completeOutcome(
+            ServerOutcome.explicitProtocolError(
+                e.getMessage() != null ? e.getMessage() : e.toString(), ctx.isRequested(), null));
+      } catch (Lab.ClientClosedException | EOFException e) {
+        ctx.completeOutcome(
+            ServerOutcome.connectionDrop(
+                e.getMessage() != null ? e.getMessage() : "Client đóng kết nối trước khi gửi đáp án",
+                ctx.isRequested()));
+      } catch (SocketException e) {
+        if (!ctx.isClosed()) {
+          ctx.completeOutcome(
+              ServerOutcome.connectionDrop(
+                  "Kết nối bị ngắt: " + (e.getMessage() != null ? e.getMessage() : e.toString()),
+                  ctx.isRequested()));
+        }
+      } catch (Exception e) {
+        if (!ctx.isClosed()) {
+          ctx.completeOutcome(
+              ServerOutcome.explicitProtocolError(
+                  e.getMessage() != null ? e.getMessage() : e.toString(), ctx.isRequested(), null));
+        }
+      } finally {
+        ctx.unregisterResource(s);
+      }
+    }
+
     private void startUdp() throws IOException {
-      record UdpTurn(String id, long startNanos, int testId, String studentCode, JsonElement input, JsonElement expected) {}
+      record UdpTurn(
+          String id,
+          long startNanos,
+          int testId,
+          String studentCode,
+          JsonElement input,
+          JsonElement expected) {}
       DatagramSocket ds = new DatagramSocket(null);
       ds.setReuseAddress(true);
       ds.bind(new InetSocketAddress(InetAddress.getByName(Lab.HOST), port));
-      ds.setSoTimeout(250);
+      ds.setSoTimeout(150);
       this.udpSocket = ds;
-      this.running.set(true);
+      this.serverRunning.set(true);
 
       CountDownLatch ready = new CountDownLatch(1);
       this.ioThread =
@@ -427,26 +673,30 @@ public final class LabLiveServer implements LivePracticeServerFactory {
                     boolean isObject =
                         exercise.protocol().equals("UDP809")
                             || exercise.protocol().equals("UDP2209");
-                    Map<SocketAddress, UdpTurn> turns = new HashMap<>();
+                    Map<SocketAddress, UdpTurn> ideTurns = new HashMap<>();
                     byte[] buf = new byte[65535];
 
-                    while (running.get() && !ds.isClosed()) {
-                      long now = System.nanoTime();
-                      turns
-                          .values()
-                          .removeIf(
-                              t -> {
-                                if (now - t.startNanos() > 5_000_000_000L) {
-                                  onTimeout(
-                                      t.studentCode(),
-                                      t.testId(),
-                                      "Quá thời gian chờ 5 giây cho lượt UDP " + t.id(),
-                                      t.input(),
-                                      t.expected());
-                                  return true;
-                                }
-                                return false;
-                              });
+                    while (serverRunning.get() && !ds.isClosed()) {
+                      if (!replaying.get()) {
+                        long now = System.nanoTime();
+                        ideTurns
+                            .values()
+                            .removeIf(
+                                t -> {
+                                  if (now - t.startNanos() > 5_000_000_000L) {
+                                    onTimeout(
+                                        t.studentCode(),
+                                        t.testId(),
+                                        "Quá thời gian chờ 5 giây cho lượt UDP " + t.id(),
+                                        t.input(),
+                                        t.expected());
+                                    return true;
+                                  }
+                                  return false;
+                                });
+                      } else {
+                        ideTurns.clear();
+                      }
 
                       DatagramPacket packet = new DatagramPacket(buf, buf.length);
                       try {
@@ -454,9 +704,18 @@ public final class LabLiveServer implements LivePracticeServerFactory {
                       } catch (SocketTimeoutException e) {
                         continue;
                       } catch (IOException e) {
-                        if (!running.get() || ds.isClosed()) break;
+                        if (!serverRunning.get() || ds.isClosed()) break;
                         continue;
                       }
+
+                      TestContext rCtx = replayContext.get();
+                      if (rCtx != null) {
+                        if (!rCtx.isClosed() && !rCtx.outcomeFuture().isDone()) {
+                          handleReplayUdpPacket(ds, packet, rCtx, isObject);
+                        }
+                        continue;
+                      }
+                      if (replaying.get()) continue;
 
                       SocketAddress peer = packet.getSocketAddress();
                       byte[] bytes = Arrays.copyOf(packet.getData(), packet.getLength());
@@ -468,6 +727,21 @@ public final class LabLiveServer implements LivePracticeServerFactory {
 
                       try {
                         if (text.startsWith(";")) {
+                          boolean isFirst =
+                              currentTestIndex == 1
+                                  || "DONE".equals(runStatus)
+                                  || "STOPPED".equals(runStatus);
+                          if (isFirst) {
+                            ClientProcessInspector.CapturedClient cap =
+                                ClientProcessInspector.captureForUdp(packet.getPort());
+                            pendingCaptured.set(cap);
+                            beginFreshRun(cap);
+                            activeTest = 1;
+                            activeInput = Lab.input;
+                            activeExpected = Lab.expected;
+                          } else {
+                            ideClientSeenConnections.incrementAndGet();
+                          }
                           Lab.check(text.substring(1));
                           String student = Lab.currentStudent.get();
                           String id = UUID.randomUUID().toString().substring(0, 8);
@@ -482,20 +756,25 @@ public final class LabLiveServer implements LivePracticeServerFactory {
                           }
                           byte[] outBytes = buffer.toByteArray();
                           ds.send(new DatagramPacket(outBytes, outBytes.length, peer));
-                          if (autoAdvance) turns.clear();
-                          turns.put(
+                          ideTurns.clear();
+                          ideTurns.put(
                               peer,
                               new UdpTurn(
-                                  id, System.nanoTime(), activeTest, student, activeInput, activeExpected));
+                                  id,
+                                  System.nanoTime(),
+                                  activeTest,
+                                  student,
+                                  activeInput,
+                                  activeExpected));
                         } else {
-                          UdpTurn turn = turns.get(peer);
+                          UdpTurn turn = ideTurns.get(peer);
                           if (turn == null
                               || !text.startsWith(turn.id() + (isObject ? "" : ";"))) {
                             throw new Lab.ProtocolViolationException("Sai requestId hoặc socket UDP");
                           }
-                          turns.remove(peer);
+                          ideTurns.remove(peer);
                           Lab.currentStudent.set(turn.studentCode());
-                          activeCallStartNanos.set(turn.startNanos());
+                          pendingStartNanos.set(turn.startNanos());
                           try {
                             Object submitted =
                                 isObject
@@ -505,7 +784,6 @@ public final class LabLiveServer implements LivePracticeServerFactory {
                                     : text.substring(9);
                             Lab.grade(submitted);
                           } finally {
-                            activeCallStartNanos.remove();
                             Lab.currentStudent.remove();
                           }
                         }
@@ -524,17 +802,76 @@ public final class LabLiveServer implements LivePracticeServerFactory {
       awaitLatch(ready);
     }
 
+    private void handleReplayUdpPacket(
+        DatagramSocket ds, DatagramPacket packet, TestContext ctx, boolean isObject) {
+      SocketAddress peer = packet.getSocketAddress();
+      byte[] bytes = Arrays.copyOf(packet.getData(), packet.getLength());
+      String text = new String(bytes, UTF_8);
+      ctx.markConnected();
+      try {
+        if (text.startsWith(";")) {
+          Lab.check(text.substring(1));
+          ctx.markRequested();
+          String id = UUID.randomUUID().toString().substring(0, 8);
+          var buffer = new ByteArrayOutputStream();
+          buffer.write(id.getBytes(UTF_8));
+          if (isObject) {
+            try (var out = new ObjectOutputStream(buffer)) {
+              out.writeObject(Lab.objectValue());
+            }
+          } else {
+            buffer.write((";" + ctx.input().getAsString()).getBytes(UTF_8));
+          }
+          byte[] outBytes = buffer.toByteArray();
+          ds.send(new DatagramPacket(outBytes, outBytes.length, peer));
+          ctx.udpTurns().clear();
+          ctx.udpTurns().put(peer, new TestContext.UdpTurn(id, System.nanoTime()));
+        } else {
+          TestContext.UdpTurn turn = ctx.udpTurns().get(peer);
+          if (turn == null || !text.startsWith(turn.requestId() + (isObject ? "" : ";"))) {
+            throw new Lab.ProtocolViolationException("Sai requestId hoặc socket UDP");
+          }
+          ctx.udpTurns().remove(peer);
+          Object submitted =
+              isObject
+                  ? Lab.readObject(
+                      Lab.objects(new ByteArrayInputStream(bytes, 8, bytes.length - 8)))
+                  : text.substring(9);
+          if (!ctx.isClosed()) {
+            Lab.grade(submitted);
+          }
+        }
+      } catch (Exception e) {
+        if (!ctx.isClosed()) {
+          ctx.completeOutcome(
+              ServerOutcome.explicitProtocolError(
+                  e.getMessage() != null ? e.getMessage() : e.toString(), ctx.isRequested(), null));
+        }
+      }
+    }
+
     private void startRmi() throws IOException {
       try {
         System.setProperty("java.rmi.server.hostname", Lab.HOST);
-        RMIServerSocketFactory localFactory =
+        RMIServerSocketFactory trackingFactory =
             p -> {
-              ServerSocket ss = new ServerSocket();
+              ServerSocket ss =
+                  new ServerSocket() {
+                    @Override
+                    public Socket accept() throws IOException {
+                      Socket s = super.accept();
+                      if (!replaying.get()) {
+                        lastRmiClientPort = s.getPort();
+                        lastRmiServerPort = s.getLocalPort();
+                      }
+                      return s;
+                    }
+                  };
               ss.setReuseAddress(true);
               ss.bind(new InetSocketAddress(InetAddress.getByName(Lab.HOST), p), 20);
               return ss;
             };
-        this.rmiRegistry = LocateRegistry.createRegistry(port, null, localFactory);
+        this.rmiRegistry = LocateRegistry.createRegistry(port, null, trackingFactory);
         this.rmiRemote =
             switch (exercise.protocol()) {
               case "RMIDataService" -> new DataRemote();
@@ -542,9 +879,9 @@ public final class LabLiveServer implements LivePracticeServerFactory {
               case "RMIByteService" -> new ByteRemote();
               default -> new ObjectRemote();
             };
-        Remote stub = UnicastRemoteObject.exportObject(this.rmiRemote, 0, null, localFactory);
+        Remote stub = UnicastRemoteObject.exportObject(this.rmiRemote, 0, null, trackingFactory);
         this.rmiRegistry.rebind(exercise.protocol(), stub);
-        this.running.set(true);
+        this.serverRunning.set(true);
       } catch (Exception e) {
         close();
         throw new IOException(
@@ -557,7 +894,7 @@ public final class LabLiveServer implements LivePracticeServerFactory {
         Object service = Lab.soapService();
         String url = "http://" + Lab.HOST + ":" + port + "/" + exercise.protocol();
         this.soapEndpoint = Endpoint.publish(url, service);
-        this.running.set(true);
+        this.serverRunning.set(true);
       } catch (Exception e) {
         close();
         throw new IOException(
@@ -567,18 +904,15 @@ public final class LabLiveServer implements LivePracticeServerFactory {
 
     @Override
     public void close() {
-      running.set(false);
+      serverRunning.set(false);
+      stopActiveReplay();
       synchronized (Lab.class) {
-        if (Lab.liveListener == this) {
-          Lab.liveListener = null;
-        }
+        if (Lab.liveListener == this) Lab.liveListener = null;
+        Lab.judgeContext = null;
         Lab.sessions.clear();
       }
       if (tcpServer != null) {
-        try {
-          tcpServer.close();
-        } catch (Exception ignored) {
-        }
+        closeQuietly(tcpServer);
         tcpServer = null;
       }
       if (udpSocket != null) {
@@ -627,6 +961,14 @@ public final class LabLiveServer implements LivePracticeServerFactory {
         latch.await(5, TimeUnit.SECONDS);
       } catch (InterruptedException ignored) {
         Thread.currentThread().interrupt();
+      }
+    }
+
+    private static void closeQuietly(AutoCloseable c) {
+      if (c == null) return;
+      try {
+        c.close();
+      } catch (Exception ignored) {
       }
     }
   }

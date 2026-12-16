@@ -1,60 +1,52 @@
 package judge;
 
-import com.google.gson.JsonElement;
 import java.io.IOException;
 import java.util.List;
-import java.util.Map;
 
 /**
- * Continuous local practice server (DB-PTIT style) that stays listening for IDE Runs from
- * NetBeans/IntelliJ, tracks per-testcase pass/fail progress, and emits live submission results.
+ * Continuous DB-PTIT-style practice server. Waits for the student to press Run ONCE in
+ * NetBeans/IntelliJ, grades testcase #1 live (so IDE terminal shows normal output), and
+ * automatically replays testcases #2..#N in isolated JVMs to report total Passed / Failed counts.
  */
 public interface LivePracticeServer extends AutoCloseable {
-  record LiveSubmission(
-      long id,
-      String timestamp,
+  record RunSnapshot(
+      String status, // WAITING, RUNNING, DONE, STOPPED
       String questionCode,
       String task,
-      int testId,
-      int totalTests,
+      String protocol,
+      String protocolDisplayName,
+      String endpoint,
+      int port,
+      int defaultPort,
+      String clientLabel,
       String studentCode,
-      Verdict verdict,
-      long durationMs,
-      JsonElement input,
-      JsonElement expected,
-      JsonElement submitted,
-      String diffDetails,
-      String errorMessage) {}
+      int totalTests,
+      int completedTests,
+      int passedCount,
+      int failedCount,
+      double score,
+      String finalVerdict,
+      long totalRuntimeMs,
+      String infoNotice,
+      List<TestResult> results) {}
 
   interface EventSink {
-    void onSubmission(LiveSubmission submission);
-
-    void onStateChanged();
+    void onUpdate(RunSnapshot snapshot);
   }
 
   void start() throws IOException;
 
-  void selectTest(int testIndex);
+  RunSnapshot snapshot();
 
-  void setAutoAdvance(boolean autoAdvance);
+  void resetResults();
 
-  boolean isAutoAdvance();
-
-  void resetProgress();
-
-  int currentTestIndex();
+  void stopActiveReplay();
 
   int getPort();
 
   String endpointDescription();
 
   TestcaseManager.ExerciseSpec exercise();
-
-  Map<Integer, Verdict> testStatuses();
-
-  List<LiveSubmission> submissions();
-
-  void clearSubmissions();
 
   @Override
   void close();

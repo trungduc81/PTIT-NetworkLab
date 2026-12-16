@@ -34,8 +34,8 @@ Nếu đã có bản sao, chạy `git pull --ff-only` trong thư mục dự án.
 | Đổi sang cổng cao (thủ công) | `.\run.cmd C89DAB45 all 2206` | `sh run.sh C89DAB45 all 2206` |
 
 > **Mới · Giao diện Local Server (giống DB-PTIT) & Auto Judge CLI:**
-> - **Nhấp đúp `judge-ui.cmd`** để mở giao diện web cục bộ: chỉ cần chọn bài trên web, rồi bấm **Run** trực tiếp trong **NetBeans / IntelliJ** — terminal IDE hiện output của bạn, còn giao diện web tự cập nhật realtime từng testcase đúng/sai (`#01..#20`), lịch sử nộp bài và chi tiết lỗi (giống DB-PTIT).
-> - Nếu muốn chấm tự động toàn bộ 20 ca bằng 1 dòng lệnh, dùng `.\judge.cmd <MÃ_BÀI> --source <file.java>`. Xem chi tiết tại **[AUTO-JUDGE.md](AUTO-JUDGE.md)**.
+> - **Nhấp đúp `judge-ui.cmd`** để mở giao diện web cục bộ (không cần chọn file, không cần gõ CMD): chỉ cần chọn bài trên web rồi bấm **Run 1 lần** trong **NetBeans / IntelliJ** — server tự chạy đủ **20/20 testcase** và báo ngay **Số test đúng / Số test sai / Chi tiết lỗi**!
+> - Nếu muốn chấm tự động qua dòng lệnh, dùng `.\judge.cmd <MÃ_BÀI> --source <file.java>`. Xem chi tiết tại **[AUTO-JUDGE.md](AUTO-JUDGE.md)**.
 
 Ví dụ với `C89DAB45`, mở socket TCP tới `127.0.0.1:806` khi server báo sẵn sàng. Gửi các byte UTF-8 của `SV01;C89DAB45` rồi `flush()`. Ca 1 trả về `8,4,2,10,5,6,1,3`. Tổng các số nguyên tố là `10`. Gửi các byte của chuỗi `10` rồi đóng socket. Dùng cổng 2206 ở client nếu đã đổi cổng trong lệnh chạy.
 
