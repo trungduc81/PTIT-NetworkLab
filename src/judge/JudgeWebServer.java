@@ -74,6 +74,10 @@ public final class JudgeWebServer implements AutoCloseable {
       }
     }
 
+    // Cleanly stop any previous JudgeWebServer instance so double-clicking judge-ui.cmd
+    // never leaves stale background instances holding ports 806..2221.
+    shutdownPreviousInstances(requestedPort);
+
     JudgeWebServer ui = new JudgeWebServer(Path.of(""), factory);
     ui.start(requestedPort);
 
@@ -240,6 +244,13 @@ public final class JudgeWebServer implements AutoCloseable {
       JsonObject st = buildStateJson();
       broadcastState();
       sendJson(ex, 200, st);
+    } catch (java.net.BindException be) {
+      sendError(
+          ex,
+          400,
+          "Cổng đang bị tiến trình khác sử dụng ("
+              + be.getMessage()
+              + "). Hãy tắt server cũ (run.cmd) hoặc nhập cổng khác ở ô Đổi cổng (VD: 2206).");
     } catch (Exception e) {
       sendError(ex, 400, e.getMessage());
     }
@@ -359,6 +370,36 @@ public final class JudgeWebServer implements AutoCloseable {
     SseEvent ev = new SseEvent("state", buildStateJson());
     for (BlockingQueue<SseEvent> q : subscribers) {
       q.offer(ev);
+    }
+  }
+
+  private static void shutdownPreviousInstances(int basePort) {
+    var client =
+        java.net.http.HttpClient.newBuilder()
+            .connectTimeout(java.time.Duration.ofMillis(120))
+            .build();
+    boolean stoppedAny = false;
+    for (int p = basePort; p < basePort + 10; p++) {
+      try {
+        var req =
+            java.net.http.HttpRequest.newBuilder(
+                    URI.create("http://" + HOST + ":" + p + "/api/shutdown"))
+                .timeout(java.time.Duration.ofMillis(250))
+                .POST(java.net.http.HttpRequest.BodyPublishers.noBody())
+                .build();
+        var resp = client.send(req, java.net.http.HttpResponse.BodyHandlers.ofString());
+        if (resp.statusCode() == 200 && resp.body().contains("shutting_down")) {
+          stoppedAny = true;
+        }
+      } catch (Exception ignored) {
+      }
+    }
+    if (stoppedAny) {
+      try {
+        Thread.sleep(350);
+      } catch (InterruptedException ignored) {
+        Thread.currentThread().interrupt();
+      }
     }
   }
 
