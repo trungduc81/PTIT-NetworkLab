@@ -16,16 +16,16 @@ Auto Judge giúp bạn **giữ nguyên 100% mã nguồn Java Client giống khi 
 
 ---
 
-## 1.5. Giao diện Local Server trực quan (Giống DB-PTIT · Chạy thẳng từ NetBeans / IntelliJ)
+## 1.5. Giao diện trực quan (Chấm 1 lượt 20 ca · Giống DB-PTIT)
 
-Nếu bạn không muốn gõ lệnh CMD và chỉ muốn code rồi bấm **Run** trực tiếp trong NetBeans / IntelliJ giống khi thi DB-PTIT:
+Nếu bạn không muốn gõ lệnh CMD mà muốn **chạy 1 phát đủ 20 ca** và xem ngay **Số test đúng / Số test sai** giống DB-PTIT:
 
-1. **Nhấp đúp `judge-ui.cmd`** trong thư mục `PTIT-NetworkLab` (Linux/macOS chạy `sh judge-ui.sh`). Trình duyệt tự mở tại `http://127.0.0.1:8765` (chạy hoàn toàn offline, không hiện cửa sổ CMD đen).
-2. **Chọn bài tập ở cột bên trái** (lọc theo `TCP`, `UDP`, `RMI`, `SOAP` hoặc gõ mã bài) → Server tự khởi động lắng nghe ngay trên cổng của bài đó.
-3. **Mở NetBeans hoặc IntelliJ và bấm Run file Client của bạn:**
-   - Cửa sổ terminal/output của IDE in output chương trình của bạn như bình thường (có thể đặt breakpoint debug thoải mái).
-   - **Đồng thời trên giao diện web** tự động cập nhật realtime: tên bài, mã bài, lưới tiến độ từng testcase (`#01..#20` xanh/đỏ, bấm vào bất kỳ số nào để test riêng ca đó), kết quả `Accepted` / `Wrong Answer` / `Protocol Error` / `Timeout`, cùng chi tiết `Input`, `Expected`, `Submitted`, phân tích khác biệt và nguyên nhân lỗi.
-   - Khi đạt `Accepted`, server tự chuyển sang ca tiếp theo (`#01 → #02 → ... → #20`). Khi dùng xong, bấm **Tắt ứng dụng** ở góc phải.
+1. **Nhấp đúp `judge-ui.cmd`** trong thư mục `PTIT-NetworkLab` (Linux/macOS chạy `sh judge-ui.sh`). Trình duyệt tự mở tại `http://127.0.0.1:8765` (chạy offline, không hiện cửa sổ CMD đen).
+2. **Chọn bài tập ở cột bên trái** (lọc `TCP`, `UDP`, `RMI`, `SOAP` hoặc gõ mã bài) và chọn file `Client.java` (chỉ cần chọn **1 lần**, tự nhớ).
+3. Chọn 1 trong 3 cách chạy mượt nhất với NetBeans / IntelliJ:
+   - **Cách nhanh nhất (⚡ Tự chấm khi bấm `Ctrl+S`):** Bật công tắc **"Tự chấm 20 ca khi bấm Ctrl+S trong IDE"** → mỗi lần bạn sửa code và nhấn `Ctrl+S` trong NetBeans/IntelliJ, hệ thống tự chạy 1 lượt đủ **20 testcase** (~4 giây) và cập nhật ngay **Tổng số test / Số test đúng / Số test sai / Điểm**, lưới 20 ca xanh-đỏ, chi tiết lỗi và cả `System.out` của Client.
+   - **Bấm Run trong NetBeans / IntelliJ (Run Configuration gọi `judge.cmd`):** Terminal của IDE in bảng kết quả 20 ca **đồng thời** tự đẩy realtime lên giao diện web đang mở!
+   - **Debug từng ca bằng breakpoint trong IDE:** Bấm **"Debug IDE từng ca"** để mở server lắng nghe trực tiếp nút Run của NetBeans/IntelliJ.
 
 ---
 

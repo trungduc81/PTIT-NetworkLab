@@ -37,7 +37,12 @@ public final class AutoJudgeTestSuite {
   private static final List<String> failures = new ArrayList<>();
   private static final NetworkServerFactory FACTORY = AutoJudge.loadServerFactory();
 
+  private static String testFilter = null;
+
   public static void main(String[] args) throws Exception {
+    if (args != null && args.length > 0 && !args[0].isBlank()) {
+      testFilter = args[0];
+    }
     Path tempReports = Files.createTempDirectory("ptit-judge-test-reports-");
     Path tempWork = Files.createTempDirectory("ptit-judge-test-work-");
 
@@ -95,6 +100,9 @@ public final class AutoJudgeTestSuite {
   }
 
   private static void runTest(String name, ThrowingRunnable test) {
+    if (testFilter != null && !name.contains(testFilter)) {
+      return;
+    }
     long t0 = System.nanoTime();
     try {
       test.run();
@@ -387,7 +395,12 @@ public final class AutoJudgeTestSuite {
         import java.nio.charset.StandardCharsets;
         import mymath.PrimeUtil;
         public class LibClient {
-          public static void main(String[] args) throws Exception {
+          private static String testFilter = null;
+
+  public static void main(String[] args) throws Exception {
+    if (args != null && args.length > 0 && !args[0].isBlank()) {
+      testFilter = args[0];
+    }
             try (Socket s = new Socket("127.0.0.1", 806)) {
               s.getOutputStream().write("SV01;C89DAB45".getBytes(StandardCharsets.UTF_8));
               s.getOutputStream().flush();
@@ -600,8 +613,7 @@ public final class AutoJudgeTestSuite {
 
   private static void test27WebUiEndToEnd() throws Exception {
     var liveFactory = judge.JudgeWebServer.loadLiveServerFactory();
-    Path tempBin = Files.createTempDirectory("ptit-live-ui-client-");
-    try (judge.JudgeWebServer web = new judge.JudgeWebServer(Path.of(""), liveFactory)) {
+    try (judge.JudgeWebServer web = new judge.JudgeWebServer(Path.of(""), FACTORY, liveFactory)) {
       web.start(18765);
       String base = web.url();
       var http = java.net.http.HttpClient.newHttpClient();
@@ -614,92 +626,77 @@ public final class AutoJudgeTestSuite {
       assertEquals(200, pageResp.statusCode(), "GET / status");
       assertTrue(pageResp.body().contains("DB-PTIT"), "HTML UI title present");
 
-      // 2. Exercises list returns all 163 exercises
-      var exResp =
+      // 2. 1-shot 20-case batch run directly on Web UI (BANK1201, 20/20 AC)
+      JsonObject batchReq = new JsonObject();
+      batchReq.addProperty("questionCode", "BANK1201");
+      batchReq.addProperty("clientPath", Path.of("examples/tcp/DataStreamClient.java").toAbsolutePath().toString());
+      batchReq.addProperty("noReport", true);
+      var batchResp =
           http.send(
-              java.net.http.HttpRequest.newBuilder(java.net.URI.create(base + "/api/exercises"))
-                  .GET()
-                  .build(),
-              java.net.http.HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
-      assertEquals(200, exResp.statusCode(), "GET /api/exercises status");
-      assertEquals(163, JsonParser.parseString(exResp.body()).getAsJsonArray().size(), "163 exercises");
-
-      // 3. Start live practice server for C89DAB45
-      JsonObject startReq = new JsonObject();
-      startReq.addProperty("questionCode", "C89DAB45");
-      startReq.addProperty("autoAdvance", true);
-      var startResp =
-          http.send(
-              java.net.http.HttpRequest.newBuilder(java.net.URI.create(base + "/api/server/start"))
+              java.net.http.HttpRequest.newBuilder(java.net.URI.create(base + "/api/batch/run"))
                   .header("Content-Type", "application/json")
-                  .POST(java.net.http.HttpRequest.BodyPublishers.ofString(startReq.toString(), StandardCharsets.UTF_8))
+                  .POST(java.net.http.HttpRequest.BodyPublishers.ofString(batchReq.toString(), StandardCharsets.UTF_8))
                   .build(),
               java.net.http.HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
-      assertEquals(200, startResp.statusCode(), "Start live server: " + startResp.body());
+      assertEquals(200, batchResp.statusCode(), "Batch start: " + batchResp.body());
 
-      // Compile 3 sample IDE clients (WA, AC, PE) to simulate running directly from NetBeans/IntelliJ
-      var compiler = ToolProvider.getSystemJavaCompiler();
-      int rc =
-          compiler.run(
-              null,
-              null,
-              null,
-              "-encoding",
-              "UTF-8",
-              "-d",
-              tempBin.toString(),
-              "examples/tcp/WrongAnswerClient.java",
-              "examples/tcp/PrimeSumClient.java",
-              "examples/tcp/WrongCodeClient.java");
-      assertEquals(0, rc, "Compile IDE clients");
+      JsonObject batchDone = null;
+      long deadline = System.currentTimeMillis() + 25_000;
+      while (System.currentTimeMillis() < deadline) {
+        JsonObject st =
+            JsonParser.parseString(
+                    http.send(
+                            java.net.http.HttpRequest.newBuilder(java.net.URI.create(base + "/api/state")).GET().build(),
+                            java.net.http.HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8))
+                        .body())
+                .getAsJsonObject();
+        JsonObject b = st.getAsJsonObject("batch");
+        if (!st.get("batchRunning").getAsBoolean() && b.has("tests") && b.getAsJsonArray("tests").size() == 20) {
+          batchDone = b;
+          break;
+        }
+        Thread.sleep(150);
+      }
+      assertTrue(batchDone != null, "1-shot 20-case batch run must finish");
+      assertEquals(20, batchDone.get("passed").getAsInt(), "20/20 passed");
+      assertEquals(0, batchDone.get("failed").getAsInt(), "0 failed");
 
+      // 3. External IDE / judge.cmd live push sync into Web UI
       String javaBin = Path.of(System.getProperty("java.home"), "bin", "java").toString();
+      String sep = System.getProperty("path.separator");
+      String cp = "target/classes" + sep + "target/dependency/*";
+      Process cliProc =
+          new ProcessBuilder(
+                  javaBin,
+                  "-Djudge.ui.port=" + web.getPort(),
+                  "-cp",
+                  cp,
+                  "judge.AutoJudge",
+                  "BANK1201",
+                  "--source",
+                  "examples/tcp/DataStreamClient.java",
+                  "--from",
+                  "1",
+                  "--to",
+                  "3",
+                  "--no-color",
+                  "--no-report")
+              .redirectErrorStream(true)
+              .start();
+      assertTrue(cliProc.waitFor(15, java.util.concurrent.TimeUnit.SECONDS), "IDE synced judge.cmd finished");
+      assertEquals(0, cliProc.exitValue(), "IDE synced judge.cmd exit 0");
 
-      // Run 1: WrongAnswerClient -> WA, stays on test #1
-      Process p1 = new ProcessBuilder(javaBin, "-cp", tempBin.toString(), "WrongAnswerClient").start();
-      assertTrue(p1.waitFor(5, java.util.concurrent.TimeUnit.SECONDS), "WA client finished");
-      Thread.sleep(100);
-      JsonObject st1 =
+      JsonObject syncedState =
           JsonParser.parseString(
                   http.send(
                           java.net.http.HttpRequest.newBuilder(java.net.URI.create(base + "/api/state")).GET().build(),
                           java.net.http.HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8))
                       .body())
               .getAsJsonObject();
-      assertEquals(1, st1.get("currentTestIndex").getAsInt(), "Should remain on test #1 after WA");
-      assertEquals("WA", st1.getAsJsonArray("submissions").get(0).getAsJsonObject().get("verdict").getAsString(), "Latest submission WA");
-
-      // Run 2: PrimeSumClient -> AC on test #1, auto-advances to test #2
-      Process p2 = new ProcessBuilder(javaBin, "-cp", tempBin.toString(), "PrimeSumClient").start();
-      assertTrue(p2.waitFor(5, java.util.concurrent.TimeUnit.SECONDS), "AC client finished");
-      Thread.sleep(100);
-      JsonObject st2 =
-          JsonParser.parseString(
-                  http.send(
-                          java.net.http.HttpRequest.newBuilder(java.net.URI.create(base + "/api/state")).GET().build(),
-                          java.net.http.HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8))
-                      .body())
-              .getAsJsonObject();
-      assertEquals(2, st2.get("currentTestIndex").getAsInt(), "Should auto-advance to test #2 after AC");
-      assertEquals(1, st2.get("passedCount").getAsInt(), "Passed count should be 1");
-      assertEquals("AC", st2.getAsJsonArray("submissions").get(0).getAsJsonObject().get("verdict").getAsString(), "Latest submission AC");
-      assertEquals("B22DCCN001", st2.getAsJsonArray("submissions").get(0).getAsJsonObject().get("studentCode").getAsString(), "Captured studentCode");
-
-      // Run 3: WrongCodeClient -> PE on test #2
-      Process p3 = new ProcessBuilder(javaBin, "-cp", tempBin.toString(), "WrongCodeClient").start();
-      assertTrue(p3.waitFor(5, java.util.concurrent.TimeUnit.SECONDS), "PE client finished");
-      Thread.sleep(100);
-      JsonObject st3 =
-          JsonParser.parseString(
-                  http.send(
-                          java.net.http.HttpRequest.newBuilder(java.net.URI.create(base + "/api/state")).GET().build(),
-                          java.net.http.HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8))
-                      .body())
-              .getAsJsonObject();
-      assertEquals("PE", st3.getAsJsonArray("submissions").get(0).getAsJsonObject().get("verdict").getAsString(), "Latest submission PE");
-      assertEquals(3, st3.getAsJsonArray("submissions").size(), "Total 3 live submissions recorded");
-    } finally {
-      deleteRecursively(tempBin);
+      JsonObject syncedBatch = syncedState.getAsJsonObject("batch");
+      assertEquals("ACCEPTED", syncedBatch.get("finalVerdict").getAsString(), "Synced verdict ACCEPTED");
+      assertEquals(3, syncedBatch.get("passed").getAsInt(), "Synced passed 3/3");
+      assertEquals(0, syncedBatch.get("failed").getAsInt(), "Synced failed 0");
     }
   }
 

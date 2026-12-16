@@ -71,8 +71,56 @@ public final class AutoJudge {
     saveLocalPreferences(config);
 
     ConsoleReporter reporter = new ConsoleReporter(out, !config.noColor);
+    WebUiSyncListener uiSync = new WebUiSyncListener();
+    JudgeController.Listener combined =
+        new JudgeController.Listener() {
+          @Override
+          public void onSessionStart(
+              TestcaseManager.ExerciseSpec exercise,
+              String serverEndpoint,
+              String clientLabel,
+              int selectedTests,
+              int timeoutMs,
+              Integer portOverride) {
+            reporter.onSessionStart(
+                exercise, serverEndpoint, clientLabel, selectedTests, timeoutMs, portOverride);
+            uiSync.onSessionStart(
+                exercise, serverEndpoint, clientLabel, selectedTests, timeoutMs, portOverride);
+          }
+
+          @Override
+          public void onCompileDone(
+              String clientLabel,
+              boolean success,
+              boolean precompiled,
+              long compileTimeMs,
+              String diagnostics) {
+            reporter.onCompileDone(clientLabel, success, precompiled, compileTimeMs, diagnostics);
+            uiSync.onCompileDone(clientLabel, success, precompiled, compileTimeMs, diagnostics);
+          }
+
+          @Override
+          public void onServerReady(String protocolName, String endpoint, long startTimeMs) {
+            reporter.onServerReady(protocolName, endpoint, startTimeMs);
+            uiSync.onServerReady(protocolName, endpoint, startTimeMs);
+          }
+
+          @Override
+          public void onServerError(String message) {
+            reporter.onServerError(message);
+            uiSync.onServerError(message);
+          }
+
+          @Override
+          public void onTestDone(TestResult result) {
+            reporter.onTestDone(result);
+            uiSync.onTestDone(result);
+          }
+        };
+
     JudgeController controller = new JudgeController(serverFactory);
-    JudgeResult result = controller.execute(config, reporter);
+    JudgeResult result = controller.execute(config, combined);
+    uiSync.onDone(result);
 
     Path reportDir = null;
     if (!config.noReport && result.systemError() == null) {
@@ -414,6 +462,97 @@ public final class AutoJudge {
   private static String truncate(String s, int max) {
     if (s == null) return "";
     return s.length() <= max ? s : s.substring(0, max - 3) + "...";
+  }
+
+  /**
+   * Pushes live 20-case grading progress to an open local JudgeWebServer (if running on
+   * 127.0.0.1:8765) so running from NetBeans/IntelliJ updates both IDE terminal and Web UI.
+   */
+  private static final class WebUiSyncListener implements JudgeController.Listener {
+    private final java.net.URI endpoint;
+    private final java.net.http.HttpClient http;
+    private volatile boolean enabled = true;
+
+    WebUiSyncListener() {
+      int port = Integer.getInteger("judge.ui.port", JudgeWebServer.DEFAULT_UI_PORT);
+      this.endpoint = java.net.URI.create("http://127.0.0.1:" + port + "/api/external/event");
+      this.http =
+          java.net.http.HttpClient.newBuilder()
+              .connectTimeout(java.time.Duration.ofMillis(150))
+              .build();
+    }
+
+    @Override
+    public void onSessionStart(
+        TestcaseManager.ExerciseSpec exercise,
+        String serverEndpoint,
+        String clientLabel,
+        int selectedTests,
+        int timeoutMs,
+        Integer portOverride) {
+      var data = new com.google.gson.JsonObject();
+      data.addProperty("questionCode", exercise.code());
+      data.addProperty("task", exercise.task());
+      data.addProperty("protocol", exercise.protocol());
+      data.addProperty("protocolDisplayName", exercise.protocolDisplayName());
+      data.addProperty("serverEndpoint", serverEndpoint);
+      data.addProperty("clientLabel", clientLabel);
+      data.addProperty("totalTests", selectedTests);
+      send("start", data);
+    }
+
+    @Override
+    public void onCompileDone(
+        String clientLabel,
+        boolean success,
+        boolean precompiled,
+        long compileTimeMs,
+        String diagnostics) {
+      var data = new com.google.gson.JsonObject();
+      data.addProperty("success", success);
+      data.addProperty("diagnostics", diagnostics != null ? diagnostics : "");
+      send("compile", data);
+    }
+
+    @Override
+    public void onServerError(String message) {
+      var data = new com.google.gson.JsonObject();
+      data.addProperty("message", message != null ? message : "");
+      send("server_error", data);
+    }
+
+    @Override
+    public void onTestDone(TestResult result) {
+      send("test", JudgeWebServer.testResultToJson(result));
+    }
+
+    void onDone(JudgeResult result) {
+      var data = new com.google.gson.JsonObject();
+      data.addProperty("finalVerdict", result.finalVerdictLabel());
+      data.addProperty("totalRuntimeMs", result.totalRuntimeMs());
+      send("done", data);
+    }
+
+    private void send(String type, com.google.gson.JsonObject data) {
+      if (!enabled) return;
+      try {
+        var payload = new com.google.gson.JsonObject();
+        payload.addProperty("type", type);
+        payload.add("data", data);
+        var req =
+            java.net.http.HttpRequest.newBuilder(endpoint)
+                .timeout(java.time.Duration.ofMillis(400))
+                .header("Content-Type", "application/json")
+                .POST(
+                    java.net.http.HttpRequest.BodyPublishers.ofString(
+                        payload.toString(), StandardCharsets.UTF_8))
+                .build();
+        http.send(req, java.net.http.HttpResponse.BodyHandlers.discarding());
+      } catch (Exception e) {
+        // Web UI is not open; disable silently with zero overhead for remaining tests
+        enabled = false;
+      }
+    }
   }
 
   public static void printHelp(PrintStream out) {
