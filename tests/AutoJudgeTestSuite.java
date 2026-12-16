@@ -599,7 +599,9 @@ public final class AutoJudgeTestSuite {
   }
 
   private static void test27WebUiEndToEnd() throws Exception {
-    try (judge.JudgeWebServer web = new judge.JudgeWebServer(Path.of(""), FACTORY)) {
+    var liveFactory = judge.JudgeWebServer.loadLiveServerFactory();
+    Path tempBin = Files.createTempDirectory("ptit-live-ui-client-");
+    try (judge.JudgeWebServer web = new judge.JudgeWebServer(Path.of(""), liveFactory)) {
       web.start(18765);
       String base = web.url();
       var http = java.net.http.HttpClient.newHttpClient();
@@ -610,7 +612,7 @@ public final class AutoJudgeTestSuite {
               java.net.http.HttpRequest.newBuilder(java.net.URI.create(base + "/")).GET().build(),
               java.net.http.HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
       assertEquals(200, pageResp.statusCode(), "GET / status");
-      assertTrue(pageResp.body().contains("PTIT NetworkLab"), "HTML title present");
+      assertTrue(pageResp.body().contains("DB-PTIT"), "HTML UI title present");
 
       // 2. Exercises list returns all 163 exercises
       var exResp =
@@ -620,45 +622,84 @@ public final class AutoJudgeTestSuite {
                   .build(),
               java.net.http.HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
       assertEquals(200, exResp.statusCode(), "GET /api/exercises status");
-      JsonArray exArr = JsonParser.parseString(exResp.body()).getAsJsonArray();
-      assertEquals(163, exArr.size(), "Web UI must serve all 163 exercises");
+      assertEquals(163, JsonParser.parseString(exResp.body()).getAsJsonArray().size(), "163 exercises");
 
-      // 3. Start a real judge job via POST /api/judge/start
-      JsonObject reqBody = new JsonObject();
-      reqBody.addProperty("questionCode", "C89DAB45");
-      reqBody.addProperty("clientMode", "source");
-      reqBody.addProperty("sourceFile", Path.of("examples/tcp/PrimeSumClient.java").toAbsolutePath().toString());
-      reqBody.addProperty("runMode", "range");
-      reqBody.addProperty("fromTest", 1);
-      reqBody.addProperty("toTest", 3);
-      reqBody.addProperty("noReport", true);
-
+      // 3. Start live practice server for C89DAB45
+      JsonObject startReq = new JsonObject();
+      startReq.addProperty("questionCode", "C89DAB45");
+      startReq.addProperty("autoAdvance", true);
       var startResp =
           http.send(
-              java.net.http.HttpRequest.newBuilder(java.net.URI.create(base + "/api/judge/start"))
+              java.net.http.HttpRequest.newBuilder(java.net.URI.create(base + "/api/server/start"))
                   .header("Content-Type", "application/json")
-                  .POST(java.net.http.HttpRequest.BodyPublishers.ofString(reqBody.toString(), StandardCharsets.UTF_8))
+                  .POST(java.net.http.HttpRequest.BodyPublishers.ofString(startReq.toString(), StandardCharsets.UTF_8))
                   .build(),
               java.net.http.HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
-      assertEquals(200, startResp.statusCode(), "POST /api/judge/start status: " + startResp.body());
-      String jobId = JsonParser.parseString(startResp.body()).getAsJsonObject().get("jobId").getAsString();
+      assertEquals(200, startResp.statusCode(), "Start live server: " + startResp.body());
 
-      // 4. Consume live SSE stream until done
-      var sseResp =
-          http.send(
-              java.net.http.HttpRequest.newBuilder(
-                      java.net.URI.create(base + "/api/judge/stream?jobId=" + jobId))
-                  .GET()
-                  .build(),
-              java.net.http.HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
-      assertEquals(200, sseResp.statusCode(), "GET /api/judge/stream status");
-      String stream = sseResp.body();
-      assertTrue(stream.contains("event: compile"), "SSE must emit compile event");
-      assertTrue(stream.contains("event: server_ready"), "SSE must emit server_ready event");
-      assertTrue(stream.contains("event: test"), "SSE must emit test events");
-      assertTrue(stream.contains("event: done"), "SSE must emit done event");
-      assertTrue(stream.contains("\"finalVerdict\":\"ACCEPTED\""), "SSE final verdict ACCEPTED");
-      assertTrue(stream.contains("\"passed\":3"), "SSE passed 3/3");
+      // Compile 3 sample IDE clients (WA, AC, PE) to simulate running directly from NetBeans/IntelliJ
+      var compiler = ToolProvider.getSystemJavaCompiler();
+      int rc =
+          compiler.run(
+              null,
+              null,
+              null,
+              "-encoding",
+              "UTF-8",
+              "-d",
+              tempBin.toString(),
+              "examples/tcp/WrongAnswerClient.java",
+              "examples/tcp/PrimeSumClient.java",
+              "examples/tcp/WrongCodeClient.java");
+      assertEquals(0, rc, "Compile IDE clients");
+
+      String javaBin = Path.of(System.getProperty("java.home"), "bin", "java").toString();
+
+      // Run 1: WrongAnswerClient -> WA, stays on test #1
+      Process p1 = new ProcessBuilder(javaBin, "-cp", tempBin.toString(), "WrongAnswerClient").start();
+      assertTrue(p1.waitFor(5, java.util.concurrent.TimeUnit.SECONDS), "WA client finished");
+      Thread.sleep(100);
+      JsonObject st1 =
+          JsonParser.parseString(
+                  http.send(
+                          java.net.http.HttpRequest.newBuilder(java.net.URI.create(base + "/api/state")).GET().build(),
+                          java.net.http.HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8))
+                      .body())
+              .getAsJsonObject();
+      assertEquals(1, st1.get("currentTestIndex").getAsInt(), "Should remain on test #1 after WA");
+      assertEquals("WA", st1.getAsJsonArray("submissions").get(0).getAsJsonObject().get("verdict").getAsString(), "Latest submission WA");
+
+      // Run 2: PrimeSumClient -> AC on test #1, auto-advances to test #2
+      Process p2 = new ProcessBuilder(javaBin, "-cp", tempBin.toString(), "PrimeSumClient").start();
+      assertTrue(p2.waitFor(5, java.util.concurrent.TimeUnit.SECONDS), "AC client finished");
+      Thread.sleep(100);
+      JsonObject st2 =
+          JsonParser.parseString(
+                  http.send(
+                          java.net.http.HttpRequest.newBuilder(java.net.URI.create(base + "/api/state")).GET().build(),
+                          java.net.http.HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8))
+                      .body())
+              .getAsJsonObject();
+      assertEquals(2, st2.get("currentTestIndex").getAsInt(), "Should auto-advance to test #2 after AC");
+      assertEquals(1, st2.get("passedCount").getAsInt(), "Passed count should be 1");
+      assertEquals("AC", st2.getAsJsonArray("submissions").get(0).getAsJsonObject().get("verdict").getAsString(), "Latest submission AC");
+      assertEquals("B22DCCN001", st2.getAsJsonArray("submissions").get(0).getAsJsonObject().get("studentCode").getAsString(), "Captured studentCode");
+
+      // Run 3: WrongCodeClient -> PE on test #2
+      Process p3 = new ProcessBuilder(javaBin, "-cp", tempBin.toString(), "WrongCodeClient").start();
+      assertTrue(p3.waitFor(5, java.util.concurrent.TimeUnit.SECONDS), "PE client finished");
+      Thread.sleep(100);
+      JsonObject st3 =
+          JsonParser.parseString(
+                  http.send(
+                          java.net.http.HttpRequest.newBuilder(java.net.URI.create(base + "/api/state")).GET().build(),
+                          java.net.http.HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8))
+                      .body())
+              .getAsJsonObject();
+      assertEquals("PE", st3.getAsJsonArray("submissions").get(0).getAsJsonObject().get("verdict").getAsString(), "Latest submission PE");
+      assertEquals(3, st3.getAsJsonArray("submissions").size(), "Total 3 live submissions recorded");
+    } finally {
+      deleteRecursively(tempBin);
     }
   }
 

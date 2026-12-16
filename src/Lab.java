@@ -23,6 +23,8 @@ public class Lab {
   static int port;
   static final Set<String> sessions = new HashSet<>();
   static volatile judge.TestContext judgeContext;
+  static volatile judge.LiveSubmissionListener liveListener;
+  static final ThreadLocal<String> currentStudent = new ThreadLocal<>();
 
   static final class ProtocolViolationException extends IOException {
     ProtocolViolationException(String message) {
@@ -57,12 +59,20 @@ public class Lab {
         || !code.equals(question)
         || (methods != null && !Arrays.asList(methods.split(" ")).contains(method))) {
       judge.TestContext ctx = judgeContext;
+      judge.LiveSubmissionListener live = liveListener;
       if (ctx != null) {
         ctx.completeOutcome(
             judge.ServerOutcome.explicitProtocolError(
                 "Sai mã bài hoặc phương thức (" + method + " / " + question + ")",
                 ctx.isRequested(),
                 null));
+      } else if (live != null) {
+        live.onProtocolError(
+            student,
+            number,
+            "Sai mã bài hoặc phương thức (" + method + " / " + question + ")",
+            input,
+            expected);
       } else {
         report("Protocol Error", method + " / " + question);
       }
@@ -83,6 +93,13 @@ public class Lab {
       return;
     }
     validate(student, question, method);
+    judge.LiveSubmissionListener live = liveListener;
+    if (live != null) {
+      sessions.clear();
+      sessions.add(student);
+      live.onRequest(student, method);
+      return;
+    }
     // In sequential practice the student has one outstanding prompt at a time.
     if (sequential) sessions.clear();
     sessions.add(student);
@@ -104,6 +121,20 @@ public class Lab {
       return grade(value);
     }
     validate(student, question, method);
+    judge.LiveSubmissionListener live = liveListener;
+    if (live != null) {
+      if (!sessions.remove(student)) {
+        live.onProtocolError(
+            student, number, "Thiếu lượt lấy đề trước khi nộp bài (" + method + ")", input, expected);
+        return "WA";
+      }
+      currentStudent.set(student);
+      try {
+        return grade(value);
+      } finally {
+        currentStudent.remove();
+      }
+    }
     if (!sessions.remove(student)) {
       report("Protocol Error", "Thiếu lượt lấy đề");
       return "WA";
@@ -182,6 +213,12 @@ public class Lab {
               : judge.ServerOutcome.wrongAnswer(actual, submittedType));
       return ok ? "AC" : "WA";
     }
+    judge.LiveSubmissionListener live = liveListener;
+    if (live != null) {
+      String submittedType = value != null ? value.getClass().getName() : null;
+      live.onGraded(currentStudent.get(), number, ok, input, expected, actual, submittedType);
+      return ok ? "AC" : "WA";
+    }
     report(ok ? "Accepted" : "Wrong Answer", value);
     if (sequential && ok) {
       if (number == tests.size()) {
@@ -197,6 +234,7 @@ public class Lab {
   static void check(String header) throws IOException {
     if (header == null || !header.matches("[^;]+;" + code))
       throw new ProtocolViolationException("Cần studentCode;" + code);
+    currentStudent.set(header.substring(0, header.indexOf(';')));
   }
 
   static Class<?> objectType() {
@@ -300,7 +338,7 @@ public class Lab {
           // A raw byte exercise sends one prompt. EOF delimits it without adding a newline.
           s.shutdownOutput();
           byte[] responseBytes = in.readNBytes(65536);
-          if (judgeContext != null
+          if ((judgeContext != null || liveListener != null)
               && responseBytes.length == 0
               && !(expected.isJsonPrimitive() && expected.getAsString().isEmpty())) {
             throw new ClientClosedException("Client đóng kết nối trước khi gửi đáp án");

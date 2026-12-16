@@ -3,7 +3,7 @@ set -eu
 cd "$(dirname "$0")"
 
 NEED_BUILD=0
-if [ ! -f "target/classes/judge/JudgeWebServer.class" ] || [ ! -f "target/classes/LabServerAdapter.class" ] || [ ! -f "target/dependency/gson-2.11.0.jar" ]; then
+if [ ! -f "target/classes/judge/JudgeWebServer.class" ] || [ ! -f "target/classes/LabLiveServer.class" ] || [ ! -f "target/classes/LabServerAdapter.class" ] || [ ! -f "target/dependency/gson-2.11.0.jar" ]; then
   NEED_BUILD=1
 fi
 

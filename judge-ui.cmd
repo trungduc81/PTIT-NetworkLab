@@ -5,6 +5,7 @@ chcp 65001 >nul
 
 set "NEED_BUILD=0"
 if not exist "target\classes\judge\JudgeWebServer.class" set "NEED_BUILD=1"
+if not exist "target\classes\LabLiveServer.class" set "NEED_BUILD=1"
 if not exist "target\classes\LabServerAdapter.class" set "NEED_BUILD=1"
 if not exist "target\dependency\gson-2.11.0.jar" set "NEED_BUILD=1"
 

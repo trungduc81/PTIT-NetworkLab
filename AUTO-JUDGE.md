@@ -16,16 +16,16 @@ Auto Judge giúp bạn **giữ nguyên 100% mã nguồn Java Client giống khi 
 
 ---
 
-## 1.5. Giao diện trực quan (Không cần gõ CMD)
+## 1.5. Giao diện Local Server trực quan (Giống DB-PTIT · Chạy thẳng từ NetBeans / IntelliJ)
 
-Nếu bạn không muốn thao tác trên cửa sổ dòng lệnh, chỉ cần **nhấp đúp file `judge-ui.cmd`** trong thư mục `PTIT-NetworkLab` (trên Linux/macOS chạy `sh judge-ui.sh`).
+Nếu bạn không muốn gõ lệnh CMD và chỉ muốn code rồi bấm **Run** trực tiếp trong NetBeans / IntelliJ giống khi thi DB-PTIT:
 
-Ứng dụng tự khởi chạy nền (không mở cửa sổ CMD đen) và mở trình duyệt tại `http://127.0.0.1:8765` (chạy 100% offline, chỉ lắng nghe trên `127.0.0.1`):
-
-- **Duyệt & tìm kiếm 163 bài tập:** Lọc nhanh theo `Tất cả`, `TCP`, `UDP`, `RMI`, `SOAP`, xem mô tả đề và mẫu Input/Expected của testcase #1.
-- **Chọn file bằng hộp thoại Windows:** Nhấn nút **Chọn file...** (cho file `.java`) hoặc **Chọn thư mục...** (cho `build/classes`, `target/classes`, `--source-root`, `--lib`) mà không cần gõ đường dẫn.
-- **Chấm bài theo thời gian thực (Live):** Thanh tiến trình và từng testcase (`#01 Accepted`, `#02 Wrong Answer`...) hiển thị ngay lập tức khi đang chạy, có nút **Dừng chấm** và **Chấm lại testcase sai**.
-- **Xem chi tiết lỗi & Lịch sử:** Mở rộng từng testcase để xem Input/Expected/Submitted/Phân tích khác biệt/stdout/stderr, mở trực tiếp `report.html`, xem lại 50 phiên chấm gần nhất và có nút **Tắt Server** khi dùng xong.
+1. **Nhấp đúp `judge-ui.cmd`** trong thư mục `PTIT-NetworkLab` (Linux/macOS chạy `sh judge-ui.sh`). Trình duyệt tự mở tại `http://127.0.0.1:8765` (chạy hoàn toàn offline, không hiện cửa sổ CMD đen).
+2. **Chọn bài tập ở cột bên trái** (lọc theo `TCP`, `UDP`, `RMI`, `SOAP` hoặc gõ mã bài) → Server tự khởi động lắng nghe ngay trên cổng của bài đó.
+3. **Mở NetBeans hoặc IntelliJ và bấm Run file Client của bạn:**
+   - Cửa sổ terminal/output của IDE in output chương trình của bạn như bình thường (có thể đặt breakpoint debug thoải mái).
+   - **Đồng thời trên giao diện web** tự động cập nhật realtime: tên bài, mã bài, lưới tiến độ từng testcase (`#01..#20` xanh/đỏ, bấm vào bất kỳ số nào để test riêng ca đó), kết quả `Accepted` / `Wrong Answer` / `Protocol Error` / `Timeout`, cùng chi tiết `Input`, `Expected`, `Submitted`, phân tích khác biệt và nguyên nhân lỗi.
+   - Khi đạt `Accepted`, server tự chuyển sang ca tiếp theo (`#01 → #02 → ... → #20`). Khi dùng xong, bấm **Tắt ứng dụng** ở góc phải.
 
 ---
 

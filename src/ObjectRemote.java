@@ -29,6 +29,8 @@ public class ObjectRemote implements RMI.ObjectService {
         Lab.judgeContext.completeOutcome(
             judge.ServerOutcome.explicitProtocolError(
                 message, Lab.judgeContext.isRequested(), null));
+      } else if (Lab.liveListener != null) {
+        Lab.liveListener.onProtocolError(studentCode, Lab.number, message, Lab.input, Lab.expected);
       } else {
         Lab.report("Protocol Error", message);
       }
