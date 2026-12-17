@@ -2,6 +2,7 @@
   "code": "BANK3302",
   "protocol": "RMICharacterService",
   "section": "3.3 RMI Character",
+  "questionNumber": 2,
   "task": "Nhận KHÓA;VĂNBẢN (chữ A–Z). Mã hóa Vigenère với khóa lặp, A ứng với 0.",
   "statement": "Câu 2: Một chương trình (tạm gọi là RMI Server) cung cấp giao diện cho phép triệu gọi từ xa để xử lý chuỗi.\n\nGiao diện từ xa:\n\npublic interface CharacterService extends Remote {\n\n    public String requestCharacter(String studentCode, String qCode) throws RemoteException;\n\n    public void submitCharacter(String studentCode, String qCode, String strSubmit) throws RemoteException;\n\n}\n\nTrong đó:\n\n• Interface CharacterService được viết trong package RMI.\n• Đối tượng cài đặt giao diện từ xa CharacterService được đăng ký với RegistryServer với tên là: RMICharacterService.\n\nYêu cầu: Viết chương trình tại máy trạm (RMI client) để thực hiện các công việc sau với chuỗi được nhận từ RMI Server:\n\na. Triệu gọi phương thức requestCharacter để nhận chuỗi ngẫu nhiên từ server với định dạng: \"Từ khóa;Chuỗi đầu vào\"\n\nb. Thực hiện thao tác mã hóa Vigenère cho chuỗi nhận được. Biết rằng, mã hóa Vigenère thực hiện mã hóa mỗi ký tự trong chuỗi đầu vào được dịch đi một khoảng bằng với vị trí tương ứng của ký tự trong từ khóa. (Từ khóa được lặp lại để khớp với độ dài của chuỗi)\n\nVí dụ: chuỗi ban đầu \"PTIT;HELLO\" -> từ khóa \"PTIT\" và chuỗi mã hóa là: \"WXTED\"\n\nc. Triệu gọi phương thức submitCharacter để gửi chuỗi đã được mã hóa trở lại server.\n\nd. Kết thúc chương trình client.",
   "tests": [

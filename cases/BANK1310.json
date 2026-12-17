@@ -2,6 +2,7 @@
   "code": "BANK1310",
   "protocol": "TCP808",
   "section": "1.3 TCP Character Stream",
+  "questionNumber": 10,
   "task": "Lọc từ chứa ít nhất hai nguyên âm a e i o u, kể cả lặp, không phân biệt hoa thường. Giữ thứ tự, nối bằng phẩy và một khoảng trắng. Gửi dòng rỗng nếu thiếu.",
   "statement": "Câu 10: Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 808 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu là xây dựng một chương trình client tương tác với server sử dụng các luồng ký tự (BufferedReader/BufferedWriter) theo kịch bản sau:\n\na. Gửi một chuỗi chứa mã sinh viên và mã câu hỏi với định dạng \"studentCode;qCode\". Ví dụ: \"B15DCCN999;B6543210\"\n\nb. Nhận từ server một chuỗi chứa nhiều từ, các từ được phân tách bởi khoảng trắng. Ví dụ: \"look at the room with a book\"\n\nc. Tìm tất cả các từ trong chuỗi chứa ít nhất hai ký tự nguyên âm. Gửi danh sách các từ này lên server theo định dạng: \"look, room, book\".\n\nd. Đóng kết nối và kết thúc chương trình.",
   "tests": [

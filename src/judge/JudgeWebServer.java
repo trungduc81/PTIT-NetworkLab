@@ -176,6 +176,7 @@ public final class JudgeWebServer implements AutoCloseable {
         o.addProperty("protocol", s.protocol());
         o.addProperty("protocolDisplayName", TestcaseManager.protocolDisplayName(s.protocol()));
         o.addProperty("section", s.section());
+        o.addProperty("questionNumber", s.questionNumber());
         o.addProperty("group", protocolGroup(s.protocol()));
         o.addProperty("defaultPort", TestcaseManager.resolveDefaultPort(s.protocol()));
         o.addProperty("task", s.task());

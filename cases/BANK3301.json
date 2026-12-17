@@ -2,6 +2,7 @@
   "code": "BANK3301",
   "protocol": "RMICharacterService",
   "section": "3.3 RMI Character",
+  "questionNumber": 1,
   "task": "Giải Caesar trên A–Z, a–z. Dịch lùi (độ dài chuỗi % 7), giữ các ký tự khác.",
   "statement": "Câu 1: Một chương trình (tạm gọi là RMI Server) cung cấp giao diện cho phép triệu gọi từ xa để xử lý chuỗi. Cụ thể:\n\nGiao diện từ xa:\n\npublic interface CharacterService extends Remote {\n\n    public String requestCharacter(String studentCode, String qCode) throws RemoteException;\n\n    public void submitCharacter(String studentCode, String qCode, String strSubmit) throws RemoteException;\n\n}\n\nTrong đó:\n\n• Interface CharacterService được viết trong package RMI.\n• Đối tượng cài đặt giao diện từ xa CharacterService được đăng ký với RegistryServer với tên là: RMICharacterService.\n\nYêu cầu: Viết chương trình tại máy trạm (RMI client) để thực hiện các công việc sau với chuỗi được nhận từ RMI Server:\n\na. Triệu gọi phương thức requestCharacter để nhận chuỗi ngẫu nhiên từ server.\n\nb. Thực hiện thao tác giải mã Caesar (mã hóa chuỗi bằng cách dịch từng ký tự đi một số lượng vị trí nhất định). Biết rằng giá trị dịch đúng bằng kích thước của chuỗi chia lấy dư cho 7.\n\nc. Triệu gọi phương thức submitCharacter để gửi chuỗi đã được giải mã trở lại server.\n\nd. Kết thúc chương trình client.",
   "tests": [

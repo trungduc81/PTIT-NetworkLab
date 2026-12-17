@@ -77,7 +77,13 @@ public final class TestcaseManager {
   }
 
   public record ExerciseSummary(
-      String code, String protocol, String section, String task, int testCount, boolean hasStatement) {}
+      String code,
+      String protocol,
+      String section,
+      int questionNumber,
+      String task,
+      int testCount,
+      boolean hasStatement) {}
 
   private final Path casesDir;
 
@@ -126,17 +132,23 @@ public final class TestcaseManager {
             JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8))
                 .getAsJsonObject();
         String sec = obj.has("section") && !obj.get("section").isJsonNull() ? obj.get("section").getAsString() : "";
+        int qNum = obj.has("questionNumber") && !obj.get("questionNumber").isJsonNull() ? obj.get("questionNumber").getAsInt() : 0;
         boolean hasStmt = obj.has("statement") && !obj.get("statement").isJsonNull() && !obj.get("statement").getAsString().isBlank();
         result.add(
             new ExerciseSummary(
                 obj.get("code").getAsString(),
                 obj.get("protocol").getAsString(),
                 sec,
+                qNum,
                 obj.get("task").getAsString(),
                 obj.getAsJsonArray("tests").size(),
                 hasStmt));
       }
     }
+    result.sort(
+        Comparator.comparing(ExerciseSummary::section)
+            .thenComparingInt(ExerciseSummary::questionNumber)
+            .thenComparing(ExerciseSummary::code));
     return result;
   }
 

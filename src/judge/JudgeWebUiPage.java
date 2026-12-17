@@ -403,9 +403,10 @@ final class JudgeWebUiPage {
       const div = document.createElement('div');
       div.className = 'ex-item' + (activeCode === ex.code ? ' active' : '');
       div.dataset.code = ex.code;
+      const secTag = ex.section ? ex.section.split(' ')[0] + (ex.questionNumber ? ' · Câu ' + ex.questionNumber : '') : '';
       div.innerHTML =
         '<div class="ex-top">' +
-          '<span class="ex-code">' + esc(ex.code) + '</span>' +
+          '<span class="ex-code">' + esc(ex.code) + (secTag ? ' <span style="font-weight:500;font-size:11.5px;color:var(--muted)">(' + esc(secTag) + ')</span>' : '') + '</span>' +
           '<span class="ex-proto">' + esc(ex.protocol) + ' · ' + ex.testCount + ' ca</span>' +
         '</div>' +
         '<div class="ex-task">' + esc(ex.task) + '</div>';

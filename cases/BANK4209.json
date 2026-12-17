@@ -2,6 +2,7 @@
   "code": "BANK4209",
   "protocol": "CharacterService",
   "section": "4.2 SOAP Character",
+  "questionNumber": 9,
   "task": "requestStringArray → submitCharacterStringArray. Sắp xếp theo số nguyên âm aeiou tăng dần, đếm cả chữ hoa. Giữ thứ tự ban đầu khi bằng nhau.",
   "statement": "Câu hỏi 9: Một dịch vụ web được định nghĩa và mô tả trong tệp CharacterService?wsdl, được triển khai trên server để xử lý các bài toán về chuỗi và ký tự.\n\nYêu cầu: Viết chương trình tại máy trạm (WS client) để giao tiếp với CharacterService thực hiện các công việc sau:\n\na. Triệu gọi phương thức requestStringArray với tham số đầu vào là mã sinh viên (studentCode) và mã câu hỏi (qCode) để nhận về một mảng chuỗi (String[]) từ server.\n\nb. Sắp xếp các chuỗi trong mảng theo số lượng nguyên âm tăng dần. Nếu hai chuỗi có cùng số lượng nguyên âm, giữ nguyên thứ tự xuất hiện ban đầu của chúng trong mảng.\n\nc. Triệu gọi phương thức submitCharacter(String studentCode, String qCode, String[] data) để gửi mảng chuỗi đã sắp xếp trở lại server.\n\nVí dụ: Nếu mảng chuỗi nhận được từ phương thức requestCharacter là [\"apple\", \"kiwi\", \"banana\", \"pear\"], số lượng nguyên âm trong các từ là:\n• \"apple\" có 2 nguyên âm\n• \"kiwi\" có 2 nguyên âm\n• \"pear\" có 2 nguyên âm\n• \"banana\" có 3 nguyên âm\n\nSau khi sắp xếp theo số lượng nguyên âm tăng dần, kết quả sẽ là [\"apple\", \"kiwi\", \"pear\", , \"banana\"]. Mảng này sẽ được gửi lại server qua phương thức submitCharacter.\n\nd. Kết thúc chương trình client.",
   "tests": [

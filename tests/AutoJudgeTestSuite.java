@@ -73,9 +73,9 @@ public final class AutoJudgeTestSuite {
       runTest("TEST-20 UDP Object (BANK2301)", () -> testProtocol("BANK2301", "examples/udp/UdpObjectClient.java", 1, 5));
       runTest("TEST-21 RMI Byte/Data/Character/Object", AutoJudgeTestSuite::test21AllRmi);
       runTest("TEST-22 SOAP Data/Character/Object", AutoJudgeTestSuite::test22AllSoap);
-      runTest("TEST-23 TCP GZIP & TCP NIO/Frame", AutoJudgeTestSuite::test23GzipAndNio);
+      runTest("TEST-23 All 128 bank questions have verbatim statements", AutoJudgeTestSuite::test23BankStatements);
       runTest("TEST-24 Legacy manual server (Lab + Demo)", AutoJudgeTestSuite::test24LegacyManualMode);
-      runTest("TEST-25 Testcase repository count integrity (163 / 2952)", AutoJudgeTestSuite::test25CaseCounts);
+      runTest("TEST-25 Testcase repository count integrity (128 / 2560)", AutoJudgeTestSuite::test25CaseCounts);
       runTest("TEST-26 Graceful shutdown / Ctrl+C process cleanup", AutoJudgeTestSuite::test26ShutdownCleanup);
       runTest("TEST-27 Web UI server APIs & live SSE judging", AutoJudgeTestSuite::test27WebUiEndToEnd);
     } finally {
@@ -491,9 +491,14 @@ public final class AutoJudgeTestSuite {
     testProtocol("BANK4301", "examples/soap/SoapObjectClient.java", 1, 2);
   }
 
-  private static void test23GzipAndNio() throws Exception {
-    testProtocol("1rsBqGCK", "examples/tcp/GzipStreamClient.java", 1, 4);
-    testProtocol("SvjNDZXg", "examples/tcp/NioFrameClient.java", 1, 4);
+  private static void test23BankStatements() throws Exception {
+    TestcaseManager tm = new TestcaseManager(Path.of("cases"));
+    List<TestcaseManager.ExerciseSummary> all = tm.listExercises();
+    assertEquals(128, all.size(), "Must contain all 128 PTIT bank exercises");
+    for (var s : all) {
+      assertTrue(s.hasStatement(), "Missing verbatim statement for " + s.code());
+      assertTrue(s.section() != null && !s.section().isBlank(), "Missing section for " + s.code());
+    }
   }
 
   private static void test24LegacyManualMode() throws Exception {
@@ -502,7 +507,7 @@ public final class AutoJudgeTestSuite {
     String cp = "target/classes" + sep + "target/dependency/*";
 
     Process server =
-        new ProcessBuilder(javaBin, "-cp", cp, "Lab", "2Erk4uHa", "1")
+        new ProcessBuilder(javaBin, "-cp", cp, "Lab", "BANK1301", "1")
             .redirectErrorStream(true)
             .start();
     try {
@@ -514,7 +519,7 @@ public final class AutoJudgeTestSuite {
         String line = reader.readLine();
         if (line == null) break;
         serverLog.append(line).append("\n");
-        if (line.contains("TCP 127.0.0.1:2208")) {
+        if (line.contains("TCP 127.0.0.1:808")) {
           ready = true;
           break;
         }
@@ -551,8 +556,8 @@ public final class AutoJudgeTestSuite {
     TestcaseManager tm = new TestcaseManager(Path.of("cases"));
     List<TestcaseManager.ExerciseSummary> all = tm.listExercises();
     int totalTests = all.stream().mapToInt(TestcaseManager.ExerciseSummary::testCount).sum();
-    assertEquals(163, all.size(), "Exercise file count must remain 163");
-    assertEquals(2952, totalTests, "Total testcase count must remain 2952");
+    assertEquals(128, all.size(), "Exercise file count must be 128 PTIT bank questions");
+    assertEquals(2560, totalTests, "Total testcase count must be 2560 (128 x 20)");
   }
 
   private static void test26ShutdownCleanup() throws Exception {

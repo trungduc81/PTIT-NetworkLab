@@ -2,6 +2,7 @@
   "code": "BANK4307",
   "protocol": "ObjectService",
   "section": "4.3 SOAP Object",
+  "questionNumber": 7,
   "task": "requestListStudentY → submitListStudentY. Giữ người đạt điểm cao nhất từng môn, giữ cả đồng hạng theo thứ tự gốc.",
   "statement": "Câu hỏi 7: Một dịch vụ web được định nghĩa và mô tả trong tệp ObjectService?wsdl, được triển khai trên server để xử lý các bài toán với đối tượng.\n\nYêu cầu: Viết chương trình tại máy trạm (WS client) để giao tiếp với ObjectService thực hiện các công việc sau:\n\na. Triệu gọi phương thức requestObject với tham số đầu vào là mã sinh viên (studentCode) và mã câu hỏi (qCode) để nhận về danh sách đối tượng WS.StudentY từ server. Mỗi đối tượng Student có các thuộc tính:\n• studentId: kiểu String, đại diện cho mã sinh viên.\n• name: kiểu String, đại diện cho tên sinh viên.\n• subject: kiểu String, đại diện cho tên môn học.\n• score: kiểu float, đại diện cho điểm số của sinh viên trong môn học.\n\nb. Thực hiện: Lọc và giữ lại sinh viên có điểm số cao nhất theo từng môn học\n\nc. Triệu gọi phương thức submitObject(String studentCode, String qCode, List<StudentY> data) để gửi danh sách sinh viên đạt điểm cao nhất theo từng môn học trở lại server.\n\nd. Kết thúc chương trình client.",
   "tests": [

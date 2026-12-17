@@ -2,6 +2,7 @@
   "code": "BANK4207",
   "protocol": "CharacterService",
   "section": "4.2 SOAP Character",
+  "questionNumber": 7,
   "task": "requestStringArray → submitCharacterStringArray. Sắp xếp theo độ dài tăng dần, giữ thứ tự khi bằng nhau.",
   "statement": "Câu hỏi 7: Một dịch vụ web được định nghĩa và mô tả trong tệp CharacterService?wsdl, được triển khai trên server để xử lý các bài toán về chuỗi và ký tự.\n\nYêu cầu: Viết chương trình tại máy trạm (WS client) để giao tiếp với CharacterService thực hiện các công việc sau:\n\na. Triệu gọi phương thức requestStringArray với tham số đầu vào là mã sinh viên (studentCode) và mã câu hỏi (qCode) để nhận về một mảng chuỗi (String[]) từ server.\n\nb. Sắp xếp mảng theo độ dài của từ theo thứ tự tăng dần độ dài của từ.\n\nc. Triệu gọi phương thức submitCharacter(String studentCode, String qCode, String[] data) để gửi mảng chuỗi đã sắp xếp trở lại server.\n\nVí dụ: Nếu mảng chuỗi nhận được từ phương thức requestCharacter là [\"apple\", \"banana\", \"fig\", \"pineapple\"] mảng sắp xếp tăng dần theo độ dài sẽ là [\"fig\", \"apple\", \"banana\", \"pineapple\"].\n\nd. Kết thúc chương trình client.",
   "tests": [

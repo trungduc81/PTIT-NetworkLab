@@ -2,6 +2,7 @@
   "code": "BANK3108",
   "protocol": "RMIByteService",
   "section": "3.1 RMI Byte",
+  "questionNumber": 8,
   "task": "Trả byte[] chẵn trước, lẻ sau. Giữ thứ tự ban đầu trong mỗi nhóm.",
   "statement": "Câu hỏi 8: Một chương trình (tạm gọi là RMI Server) cung cấp giao diện cho phép triệu gọi từ xa để xử lý dữ liệu nhị phân.\n\nGiao diện từ xa:\n\npublic interface ByteService extends Remote {\n    public byte[] requestData(String studentCode, String qCode) throws RemoteException;\n    public void submitData(String studentCode, String qCode, byte[] data) throws RemoteException;\n}\n\nTrong đó:\n• Interface ByteService được viết trong package RMI.\n• Đối tượng cài đặt giao diện từ xa ByteService được đăng ký với RegistryServer với tên là: RMIByteService.\n\nYêu cầu: Viết chương trình tại máy trạm (RMI client) để thực hiện các công việc sau với dữ liệu nhị phân nhận được từ RMI Server:\n\na. Triệu gọi phương thức requestData để nhận một mảng dữ liệu nhị phân (byte[]) từ server.\n\nb. Thực hiện phân chia mảng byte[] nhận được thành hai phần: phần đầu chứa các byte có giá trị chẵn và phần sau chứa các byte có giá trị lẻ, duy trì thứ tự xuất hiện của các phần tử trong từng nhóm.\n\nVí dụ: Nếu mảng dữ liệu nhận được là [1, 2, 3, 4, 5], sau khi phân chia chẵn-lẻ, mảng kết quả sẽ là [2, 4, 1, 3, 5] (tất cả phần tử chẵn được đặt trước, theo sau là tất cả phần tử lẻ).\n\nc. Triệu gọi phương thức submitData để gửi mảng byte[] đã được phân chia chẵn-lẻ trở lại server.\n\nd. Kết thúc chương trình client.",
   "tests": [

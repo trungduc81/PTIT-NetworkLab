@@ -2,6 +2,7 @@
   "code": "BANK3305",
   "protocol": "RMICharacterService",
   "section": "3.3 RMI Character",
+  "questionNumber": 5,
   "task": "Mã hóa URL theo UTF-8, chỉ giữ chữ và số ASCII cùng -._~. Khoảng trắng thành %20.",
   "statement": "Câu 5: Một chương trình (tạm gọi là RMI Server) cung cấp giao diện cho phép triệu gọi từ xa để xử lý chuỗi.\n\nGiao diện từ xa:\n\npublic interface CharacterService extends Remote {\n\n    public String requestCharacter(String studentCode, String qCode) throws RemoteException;\n\n    public void submitCharacter(String studentCode, String qCode, String strSubmit) throws RemoteException;\n\n}\n\nTrong đó:\n\n• Interface CharacterService được viết trong package RMI.\n• Đối tượng cài đặt giao diện từ xa CharacterService được đăng ký với RegistryServer với tên là: RMICharacterService.\n\nYêu cầu: Viết chương trình tại máy trạm (RMI client) để thực hiện các công việc sau với chuỗi được nhận từ RMI Server:\n\na. Triệu gọi phương thức requestCharacter để nhận chuỗi ngẫu nhiên từ server với định dạng: \"Chuỗi đầu vào\".\n\nb. Thực hiện thao tác mã hóa URL (URL Encoding) cho chuỗi đầu vào nhận được từ server. Mã hóa URL chuyển đổi các ký tự đặc biệt thành định dạng URL an toàn bằng cách thay thế các ký tự đó bằng ký hiệu phần trăm (%) và mã ASCII của chúng.\n\nVí dụ: Chuỗi ban đầu \"Hello World!\" -> Chuỗi mã hóa URL là: \"Hello%20World%21\"\n\nc. Triệu gọi phương thức submitCharacter để gửi chuỗi đã được mã hóa trở lại server.\n\nd. Kết thúc chương trình client.",
   "tests": [

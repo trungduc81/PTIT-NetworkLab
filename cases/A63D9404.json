@@ -2,6 +2,7 @@
   "code": "A63D9404",
   "protocol": "TCP806",
   "section": "1.1 TCP Byte Stream",
+  "questionNumber": 6,
   "task": "Dãy CSV. Tách chẵn và lẻ, sắp tăng từng nhóm, giữ phần tử trùng. Gửi dạng [2, 4];[1, 3], nhóm rỗng là [].",
   "statement": "Câu 6: Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 806 (thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương trình client tương tác tới server ở trên sử dụng các luồng byte (InputStream/OutputStream) để trao đổi thông tin theo thứ tự:\n\na. Gửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\". Ví dụ: \"B16DCCN999;A63D9404\".\n\nb. Nhận dữ liệu từ server là một chuỗi các số nguyên được sắp xếp ngẫu nhiên, các số được phân tách nhau bởi ký tự \",\". Ví dụ: \"2,15,4,3,6,8,10,7,1\".\n\nc. Sắp xếp tăng dần các giá trị chẵn và sau đó tăng dần các giá trị lẻ trong dãy số. Ví dụ: \"[2, 4, 6, 8, 10];[1, 3, 7, 15]\". Gửi chuỗi được sắp xếp này lên server.\n\nd. Đóng kết nối và kết thúc chương trình.",
   "tests": [

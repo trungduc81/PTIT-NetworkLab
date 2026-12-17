@@ -2,6 +2,7 @@
   "code": "BANK1407",
   "protocol": "TCP809",
   "section": "1.4 TCP Object Stream",
+  "questionNumber": 7,
   "task": "TCP.BankAccount. Gán balanceSummary dạng \"Total Transactions: 33.25\" bằng tổng có dấu của transactions theo Double.toString. Giữ nguyên balance.",
   "statement": "Câu 7: Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 809 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu là xây dựng một chương trình client tương tác với server sử dụng các luồng đối tượng (ObjectOutputStream/ObjectInputStream) để xử lý các thông tin nâng cao của tài khoản ngân hàng.\n\nBiết rằng lớp TCP.BankAccount có các thuộc tính (accountId int, accountHolder String, balance double, transactions List<Double>, balanceSummary String) và trường dữ liệu private static final long serialVersionUID = 20210601L.\n\na. Gửi đối tượng là một chuỗi gồm mã sinh viên và mã câu hỏi với định dạng \"studentCode;qCode\". Ví dụ: \"B15DCCN999;A1B3D6H\"\n\nb. Nhận một đối tượng là thể hiện của lớp TCP.BankAccount từ server. Thực hiện tạo chuỗi balanceSummary bằng cách tổng hợp các giao dịch (transactions) như sau:\n\nTính toán tổng số tiền giao dịch trong tháng và gán vào balanceSummary ở định dạng \"Total Transactions: <totalAmount>\".\n\nc. Gửi đối tượng đã được cập nhật balanceSummary lên server.\n\nd. Đóng kết nối và kết thúc chương trình.",
   "tests": [

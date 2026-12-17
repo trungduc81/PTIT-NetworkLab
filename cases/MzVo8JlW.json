@@ -2,6 +2,7 @@
   "code": "MzVo8JlW",
   "protocol": "TCP2206",
   "section": "1.1 TCP Byte Stream",
+  "questionNumber": 1,
   "task": "Dãy CSV. Trả số lớn thứ hai phân biệt và vị trí đầu tiên từ 0, dạng số,vị trí.",
   "statement": "Câu 1: Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 806 (thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương trình client tương tác tới server ở trên sử dụng các luồng byte (InputStream/OutputStream) để trao đổi thông tin theo thứ tự:\n\na. Gửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\". Ví dụ: \"B16DCCN999;2B3A6510\"\n\nb. Nhận dữ liệu từ server là một chuỗi các giá trị số nguyên được phân tách nhau bởi ký tự \",\". Ví dụ: 1,3,9,19,33,20\n\nc. Tìm và gửi lên server giá trị lớn thứ hai cùng vị trí xuất hiện của nó trong chuỗi.Ví dụ: 20,5\n\nd. Đóng kết nối và kết thúc chương trình.",
   "tests": [

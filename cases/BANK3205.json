@@ -2,6 +2,7 @@
   "code": "BANK3205",
   "protocol": "RMIDataService",
   "section": "3.2 RMI Data",
+  "questionNumber": 5,
   "task": "Nhận String CSV số thực. Trả String phương sai tổng thể và độ lệch chuẩn dạng 4.00 : 2.00, làm tròn từng kết quả đến hai chữ số thập phân.",
   "statement": "Câu 5: Một chương trình (tạm gọi là RMI Server) cung cấp giao diện cho phép triệu gọi từ xa để xử lý dữ liệu.\n\nGiao diện từ xa:\n\npublic interface DataService extends Remote {\n    public Object requestData(String studentCode, String qCode) throws RemoteException;\n    public void submitData(String studentCode, String qCode, Object data) throws RemoteException;\n}\n\nTrong đó:\n• Interface DataService được viết trong package RMI.\n• Đối tượng cài đặt giao diện từ xa DataService được đăng ký với RegistryServer với tên là: RMIDataService.\n\nYêu cầu: Viết chương trình tại máy trạm (RMI client) để thực hiện các công việc sau với dữ liệu nhận được từ RMI Server:\n\na. Triệu gọi phương thức requestData để nhận một chuỗi chá tập hợp các số thực từ server.\n\nb. Tính toán phương sai (variance) và độ lệch chuẩn (standard deviation) của tập hợp dữ liệu này (làm tròn tới 02 chữ số thập phân)\n\nVí dụ: Với tập dữ liệu nhận được “2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0”, phương sai là 4.00 và độ lệch chuẩn là 2.00\n\nc. Triệu gọi phương thức submitData để gửi chuỗi chứa kết quả phương sai và độ lệch chuẩn trở lại server dưới dạng một cặp giá trị “variance : standard deviation”\n\nd. Kết thúc chương trình client.",
   "tests": [

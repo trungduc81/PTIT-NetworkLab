@@ -291,12 +291,10 @@ Dự án cung cấp sẵn các client mẫu độc lập để bạn kiểm tra 
 .\judge.cmd C89DAB45 --source examples\tcp\WrongCodeClient.java --test 1
 .\judge.cmd C89DAB45 --source examples\tcp\CloseEarlyClient.java --test 1
 
-# TCP Data / Character / Object / GZIP / NIO Frame
+# TCP Data / Character / Object
 .\judge.cmd BANK1201 --source examples\tcp\DataStreamClient.java
 .\judge.cmd BANK1301 --source examples\tcp\CharacterStreamClient.java
 .\judge.cmd BANK1401 --source examples\tcp\ObjectStreamClient.java
-.\judge.cmd 1rsBqGCK --source examples\tcp\GzipStreamClient.java
-.\judge.cmd SvjNDZXg --source examples\tcp\NioFrameClient.java
 
 # UDP Data / Character / Object
 .\judge.cmd BANK2101 --source examples\udp\UdpDataClient.java

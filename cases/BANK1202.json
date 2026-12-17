@@ -2,6 +2,7 @@
   "code": "BANK1202",
   "protocol": "TCP807",
   "section": "1.2 TCP Data Stream",
+  "questionNumber": 2,
   "task": "Nhận hai int dương. Gửi bốn int lần lượt là ƯCLN, BCNN, tổng, tích.",
   "statement": "Câu 2: Một chương trình máy chủ cho phép kết nối qua TCP tại cổng 807 (hỗ trợ thời gian liên lạc tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng chương trình client tương tác với server trên bằng các byte stream (DataInputStream/DataOutputStream) để trao đổi thông tin theo trình tự sau:\n\na. Gửi một chuỗi chứa mã sinh viên và mã câu hỏi ở định dạng \"studentCode;qCode\". Ví dụ: \"B15DCCN999;B1F1FDCD\"\n\nb. Nhận hai số nguyên a và b tương ứng từ máy chủ\n\nc. Tính ước chung lớn nhất, bội chung nhỏ nhất, tổng, tích. Gửi từng giá trị số nguyên theo thứ tự trên đến máy chủ.\n\nd. Đóng kết nối và kết thúc chương trình.",
   "tests": [

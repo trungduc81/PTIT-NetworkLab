@@ -11,7 +11,7 @@ Server Java chạy trên máy cá nhân để luyện viết client. Chọn mộ
 | RMI | 37 | 740 | Byte, Data, Character, Object |
 | SOAP | 30 | 600 | Data, Character, Object qua WSDL |
 
-[Danh mục toàn bộ](BAI-TAP.md) có 163 mã và 2.952 ca, bao gồm 35 mã bổ sung bên ngoài bảng trên. Một số mã luyện cùng dạng bài với bộ dữ liệu hoặc quy ước khác nhau.
+[Danh mục toàn bộ](BAI-TAP.md) gồm đủ **128 câu** (2.560 ca, mỗi câu 20 testcase) của ngân hàng PTIT, kèm nguyên văn đầu bài đầy đủ trong từng câu.
 
 ## Bắt đầu
 
@@ -47,10 +47,10 @@ Mở hai terminal tại thư mục chứa `pom.xml`. Ở terminal đầu tiên, 
 
 | Hệ điều hành | Khởi động server |
 |---|---|
-| Windows (PowerShell hoặc cmd) | `.\run.cmd 2Erk4uHa 1` |
-| macOS hoặc Linux | `sh run.sh 2Erk4uHa 1` |
+| Windows (PowerShell hoặc cmd) | `.\run.cmd BANK1301 1` |
+| macOS hoặc Linux | `sh run.sh BANK1301 1` |
 
-Khi thấy `TCP 127.0.0.1:2208`, chạy [client mẫu](src/Demo.java) ở terminal thứ hai.
+Khi thấy `TCP 127.0.0.1:808`, chạy [client mẫu](src/Demo.java) ở terminal thứ hai.
 
 ```sh
 java -cp target/classes Demo
@@ -59,20 +59,20 @@ java -cp target/classes Demo
 Server sẽ ghi kết quả vào `history.log` và hiện nội dung tương tự bên dưới.
 
 ```text
-2Erk4uHa #1 Accepted
+BANK1301 #1 Accepted
 Input     "abc.net, school.edu, lab.edu"
 Expected  "school.edu, lab.edu"
 Submitted "school.edu, lab.edu"
 ```
 
-Dùng mã sinh viên tùy chọn, ví dụ `SV01`. Với bài này, dòng đầu client gửi là `SV01;2Erk4uHa`. Khi đã thử thành công, thay client mẫu bằng chương trình của bạn.
+Dùng mã sinh viên tùy chọn, ví dụ `SV01`. Với bài này, dòng đầu client gửi là `SV01;BANK1301`. Khi đã thử thành công, thay client mẫu bằng chương trình của bạn.
 
 ## Chọn bài và đọc kết quả
 
 - Chạy `.\run.cmd` hoặc `sh run.sh` để liệt kê bài. Dùng số ca để luyện một đầu vào cố định, hoặc `all` để tiến dần qua từng ca. Mặc định là ca 1.
-- Dùng Ctrl+C để dừng server rồi đổi mã hoặc số ca. Ví dụ, chọn `2Erk4uHa 3` để thử danh sách không có tên miền .edu.
+- Dùng Ctrl+C để dừng server rồi đổi mã hoặc số ca. Ví dụ, chọn `BANK1301 3` để thử danh sách không có tên miền .edu.
 - `Accepted` cho biết đáp án đúng ở ca hiện tại. Khi gặp `Wrong Answer`, so sánh cả dấu cách, dấu phân cách và thứ tự. Với `Protocol Error` hoặc `Timeout`, kiểm tra mã bài, định dạng và lúc gọi `flush()`.
-- Muốn chạy ngoại tuyến sau lần biên dịch đầu, dùng `java -cp "target/classes;target/dependency/*" Lab 2Erk4uHa 1` trên Windows. Trên macOS/Linux, dùng `java -cp "target/classes:target/dependency/*" Lab 2Erk4uHa 1`.
+- Muốn chạy ngoại tuyến sau lần biên dịch đầu, dùng `java -cp "target/classes;target/dependency/*" Lab BANK1301 1` trên Windows. Trên macOS/Linux, dùng `java -cp "target/classes:target/dependency/*" Lab BANK1301 1`.
 
 ## Ngân hàng đề · 1.1 TCP Byte Stream
 
@@ -126,7 +126,7 @@ Các cặp cổng có thể thay thế cho nhau là 806/2206, 807/2207, 808/2208
 
 ## Thêm testcase
 
-Mở [tệp JSON của bài mẫu](cases/2Erk4uHa.json), thêm một cặp `input` và `expected` vào cuối mảng `tests`, rồi khởi động server với số ca tương ứng. Với một mã bài mới, kiểm tra cả cách đọc ghi trong [Lab.java](src/Lab.java) và các phương thức dịch vụ liên quan.
+Mở [tệp JSON của bài mẫu](cases/BANK1301.json), thêm một cặp `input` và `expected` vào cuối mảng `tests`, rồi khởi động server với số ca tương ứng. Với một mã bài mới, kiểm tra cả cách đọc ghi trong [Lab.java](src/Lab.java) và các phương thức dịch vụ liên quan.
 
 Tùy chọn cho người muốn tái tạo dữ liệu từ đầu, chạy `python generate.py` với Python 3.10 trở lên tại thư mục gốc. Lệnh này **ghi đè các tệp JSON mặc định, BAI-TAP.md và NGAN-HANG.md**. Lưu các chỉnh sửa riêng trước khi chạy.
 

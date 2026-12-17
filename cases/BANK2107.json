@@ -2,6 +2,7 @@
   "code": "BANK2107",
   "protocol": "UDP807",
   "section": "2.1 UDP Data",
+  "questionNumber": 7,
   "task": "Nhận 50 số nguyên CSV. Xét các giá trị phân biệt. Gửi số lớn thứ hai rồi số nhỏ thứ hai, cách nhau bằng dấu phẩy.",
   "statement": "Câu 7: Một chương trình server cho phép giao tiếp qua giao thức UDP tại cổng 807. Yêu cầu là xây dựng một chương trình client trao đổi thông tin với server theo kịch bản:\n\na. Gửi thông điệp là một chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng “;studentCode;qCode”. Ví dụ: “;B15DCCN004;99D9F604”\n\nb. Nhận thông điệp là một chuỗi từ server theo định dạng “requestId;z1,z2,...,z50” với requestId là chuỗi ngẫu nhiên duy nhất; z1,z2,...,z50 là 50 số dãy nguyên ngẫu nhiên.\n\nc. Thực hiện tìm số lớn thứ hai và số nhỏ thứ hai dãy các số nguyên z1,z2,...,z50 và gửi thông điệp lên server theo định dạng “requestId;secondMax,secondMin”\n\nd. Đóng socket và kết thúc chương trình",
   "tests": [

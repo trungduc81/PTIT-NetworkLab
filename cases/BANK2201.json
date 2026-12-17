@@ -2,6 +2,7 @@
   "code": "BANK2201",
   "protocol": "UDP808",
   "section": "2.2 UDP Character",
+  "questionNumber": 1,
   "task": "Tìm ký tự xuất hiện nhiều nhất, phân biệt hoa thường. Nếu hòa chọn ký tự gặp trước. Đánh số từ 1 và giữ dấu phẩy cuối như 8:4,9,",
   "statement": "Câu 1: Một chương trình server cho phép kết nối qua giao thức UDP tại cổng 808. Yêu cầu là xây dựng một chương trình client tương tác với server kịch bản dưới đây:\n\na. Gửi thông điệp là một chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng “;studentCode;qCode”. Ví dụ: “;B15DCCN001;EE29C059”\n\nb. Nhận thông điệp từ server theo định dạng “requestId; data”, với requestId là một chuỗi ngẫu nhiên duy nhất; data là chuỗi dữ liệu đầu vào cần xử lý.\n\nEx: “requestId;Qnc8d5x78aldSGWWmaAAjyg3”\n\nc. Tìm kiếm ký tự xuất hiện nhiều nhất trong chuỗi và gửi lên server theo định dạng “requestId;ký tự xuất hiện nhiều nhất: các vị trí xuất hiện ký tự đó”. ví dụ: “requestId;8:4,9,”\n\nd. Đóng socket và kết thúc chương trình",
   "tests": [

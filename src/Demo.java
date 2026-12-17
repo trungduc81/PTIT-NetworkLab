@@ -6,11 +6,11 @@ import java.util.stream.Collectors;
 
 public class Demo {
   public static void main(String[] args) throws IOException {
-    try (Socket s = new Socket("127.0.0.1", 2208)) {
+    try (Socket s = new Socket("127.0.0.1", 808)) {
       var in =
           new BufferedReader(new InputStreamReader(s.getInputStream(), StandardCharsets.UTF_8));
       var out = new PrintWriter(s.getOutputStream(), true, StandardCharsets.UTF_8);
-      out.println("SV01;2Erk4uHa");
+      out.println("SV01;BANK1301");
       String domains = in.readLine();
       String answer =
           Arrays.stream(domains.split(", "))

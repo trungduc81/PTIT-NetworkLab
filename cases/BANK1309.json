@@ -2,6 +2,7 @@
   "code": "BANK1309",
   "protocol": "TCP808",
   "section": "1.3 TCP Character Stream",
+  "questionNumber": 9,
   "task": "Đảo ký tự của từng từ, giữ thứ tự các từ. Giữa các từ có một khoảng trắng.",
   "statement": "Câu 9: Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 808 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu là xây dựng một chương trình client tương tác với server sử dụng các luồng ký tự (BufferedReader/BufferedWriter) theo kịch bản sau:\n\na. Gửi một chuỗi chứa mã sinh viên và mã câu hỏi với định dạng \"studentCode;qCode\". Ví dụ: \"B15DCCN999;A9876543\"\n\nb. Nhận từ server một chuỗi chứa nhiều từ, các từ được phân tách bởi khoảng trắng. Ví dụ: \"hello world programming is fun\"\n\nc. Thực hiện đảo ngược từng từ trong chuỗi và giữ nguyên thứ tự của chúng. Gửi chuỗi đã được xử lý lên server. Ví dụ: \"olleh dlrow gnimmargorp si nuf\".\n\nd. Đóng kết nối và kết thúc chương trình.",
   "tests": [

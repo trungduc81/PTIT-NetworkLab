@@ -2,6 +2,7 @@
   "code": "BANK1308",
   "protocol": "TCP808",
   "section": "1.3 TCP Character Stream",
+  "questionNumber": 8,
   "task": "Chia từ theo độ dài dưới 4, từ 4 đến 7, trên 7. Giữ thứ tự trong nhóm. Gửi dạng [a, is],[word],[practice], nhóm rỗng là [].",
   "statement": "Câu 8: Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 808 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu là xây dựng một chương trình client tương tác với server sử dụng các luồng ký tự (BufferedReader/BufferedWriter) theo kịch bản sau:\n\na. Gửi một chuỗi chứa mã sinh viên và mã câu hỏi với định dạng \"studentCode;qCode\". Ví dụ: \"B15DCCN999;C1234567\"\n\nb. Nhận từ server một chuỗi chứa nhiều từ, các từ được phân tách bởi khoảng trắng. Ví dụ: \"hello world this is a test example\"\n\nc. Phân loại các từ trong chuỗi theo độ dài: Từ ngắn hơn 4 ký tự; Từ có độ dài từ 4 đến 7 ký tự; Từ dài hơn 7 ký tự. Gửi danh sách các từ theo từng nhóm về server theo định dạng: \"[a, is],[hello, world],[example]\".\n\nd. Đóng kết nối và kết thúc chương trình.",
   "tests": [

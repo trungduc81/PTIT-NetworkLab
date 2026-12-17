@@ -2,6 +2,7 @@
   "code": "BANK1209",
   "protocol": "TCP807",
   "section": "1.2 TCP Data Stream",
+  "questionNumber": 9,
   "task": "Nhận UTF chứa CSV số nguyên. Gửi UTF dãy con tăng nghiêm ngặt dài nhất (có thể bỏ phần tử, CSV), rồi int độ dài. Hòa thì ưu tiên chỉ số nhỏ hơn từ cuối dãy về đầu.",
   "statement": "Câu 9: Một chương trình server cho phép kết nối qua TCP tại cổng 807 (hỗ trợ thời gian liên lạc tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu xây dựng chương trình client thực hiện giao tiếp với server sử dụng luồng data (DataInputStream/DataOutputStream) để trao đổi thông tin theo thứ tự:\n\na. Gửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\". Ví dụ: \"B10DCCN002;B4C5D6E7\"\n\nb. Nhận chuỗi chứa mảng số nguyên từ server, các phần tử được phân tách bởi dấu phẩy \",\". Ví dụ: \"1,3,2,5,4,7,6\"\n\nc. Xác định độ dài của dãy con tăng dần dài nhất trong mảng. Gửi lần lượt kết quả là chuỗi con tăng dài nhất và số nguyên độ dài của dãy đó lên server.\n\nVí dụ: Với mảng \"1,3,2,5,4,7,6\", dãy con tăng dần dài nhất là \"1,3,5,7\" có độ dài 4. Gửi chuỗi \"1,3,5,7\" và số nguyên 4 lên server.\n\nd. Đóng kết nối và kết thúc chương trình.",
   "tests": [
