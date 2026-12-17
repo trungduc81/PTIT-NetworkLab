@@ -375,7 +375,7 @@ public final class LabLiveServer implements LivePracticeServerFactory {
         }
         // Fallback when client is not an attachable local JVM: advance so repeated Run works
         this.infoNotice =
-            "Không tự động bắt được tiến trình JVM của IDE cho ca 2.."
+            "Không tự động bắt được tiến trình JVM của IDE cho Test 2.."
                 + total
                 + " — bấm Run tiếp hoặc kiểm tra quyền JDK Attach.";
         synchronized (Lab.class) {
@@ -514,7 +514,7 @@ public final class LabLiveServer implements LivePracticeServerFactory {
                     } catch (InterruptedException e) {
                       Thread.currentThread().interrupt();
                     } catch (Exception e) {
-                      infoNotice = "Lỗi khi chạy tự động ca 2..N: " + e.getMessage();
+                      infoNotice = "Lỗi khi chạy tự động Test 2..N: " + e.getMessage();
                       finishRun();
                     } finally {
                       replaying.set(false);

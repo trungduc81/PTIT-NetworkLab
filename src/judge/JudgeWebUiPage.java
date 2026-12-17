@@ -89,10 +89,9 @@ final class JudgeWebUiPage {
   }
   .ex-item:hover { border-color: var(--border); }
   .ex-item.active { border-color: var(--primary); background: rgba(59,130,246,0.14); }
-  .ex-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
+  .ex-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
   .ex-code { font-family: ui-monospace, Consolas, monospace; font-weight: 800; font-size: 13.5px; }
   .ex-proto { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--surface3); border: 1px solid var(--border); color: var(--muted); font-weight: 600; }
-  .ex-task { font-size: 12px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
 
   /* Right Main Panel */
   .main { overflow-y: auto; padding: 18px 22px 48px; display: flex; flex-direction: column; gap: 16px; }
@@ -255,13 +254,13 @@ final class JudgeWebUiPage {
             <span class="badge badge-off hidden" id="exSection"></span>
             <span class="badge badge-off" id="srvStatus"><span class="dot"></span>CHƯA BẬT</span>
           </div>
-          <p class="task-desc" id="exTask">Bấm chọn bài ở cột bên trái để bật server. Sau đó chỉ cần bấm <b>Run</b> 1 lần trong <b>NetBeans / IntelliJ</b> — hệ thống sẽ tự chạy đủ 20 testcase và hiện số test đúng / test sai ngay bên dưới.</p>
+          <p class="task-desc" id="exTask">Bấm chọn bài ở cột bên trái để bật server. Sau đó chỉ cần bấm <b>Run</b> 1 lần trong <b>NetBeans / IntelliJ</b> — hệ thống sẽ tự chạy đủ 20 Test và hiện số Test đúng / Test sai ngay bên dưới.</p>
         </div>
       </div>
 
       <details class="statement-box hidden" id="statementBox" open>
         <summary>
-          <span>Đầu bài đầy đủ (nguyên văn từ Ngân hàng đề)</span>
+          <span>Đề bài</span>
           <span style="font-size:11.5px;color:var(--muted);font-weight:500">Bấm để thu gọn / mở rộng</span>
         </summary>
         <div class="statement-body" id="statementBody"></div>
@@ -302,15 +301,15 @@ final class JudgeWebUiPage {
       <div class="scoreboard">
         <div class="score-tile">
           <div class="score-num c-blue" id="numTotal">0</div>
-          <div class="score-lbl">Tổng số test</div>
+          <div class="score-lbl">Tổng số Test</div>
         </div>
         <div class="score-tile">
           <div class="score-num c-ac" id="numPass">0</div>
-          <div class="score-lbl">Số test đúng</div>
+          <div class="score-lbl">Số Test đúng</div>
         </div>
         <div class="score-tile">
           <div class="score-num c-wa" id="numFail">0</div>
-          <div class="score-lbl">Số test sai</div>
+          <div class="score-lbl">Số Test sai</div>
         </div>
         <div class="score-tile">
           <div class="score-num" id="numScore">0.00</div>
@@ -324,7 +323,7 @@ final class JudgeWebUiPage {
       <div id="emptyMsg" class="empty">
         <b>Chưa có lượt chạy nào.</b><br>
         Chọn bài ở cột bên trái → mở <b>NetBeans / IntelliJ</b> và bấm <b>Run</b> 1 lần duy nhất.<br>
-        Hệ thống tự chấm đủ toàn bộ testcase và hiển thị ngay <b>Test đúng / Test sai / Chi tiết lỗi</b> tại đây!
+        Hệ thống tự chấm đủ toàn bộ Test và hiển thị ngay <b>Test đúng / Test sai / Chi tiết lỗi</b> tại đây!
       </div>
 
       <div id="tcList" class="tc-list"></div>
@@ -407,9 +406,8 @@ final class JudgeWebUiPage {
       div.innerHTML =
         '<div class="ex-top">' +
           '<span class="ex-code">' + esc(ex.code) + (secTag ? ' <span style="font-weight:500;font-size:11.5px;color:var(--muted)">(' + esc(secTag) + ')</span>' : '') + '</span>' +
-          '<span class="ex-proto">' + esc(ex.protocol) + ' · ' + ex.testCount + ' ca</span>' +
-        '</div>' +
-        '<div class="ex-task">' + esc(ex.task) + '</div>';
+          '<span class="ex-proto">' + esc(ex.protocol) + ' · ' + ex.testCount + ' Test</span>' +
+        '</div>';
       div.addEventListener('click', () => startExercise(ex.code, null));
       frag.appendChild(div);
     }
@@ -463,7 +461,7 @@ final class JudgeWebUiPage {
     } else {
       $('exSection').classList.add('hidden');
     }
-    $('exTask').textContent = 'Quy ước bản luyện: ' + st.task;
+    $('exTask').classList.add('hidden');
     if (st.statement) {
       $('statementBody').textContent = st.statement;
       $('statementTip').textContent =
